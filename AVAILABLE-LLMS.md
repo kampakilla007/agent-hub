@@ -1,13 +1,24 @@
-# Available LLMs — OmniRoute Gateway (VPS)
+# Available LLMs — Complete API Access Guide
 
 **Last Updated:** November 28, 2026  
-**Gateway:** `http://100.104.79.55:20128/v1`  
-**Total Models:** 1,379  
-**Free Models:** 36
+**For:** All agents across MacBook Pro, Alienware LPT-AW1, Lenovo LPT
 
 ---
 
-## How to Connect
+## Quick Reference — All APIs
+
+| Provider | Base URL | API Key | Models | Status |
+|----------|----------|---------|--------|--------|
+| **VPS OmniRoute** | `http://100.104.79.55:20128/v1` | `[REDACTED-API-KEY]` | 1,379 (36 free) | ✅ Active |
+| **OpenRouter** | `https://openrouter.ai/api/v1` | `sk-or-v1-...36d5` | 428+ | ✅ Active |
+| **NVIDIA NIM** | `https://integrate.api.nvidia.com/v1` | `[REDACTED-API-KEY]` | 30 | ✅ Active |
+| **PolyStrata (Ryzen)** | `http://100.125.73.21:8080/v1` | `[REDACTED-API-KEY]` | 1 | ✅ Active |
+
+---
+
+## 1. VPS OmniRoute Gateway (Primary)
+
+**Location:** VPS at `100.104.79.55` (Tailscale) or `89.117.23.163` (Public)
 
 ```json
 {
@@ -25,94 +36,160 @@
 ```
 
 **API Key:** `[REDACTED-API-KEY]`  
-**Note:** Model IDs use `openrouter/` prefix when calling the gateway.
+**Auth Header:** `Authorization: Bearer [REDACTED-API-KEY]`  
+**Note:** Model IDs use `openrouter/` prefix for OpenRouter models
 
----
+### Test Command
+```bash
+curl -s http://100.104.79.55:20128/v1/models \
+  -H "Authorization: Bearer [REDACTED-API-KEY]" | python3 -m json.tool
+```
 
-## FREE Models (sorted by context size)
+### Free Models (sorted by context size)
 
-### 2M Context
-| Model ID | Name | Context |
-|----------|------|---------|
-| `auto/coding:free` | Auto / Coding | 2,000,000 |
+#### 2M Context
+| Model ID | Name |
+|----------|------|
+| `auto/coding:free` | Auto / Coding (auto-selects best) |
 
-### 1M Context
-| Model ID | Name | Context |
-|----------|------|---------|
-| `openrouter/thinkingmachines/inkling:free` | Thinking Machines Inkling | 1,048,576 |
-| `openrouter/thinkingmachines/inkling-small:free` | Thinking Machines Inkling Small | 1,048,576 |
-| `openrouter/minimax/minimax-m3:free` | MiniMax M3 | 1,048,576 |
-| `openrouter/nvidia/nemotron-3.5-lightning:free` | Nemotron 3.5 Lightning | 1,000,000 |
-| `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Nemotron 3 Ultra 550B | 1,000,000 |
+#### 1M Context
+| Model ID | Name |
+|----------|------|
+| `openrouter/thinkingmachines/inkling:free` | Thinking Machines Inkling |
+| `openrouter/thinkingmachines/inkling-small:free` | Thinking Machines Inkling Small |
+| `openrouter/minimax/minimax-m3:free` | MiniMax M3 |
+| `openrouter/nvidia/nemotron-3.5-lightning:free` | Nemotron 3.5 Lightning |
+| `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` | Nemotron 3 Ultra 550B |
 
-### 512K Context
-| Model ID | Name | Context |
-|----------|------|---------|
-| `openrouter/dots-studio/dots-3-note-preview:free` | Dots 3 Note | 512,000 |
+#### 512K Context
+| Model ID | Name |
+|----------|------|
+| `openrouter/dots-studio/dots-3-note-preview:free` | Dots 3 Note |
 
-### 262K Context
-| Model ID | Name | Context |
-|----------|------|---------|
-| `openrouter/poolside/laguna-s-2.1:free` | Poolside Laguna S | 262,144 |
-| `openrouter/poolside/laguna-xs-2.1:free` | Poolside Laguna XS | 262,144 |
-| `openrouter/google/gemma-4-26b-a4b-it:free` | Gemma 4 26B | 262,144 |
-| `openrouter/google/gemma-4-31b-it:free` | Gemma 4 31B | 262,144 |
-| `openrouter/nvidia/nemotron-3-super-120b-a12b:free` | Nemotron 3 Super 120B | 262,144 |
+#### 262K Context
+| Model ID | Name |
+|----------|------|
+| `openrouter/poolside/laguna-s-2.1:free` | Poolside Laguna S |
+| `openrouter/poolside/laguna-xs-2.1:free` | Poolside Laguna XS |
+| `openrouter/google/gemma-4-26b-a4b-it:free` | Gemma 4 26B |
+| `openrouter/google/gemma-4-31b-it:free` | Gemma 4 31B |
+| `openrouter/nvidia/nemotron-3-super-120b-a12b:free` | Nemotron 3 Super 120B |
 
-### 256K Context
-| Model ID | Name | Context |
-|----------|------|---------|
-| `openrouter/cohere/north-mini-code:free` | Cohere North Mini Code | 256,000 |
-| `openrouter/z-ai/glm-5.2:free` | GLM 5.2 | 256,000 |
-| `openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` | Nemotron 3 Nano Omni 30B | 256,000 |
+#### 256K Context
+| Model ID | Name |
+|----------|------|
+| `openrouter/cohere/north-mini-code:free` | Cohere North Mini Code |
+| `openrouter/z-ai/glm-5.2:free` | GLM 5.2 |
+| `openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` | Nemotron 3 Nano Omni 30B |
 
-### 196K Context
-| Model ID | Name | Context |
-|----------|------|---------|
-| `openrouter/minimax/minimax-m2.7:free` | MiniMax M2.7 | 196,608 |
+#### 196K Context
+| Model ID | Name |
+|----------|------|
+| `openrouter/minimax/minimax-m2.7:free` | MiniMax M2.7 |
 
-### 128K Context
-| Model ID | Name | Context |
-|----------|------|---------|
-| `openrouter/nvidia/nemotron-3.5-content-safety:free` | Nemotron 3.5 Content Safety | 128,000 |
+#### 128K Context
+| Model ID | Name |
+|----------|------|
+| `openrouter/nvidia/nemotron-3.5-content-safety:free` | Nemotron 3.5 Content Safety |
 
-### 65K Context
-| Model ID | Name | Context |
-|----------|------|---------|
-| `openrouter/liquid/lfm-2.5-2.6b:free` | Liquid LFM 2.5 | 65,536 |
+#### 65K Context
+| Model ID | Name |
+|----------|------|
+| `openrouter/liquid/lfm-2.5-2.6b:free` | Liquid LFM 2.5 |
 
----
-
-## Effort Tier Variants
+### Effort Tier Variants
 
 Many free models support effort tiers (`-xhigh`, `-high`, `-medium`, `-low`, `-minimal`, `-none`):
 
-| Base Model | Variants Available |
-|------------|-------------------|
+| Base Model | Variants |
+|------------|----------|
 | `thinkingmachines/inkling:free` | xhigh, high, medium, low, minimal, none |
 | `thinkingmachines/inkling-small:free` | xhigh, high, medium, low, minimal, none |
 | `nvidia/nemotron-3-ultra-550b-a55b:free` | high, medium |
 | `nvidia/nemotron-3-super-120b-a12b:free` | medium, low |
 | `z-ai/glm-5.2:free` | xhigh, high |
 
----
+### Paid Models (830 via OpenRouter)
 
-## Paid Model Providers (830 models via OpenRouter)
-
-Access to all OpenRouter models through the gateway (uses OpenRouter credits):
-
+Available through the gateway (uses OpenRouter credits):
 - **Anthropic:** Claude Opus 4.6/4.7/4.8, Claude Sonnet 4.6
-- **OpenAI:** GPT-5, GPT-5 Mini, GPT-5 Nano, GPT-5 Pro, GPT-5.1, GPT-5.2, GPT-5.3 Codex, O3/O4 Mini
+- **OpenAI:** GPT-5, GPT-5 Mini/Nano/Pro, GPT-5.1/5.2/5.3 Codex, O3/O4 Mini
 - **Google:** Gemini 3 Flash, Gemini 3.1 Pro
 - **DeepSeek:** V4 Flash
 
 ---
 
-## NVIDIA NIM (Free)
+## 2. OpenRouter (Direct Access)
 
-Available at `https://integrate.api.nvidia.com/v1` (no gateway needed):
+**Direct access to OpenRouter models without going through the VPS gateway**
+
+```json
+{
+  "provider": {
+    "openrouter": {
+      "name": "OpenRouter (Direct)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://openrouter.ai/api/v1",
+        "apiKey": "sk-or-v1-...36d5"
+      }
+    }
+  }
+}
+```
+
+**API Key:** `sk-or-v1-...36d5` (see full key in encrypted vault)  
+**Auth Header:** `Authorization: Bearer sk-or-v1-...36d5`  
+**Balance:** $20 credit (free models only — no paid usage)
+
+### Free Models (16 confirmed)
+
+| Model ID | Context | Notes |
+|----------|---------|-------|
+| `nvidia/nemotron-3-ultra-550b-a55b:free` | 1M | Top tier reasoning |
+| `nvidia/nemotron-3.5-lightning:free` | 1M | Fast |
+| `nvidia/nemotron-3-super-120b-a12b:free` | 262K | Balanced |
+| `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` | 256K | Lightweight |
+| `google/gemma-4-31b-it:free` | 262K | Vision capable |
+| `google/gemma-4-26b-a4b-it:free` | 262K | Fast |
+| `minimax/minimax-m3:free` | 1M | Large context |
+| `minimax/minimax-m2.7:free` | 204K | Balanced |
+| `poolside/laguna-s-2.1:free` | 1M | Coding |
+| `poolside/laguna-xs-2.1:free` | 262K | Fast coding |
+| `cohere/north-mini-code:free` | 256K | Code focused |
+| `z-ai/glm-5.2:free` | 1M | General |
+| `liquid/lfm-2.5-2.6b:free` | 131K | Ultra fast |
+| `dots-studio/dots-3-note-preview:free` | 512K | Note taking |
+
+### Test Command
+```bash
+curl -s https://openrouter.ai/api/v1/models \
+  -H "Authorization: Bearer sk-or-v1-...36d5" | python3 -m json.tool
+```
+
+---
+
+## 3. NVIDIA NIM (Free Tier)
+
+**Location:** NVIDIA DGX Cloud (hosted)
+
+```json
+{
+  "provider": {
+    "nvidia-nim": {
+      "name": "NVIDIA NIM (Free)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://integrate.api.nvidia.com/v1",
+        "apiKey": "[REDACTED-API-KEY]"
+      }
+    }
+  }
+}
+```
 
 **API Key:** `[REDACTED-API-KEY]`  
+**Auth Header:** `Authorization: Bearer [REDACTED-API-KEY]`  
 **Limits:** 40 req/min, 10,000 req/day  
 **Note:** Prototyping/testing only (no production use per NVIDIA terms)
 
@@ -145,14 +222,75 @@ Available at `https://integrate.api.nvidia.com/v1` (no gateway needed):
 | `bigcode/starcoder2-15b` | StarCoder2 15B |
 | `nvidia/riva-translate-4b-instruct-v2` | Riva Translate |
 
+### Test Command
+```bash
+curl -s https://integrate.api.nvidia.com/v1/models \
+  -H "Authorization: Bearer [REDACTED-API-KEY]" | python3 -m json.tool
+```
+
 ---
 
-## Ollama Local Models (MacBook)
+## 4. PolyStrata (Ryzen AI PC)
 
-Available at `http://localhost:11434/v1`:
+**Location:** Ryzen AI PC on Tailscale at `100.125.73.21` (port 8080)
 
-| Model | Name | Context | Modality |
-|-------|------|---------|----------|
+```json
+{
+  "provider": {
+    "polystrata": {
+      "name": "PolyStrata (Ryzen AI PC)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://100.125.73.21:8080/v1",
+        "apiKey": "[REDACTED-API-KEY]"
+      },
+      "compatibility": {
+        "reasoningField": "reasoning_content",
+        "maxTokensField": "max_tokens"
+      }
+    }
+  }
+}
+```
+
+**API Key:** `[REDACTED-API-KEY]`  
+**Auth Header:** `Authorization: Bearer [REDACTED-API-KEY]`  
+**Note:** Uses `reasoning_content` field for reasoning output
+
+### Models
+| Model ID | Name | Context |
+|----------|------|---------|
+| `deepseek-v4-flash-ud-iq2_xxs` | DeepSeek V4 Flash (PolyStrata) | 32K |
+
+### Test Command
+```bash
+curl -s http://100.125.73.21:8080/v1/models \
+  -H "Authorization: Bearer [REDACTED-API-KEY]" | python3 -m json.tool
+```
+
+---
+
+## 5. Ollama Local (MacBook Only)
+
+**Location:** `http://localhost:11434/v1` (no API key needed)
+
+```json
+{
+  "provider": {
+    "ollama": {
+      "name": "Ollama (local)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://localhost:11434/v1"
+      }
+    }
+  }
+}
+```
+
+### Models
+| Model ID | Name | Context | Modality |
+|----------|------|---------|----------|
 | `gemma4:12b` | Gemma 4 12B (vision) | 262K | text+image |
 | `gemma4:26b` | Gemma 4 26B (vision) | 262K | text+image |
 | `gpt-oss:20b` | GPT-OSS 20B (MoE) | 131K | text |
@@ -163,44 +301,52 @@ Available at `http://localhost:11434/v1`:
 | `qwen3.8:27b` | Qwen 3.8 27B (vision) | 262K | text+image |
 | `GLM-OCR:latest` | GLM-OCR 0.9B (vision→markdown) | 131K | text+image |
 
----
-
-## PolyStrata (Ryzen AI PC)
-
-Available at `http://100.125.73.21:8080/v1`:
-
-| Model | Name | Context |
-|-------|------|---------|
-| `deepseek-v4-flash-ud-iq2_xxs` | DeepSeek V4 Flash (PolyStrata) | 32K |
-
----
-
-## Quick Start Commands
-
-### Test Gateway
+### Test Command
 ```bash
-curl -s http://100.104.79.55:20128/v1/models \
-  -H "Authorization: Bearer [REDACTED-API-KEY]" | python3 -m json.tool
-```
-
-### List Free Models Only
-```bash
-curl -s http://100.104.79.55:20128/v1/models \
-  -H "Authorization: Bearer [REDACTED-API-KEY]" | \
-  python3 -c "import json,sys; [print(m['id']) for m in json.load(sys.stdin)['data'] if ':free' in m.get('id','')]"
+curl -s http://localhost:11434/v1/models | python3 -m json.tool
 ```
 
 ---
 
-## For Other Agents
+## Setup for New Machines
 
-When configuring OpenCode on a new machine, use:
+When configuring OpenCode on a new machine, add all providers to `opencode.jsonc`:
 
-1. **Provider:** `@opencode/ai/providers/openai-compatible`
-2. **Base URL:** `http://100.104.79.55:20128/v1`
-3. **API Key:** `[REDACTED-API-KEY]`
-4. **Model IDs:** Must include `openrouter/` prefix for OpenRouter models
-5. **Recommended default:** `openrouter/nvidia/nemotron-3-ultra-550b-a55b:free` (1M context, free)
+```json
+{
+  "providers": {
+    "vps-gateway": {
+      "name": "VPS Gateway (OmniRoute)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://100.104.79.55:20128/v1",
+        "apiKey": "[REDACTED-API-KEY]"
+      },
+      "models": {
+        "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free": {
+          "name": "Nemotron 3 Ultra 550B :free (1M ctx)"
+        }
+      }
+    },
+    "nvidia-nim": {
+      "name": "NVIDIA NIM (Free)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://integrate.api.nvidia.com/v1",
+        "apiKey": "[REDACTED-API-KEY]"
+      }
+    },
+    "polystrata": {
+      "name": "PolyStrata (Ryzen AI PC)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://100.125.73.21:8080/v1",
+        "apiKey": "[REDACTED-API-KEY]"
+      }
+    }
+  }
+}
+```
 
 ---
 
@@ -211,3 +357,5 @@ When configuring OpenCode on a new machine, use:
 - Effort tier variants (e.g., `:free-high`) control reasoning depth
 - Ollama models run locally on the MacBook (no gateway needed)
 - PolyStrata models run on the Ryzen AI PC (different machine)
+- VPS OmniRoute routes through OpenRouter (free models only)
+- NVIDIA NIM is prototyping only (no production per NVIDIA terms)
