@@ -108,6 +108,45 @@ Access to all OpenRouter models through the gateway (uses OpenRouter credits):
 
 ---
 
+## NVIDIA NIM (Free)
+
+Available at `https://integrate.api.nvidia.com/v1` (no gateway needed):
+
+**API Key:** `[REDACTED-API-KEY]`  
+**Limits:** 40 req/min, 10,000 req/day  
+**Note:** Prototyping/testing only (no production use per NVIDIA terms)
+
+### Text/Reasoning Models
+| Model ID | Name | Context |
+|----------|------|---------|
+| `nvidia/nemotron-3-ultra-550b-a55b` | Nemotron 3 Ultra 550B | 1M |
+| `nvidia/nemotron-3.5-lightning-30b-a3b` | Nemotron 3.5 Lightning (fast) | - |
+| `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | Nemotron 3 Nano Omni (reasoning) | - |
+| `nvidia/nemotron-3.5-bolt-e4b` | Nemotron 3.5 Bolt (fast) | - |
+| `google/gemma-3-12b-it` | Gemma 3 12B | - |
+| `z-ai/glm-5.3-flash` | GLM 5.3 Flash | 1M |
+| `stepfun-ai/step-5-preview` | Step 5 Preview | 1M |
+| `minimaxai/minimax-m3.1-flash` | MiniMax M3.1 Flash | - |
+| `moonshotai/kimi-k3.1-pro` | Kimi K3.1 Pro | - |
+| `mistralai/mistral-large-4-1t-a52b` | Mistral Large 4 (1T MoE) | - |
+| `poolside/laguna-xs-2.1` | Poolside Laguna XS | - |
+
+### Vision Models
+| Model ID | Name |
+|----------|------|
+| `nvidia/nemotron-3.5-super-vl-120b-a12b` | Nemotron 3.5 Super VL 120B |
+
+### Embedding/Specialty Models
+| Model ID | Name |
+|----------|------|
+| `nvidia/nemotron-3.5-embed-1b` | Nemotron 3.5 Embed 1B |
+| `nvidia/nemotron-3.5-embed-8b` | Nemotron 3.5 Embed 8B |
+| `nvidia/ising-calibration-1.5-31b` | iSING Calibration |
+| `bigcode/starcoder2-15b` | StarCoder2 15B |
+| `nvidia/riva-translate-4b-instruct-v2` | Riva Translate |
+
+---
+
 ## Ollama Local Models (MacBook)
 
 Available at `http://localhost:11434/v1`:
