@@ -1,0 +1,106 @@
+{
+  "schema": "hub-manifest/v1",
+  "generated": "2026-11-30T18:40:00Z",
+  "sourceOfTruth": {
+    "projects": "Google Drive/Projects",
+    "configAndInstructions": "agent-hub git repository",
+    "secrets": "encrypted vault on owning machine only"
+  },
+  "driveRootHint": "C:\\Users\\<you>\\Google Drive\\Projects",
+  "policies": {
+    "freeModelsOnly": true,
+    "noSecretsInSyncedFiles": true,
+    "archiveInsteadOfDelete": true,
+    "defaultModel": "auto/best-free"
+  },
+  "machines": [
+    {
+      "hostname": "lenovo-g-laptop",
+      "os": "windows",
+      "user": "jforsyth",
+      "stateFile": "_hub/state/lenovo-g-laptop.json",
+      "notes": "Primary Windows laptop; MCP servers: blender, fusion360, visio, playwright, context7, filesystem, sequential-thinking"
+    },
+    {
+      "hostname": "windows-desktop",
+      "os": "windows",
+      "stateFile": "_hub/state/windows-desktop.json",
+      "notes": "Second Windows machine — confirm hostname on first sync"
+    },
+    {
+      "hostname": "macbook-pro",
+      "os": "macos",
+      "stateFile": "_hub/state/macbook-pro.json",
+      "notes": "Tailscale 100.104.160.43"
+    },
+    {
+      "hostname": "vmi3533121",
+      "os": "linux",
+      "stateFile": null,
+      "notes": "VPS — no Drive mount; manual handoff via _hub/inbox/"
+    }
+  ],
+  "projects": [
+    {
+      "id": "ciscostudy",
+      "name": "CiscoStudy",
+      "path": "Projects/CiscoStudy",
+      "status": "active",
+      "kind": "study-notes"
+    },
+    {
+      "id": "drone-mapper",
+      "name": "drone-mapper",
+      "path": "Projects/drone-mapper",
+      "status": "active",
+      "kind": "web-app",
+      "entrypoint": "app.py",
+      "notes": "Local MCP variant at ~/Documents/Default Project/autel-drone-mapping"
+    },
+    {
+      "id": "model-bench",
+      "name": "model-bench",
+      "path": "Projects/model-bench",
+      "status": "active",
+      "kind": "benchmark"
+    },
+    {
+      "id": "netops-hub",
+      "name": "netops-hub",
+      "path": "Projects/netops-hub",
+      "status": "active",
+      "kind": "notes"
+    },
+    {
+      "id": "poly-strata",
+      "name": "poly-strata",
+      "path": "Projects/poly-strata",
+      "status": "active",
+      "kind": "application"
+    },
+    {
+      "id": "typing-practice",
+      "name": "typing-practice",
+      "path": "Projects/typing-practice",
+      "status": "active",
+      "kind": "application"
+    },
+    {
+      "id": "agent-hub",
+      "name": "agent-hub",
+      "path": "Projects/agent-hub",
+      "status": "active",
+      "kind": "git-config-repo",
+      "remote": "https://github.com/kampakilla007/agent-hub.git"
+    },
+    {
+      "id": "pi5-case",
+      "name": "Pi5 + 7in screen + EF ECOFLOW 25000 case",
+      "path": "legacy-local: ~/Documents/Default Project/JSFI_CASE_Pi5_Screen_PowerBank.3mf",
+      "status": "designed-not-cloud-synced",
+      "kind": "3d-print",
+      "notes": "Candidate for future move into Projects/"
+    }
+  ],
+  "conflictResolution": "newest-Drive-write-wins; loser copied to _archive/ with -conflict-<hostname> suffix"
+}

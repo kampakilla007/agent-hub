@@ -1,0 +1,16 @@
+{
+  "hostname": "lenovo-g-laptop",
+  "os": "windows",
+  "user": "jforsyth",
+  "lastSync": "2026-11-30T18:40:00Z",
+  "driveRoot": "C:\\Users\\jforsyth\\Google Drive\\Projects",
+  "driveMounted": false,
+  "agentHubRepo": "C:\\Users\\jforsyth\\agent-hub",
+  "agentHubCommit": "ded5d30",
+  "mcpServers": [
+    "autel-drone-mapping", "blender", "context7", "filesystem",
+    "fusion360", "playwright", "sequential-thinking", "visio"
+  ],
+  "changedFiles": [],
+  "notes": "Hub bootstrapped 2026-11-30. Google Drive for Desktop installed but not signed in/mounted on this host, so local Projects/ junctions are not active here. Existing Pi5 case design is in legacy Documents/Default Project."
+}
