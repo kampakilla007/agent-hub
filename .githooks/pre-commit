@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Block commits that add secrets. Enable per clone with:
+#   git config core.hooksPath .githooks
+set -u
+
+KEY_PATTERN='sk-[A-Za-z0-9_-]{10,}|nvapi-[A-Za-z0-9_-]{10,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY'
+ASSIGN_PATTERN='(password|passwd|passphrase|secret|api[_-]?key|token)[[:space:]]*[:=][[:space:]]*["'"'"']?[A-Za-z0-9!@#$%^&*_./+=-]{12,}'
+ALLOW='REDACTED|placeholder|omniroute|\.\.\.|your[-_]|example|dummy'
+
+found=0
+while IFS= read -r f; do
+  [ -z "$f" ] && continue
+  case "$f" in
+    .githooks/*|SECURITY.md) continue ;;
+  esac
+  # staged blob only; skip binary/missing
+  content=$(git show ":$f" 2>/dev/null) || continue
+  printf '%s' "$content" | grep -Iq . || continue
+  if printf '%s\n' "$content" | grep -Eq "$KEY_PATTERN" && \
+     ! printf '%s\n' "$content" | grep -E "$KEY_PATTERN" | grep -Eiq "$ALLOW"; then
+    echo "  secret-like key in: $f"
+    found=1
+  elif printf '%s\n' "$content" | grep -Eiq "$ASSIGN_PATTERN" && \
+     ! printf '%s\n' "$content" | grep -Ei "$ASSIGN_PATTERN" | grep -Eiq "$ALLOW"; then
+    echo "  possible hardcoded credential in: $f"
+    found=1
+  fi
+done <<EOF
+$(git diff --cached --name-only --diff-filter=ACM)
+EOF
+
+if [ "$found" -ne 0 ]; then
+  echo ""
+  echo "COMMIT BLOCKED: possible secret staged."
+  echo "Move it to your local vault or environment, then commit again."
+  echo "If this is a false positive, add an obvious placeholder or edit .githooks/pre-commit."
+  exit 1
+fi
+exit 0

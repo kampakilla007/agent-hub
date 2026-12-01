@@ -5,6 +5,17 @@
 .env.*
 credentials.*
 *.enc
+*.p12
+*.pfx
+*.kdbx
+*.keystore
+*.jks
+*.token
+secrets.*
+id_rsa*
+id_ed25519*
+.netrc
+_netrc
 
 # OS files
 .DS_Store

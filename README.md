@@ -55,3 +55,9 @@ cd ~/agent-hub && ./sync.sh   # Push your changes
 
 ## Sensitive Data
 Passwords and API keys are NOT stored here. See `VPS-BRIEFING.md` for credential locations.
+
+Enable the pre-commit secret scanner on every clone:
+```bash
+git config core.hooksPath .githooks
+```
+See `SECURITY.md` for the full checklist (GitHub settings, key rotation, history scrubbing).
