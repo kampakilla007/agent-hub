@@ -34,7 +34,7 @@ Write-Info "Drive root: $projects"
 if (Test-Path (Join-Path $HubRepo ".git")) {
     Write-Info "Pulling agent-hub ..."
     git -C $HubRepo pull --ff-only
-    if ($LASTEXITCODE -ne 0) { Write-Info "WARNING: git pull failed — resolve manually before continuing." }
+    if ($LASTEXITCODE -ne 0) { Write-Info "WARNING: git pull failed - resolve manually before continuing." }
 } else {
     Write-Info "WARNING: no git repo at '$HubRepo'. Clone https://github.com/kampakilla007/agent-hub.git there."
 }
