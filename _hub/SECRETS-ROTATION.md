@@ -11,7 +11,7 @@ It has been replaced in the hub by `redacted/project-status.md`. Assume the orig
 |---|--------|-------------------|--------|
 | 1 | VPS root console password | `project-status.md` | Pending — rotate in Hostinger console (local copy redacted 2026-12-02) |
 | 2 | OpenCode web UI login password | `project-status.md` | Pending — rotate, update container env |
-| 3 | OmniRoute dashboard password | `project-status.md` | Pending — rotate in OmniRoute dashboard (local copy redacted 2026-12-02) |
+| 3 | OmniRoute dashboard password | `project-status.md` | **Done 2026-12-02** — changed in Settings → Security; update `~/opencode-server/omniroute-pw.txt` if scripts still use it |
 | 4 | OpenRouter API key (partial shown) | `project-status.md`, `AVAILABLE-LLMS.md`, `opencode/cloud.json` | **Done 2026-12-01** — new key `omniroute-2026-12` in gateway, old key deleted |
 | 5 | OpenCode Zen API key (partial shown) | `project-status.md` | Pending — revoke (account out of credits) |
 | 6 | GoDaddy account login + password | `project-status.md` | Pending — rotate password, enable 2FA (local copy redacted 2026-12-02) |
