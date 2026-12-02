@@ -28,7 +28,7 @@ The hook then blocks commits containing API keys, tokens, private keys, or
 4. **GitHub OAuth credential rotated 2026-12-01.** The Git Credential Manager grant was revoked
    and re-authorized; the stored Windows credential `git:https://github.com` was deleted and
    recreated. No personal access tokens exist on the account.
-5. **Still open:** account **2FA is OFF** — enable it at Settings → Password and authentication.
+5. **GitHub account 2FA is ON** (authenticator app, enabled 2026-12-02). Recovery codes: store them in the manager/vault.
 6. **Review visibility** — Settings → Danger Zone. Keep public only if the infrastructure
    details here (IPs, hostnames, paths) are meant to be public; otherwise make it private.
 
@@ -45,7 +45,7 @@ Record one row per credential, but **never the secret value itself**:
 | 2026-12-01 | OpenRouter key | OmniRoute gateway connection | all gateway clients | new key `omniroute-2026-12` installed; old `openrouter-key` deleted; gateway request verified | yes |
 | 2026-12-02 | PolyStrata key | jsfai-server `strata-dsv4-ud-iq2_xxs.json` + OmniRoute connection | all gateway clients | new key set on server, service restarted, gateway connection updated; old key 401, new key 200, gateway chat OK | yes |
 | pending | NVIDIA NIM key | NVIDIA account | local scripts | **revoke + reissue** | no |
-| pending | VPS root password | VPS console | VPS | rotate (console) | no |
+| pending (2026-12-03) | VPS root password | VPS console | VPS | scheduled for 2026-12-03 morning | no |
 | 2026-12-02 | OmniRoute dashboard password | OmniRoute auth | dashboard users | changed in Settings → Security; UI confirmed success | yes |
 | 2026-12-02 | GoDaddy account password | GoDaddy | registrar | password rotated + 2FA handled (user confirmed) | yes |
 
@@ -57,7 +57,7 @@ secret only in the encrypted vault or the service's own config — never in this
 
 - **OmniRoute dashboard:** ON (authenticator app, 10 recovery codes left — store them in the manager/vault).
 - **GoDaddy:** password rotated and 2FA handled (user confirmed).
-- **GitHub:** still **OFF** — Settings → Password and authentication.
+- **GitHub:** ON — authenticator app (verified 2026-12-02); recovery codes belong in the manager/vault.
 
 ## Local plaintext cleanup (2026-12-02)
 
