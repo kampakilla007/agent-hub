@@ -14,7 +14,7 @@ It has been replaced in the hub by `redacted/project-status.md`. Assume the orig
 | 3 | OmniRoute dashboard password | `project-status.md` | **Done 2026-12-02** — changed in Settings → Security; update `~/opencode-server/omniroute-pw.txt` if scripts still use it |
 | 4 | OpenRouter API key (partial shown) | `project-status.md`, `AVAILABLE-LLMS.md`, `opencode/cloud.json` | **Done 2026-12-01** — new key `omniroute-2026-12` in gateway, old key deleted |
 | 5 | OpenCode Zen API key (partial shown) | `project-status.md` | Pending — revoke (account out of credits) |
-| 6 | GoDaddy account login + password | `project-status.md` | Pending — rotate password, enable 2FA (local copy redacted 2026-12-02) |
+| 6 | GoDaddy account login + password | `project-status.md` | **Done 2026-12-02** — password rotated; 2FA handled (user confirmed) |
 | 7 | Encrypted vault passphrase | `project-status.md` | Pending — change passphrase, re-encrypt vault |
 | 8 | PolyStrata backend key | `AVAILABLE-LLMS.md`, local guides | **Done 2026-12-02** — rotated on jsfai-server + gateway; old key returns 401 |
 | 9 | NVIDIA NIM key | `AVAILABLE-LLMS.md` | Pending — revoke + reissue |

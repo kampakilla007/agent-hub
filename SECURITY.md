@@ -47,11 +47,17 @@ Record one row per credential, but **never the secret value itself**:
 | pending | NVIDIA NIM key | NVIDIA account | local scripts | **revoke + reissue** | no |
 | pending | VPS root password | VPS console | VPS | rotate (console) | no |
 | 2026-12-02 | OmniRoute dashboard password | OmniRoute auth | dashboard users | changed in Settings → Security; UI confirmed success | yes |
-| pending | GoDaddy account password | GoDaddy | registrar | rotate | no |
+| 2026-12-02 | GoDaddy account password | GoDaddy | registrar | password rotated + 2FA handled (user confirmed) | yes |
 
 For each new rotation, note: the credential's name, the system that issues it, every machine or
 config that holds it, the date, and how you verified the old one stopped working. Store the new
 secret only in the encrypted vault or the service's own config — never in this table.
+
+## Account 2FA status (2026-12-02)
+
+- **OmniRoute dashboard:** ON (authenticator app, 10 recovery codes left — store them in the manager/vault).
+- **GoDaddy:** password rotated and 2FA handled (user confirmed).
+- **GitHub:** still **OFF** — Settings → Password and authentication.
 
 ## Local plaintext cleanup (2026-12-02)
 
