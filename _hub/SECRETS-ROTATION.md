@@ -9,13 +9,19 @@ It has been replaced in the hub by `redacted/project-status.md`. Assume the orig
 
 | # | Secret | Where it appeared | Action |
 |---|--------|-------------------|--------|
-| 1 | VPS root console password | `project-status.md` | Rotate in Hostinger console |
-| 2 | OpenCode web UI login password | `project-status.md` | Rotate, update container env |
-| 3 | OmniRoute dashboard password | `project-status.md` | Rotate in OmniRoute dashboard |
-| 4 | OpenRouter API key (partial shown) | `project-status.md`, `AVAILABLE-LLMS.md`, `opencode/cloud.json` | Revoke + issue new key; update gateway only |
-| 5 | OpenCode Zen API key (partial shown) | `project-status.md` | Revoke (account out of credits) |
-| 6 | GoDaddy account login + password | `project-status.md` | Rotate password, enable 2FA |
-| 7 | Encrypted vault passphrase | `project-status.md` | Change passphrase, re-encrypt vault |
+| 1 | VPS root console password | `project-status.md` | Pending — rotate in Hostinger console (local copy redacted 2026-12-02) |
+| 2 | OpenCode web UI login password | `project-status.md` | Pending — rotate, update container env |
+| 3 | OmniRoute dashboard password | `project-status.md` | Pending — rotate in OmniRoute dashboard (local copy redacted 2026-12-02) |
+| 4 | OpenRouter API key (partial shown) | `project-status.md`, `AVAILABLE-LLMS.md`, `opencode/cloud.json` | **Done 2026-12-01** — new key `omniroute-2026-12` in gateway, old key deleted |
+| 5 | OpenCode Zen API key (partial shown) | `project-status.md` | Pending — revoke (account out of credits) |
+| 6 | GoDaddy account login + password | `project-status.md` | Pending — rotate password, enable 2FA (local copy redacted 2026-12-02) |
+| 7 | Encrypted vault passphrase | `project-status.md` | Pending — change passphrase, re-encrypt vault |
+| 8 | PolyStrata backend key | `AVAILABLE-LLMS.md`, local guides | **Done 2026-12-02** — rotated on jsfai-server + gateway; old key returns 401 |
+| 9 | NVIDIA NIM key | `AVAILABLE-LLMS.md` | Pending — revoke + reissue |
+
+**2026-12-02:** local plaintext copies in `Documents\Default Project`, `Downloads`, and
+`.config\opencode\models.md` were redacted (21 key occurrences), plus the credentials in
+`Downloads\project-status.md`. Values were not written to any synced file.
 
 ## Vault procedure (owner only, on a trusted machine)
 
