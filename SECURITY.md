@@ -51,7 +51,7 @@ Record one row per credential, but **never the secret value itself**:
 | 2026-12-01 | OpenRouter key | OmniRoute gateway connection | all gateway clients | new key `omniroute-2026-12` installed; old `openrouter-key` deleted; gateway request verified | yes |
 | 2026-12-02 | PolyStrata key | jsfai-server `strata-dsv4-ud-iq2_xxs.json` + OmniRoute connection | all gateway clients | new key set on server, service restarted, gateway connection updated; old key 401, new key 200, gateway chat OK | yes |
 | pending | NVIDIA NIM key | NVIDIA account | local scripts | **revoke + reissue** | no |
-| pending (2026-12-03) | VPS root password | VPS console | VPS | scheduled for 2026-12-03 morning | no |
+| 2026-12-02 | VPS root password | VPS `/etc/shadow` (console / Hostinger VNC only) | VPS | generated locally, set over SSH with `chpasswd`; value never printed or written to disk; saved to user's password manager, clipboard cleared | yes — clipboard value re-checked against the shadow hash (yescrypt `$y$`), MATCH |
 | 2026-12-02 | OmniRoute dashboard password | OmniRoute auth | dashboard users | changed in Settings → Security; UI confirmed success | yes |
 | 2026-12-02 | GoDaddy account password | GoDaddy | registrar | password rotated + 2FA handled (user confirmed) | yes |
 
@@ -71,11 +71,12 @@ secret only in the encrypted vault or the service's own config — never in this
   `Downloads\local-llms-via-omniroute.md`, `Downloads\ryzenservercmd's.txt`,
   `.config\opencode\models.md`). `AVAILABLE-LLMS.md` was already redacted.
 - Redacted `Downloads\project-status.md`: VPS root password, OmniRoute dashboard password,
-  GoDaddy login. **VPS root and GoDaddy remain exposed and pending**; the dashboard password was
-  rotated 2026-12-02.
-- **Follow-up:** `~/opencode-server/omniroute-pw.txt` on the VPS still holds the old dashboard
-  password. Update it (or switch those scripts to an access token) the next time the VPS is
-  reachable; it could not be checked from this PC (no VPS SSH key here).
+  GoDaddy login. All three have since been rotated (2026-12-02).
+- **Follow-up:** `/root/opencode-server/omniroute-pw.txt` on the VPS still exists (`644`, 25 bytes)
+  and holds the now-dead dashboard password. Nothing references it (checked `/root`, `/home`,
+  `/opt`, `/etc`, crontabs). Delete it or replace it with an access token.
+- Root password rotation does not affect SSH: `PasswordAuthentication no`,
+  `PermitRootLogin prohibit-password`. Per-machine keys keep working; `vps_key_moba` was untouched.
 - The gateway access key in `opencode.jsonc` is service config, not documentation. Keep it out of
   docs and chat; rotate it only with a coordinated update of every agent's config.
 - Drive was not mounted on this PC during the cleanup, so verify `_hub` copies separately once it is.

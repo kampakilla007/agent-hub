@@ -75,7 +75,12 @@ No password change and no effect on other machines.
 
 ## Notes
 
+- **Pace your connections.** sshd runs the default `MaxStartups 10:30:100`: once ten
+  unauthenticated connections are open it drops ~30% of new ones at random, which shows up as
+  `kex_exchange_identification: read: Connection reset`. Batch remote work into a single `ssh`
+  call instead of looping many quick connections.
 - The VPS root password is for the Hostinger console / recovery only. SSH is key-only
-  (`PasswordAuthentication no`, `PermitRootLogin prohibit-password`).
+  (`PasswordAuthentication no`, `PermitRootLogin prohibit-password`). Rotating the root password
+  does not affect any enrolled key.
 - Do not share the root password with a new machine; enroll its public key instead.
 - If a private key is ever copied to another machine, treat it as shared and rotate it.
