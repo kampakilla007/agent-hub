@@ -42,7 +42,7 @@ Record one row per credential, but **never the secret value itself**:
 | 2026-11-30 | PolyStrata key | PolyStrata server | PolyStrata clients | scrubbed from git + Drive | yes |
 | 2026-11-30 | NVIDIA NIM key | NVIDIA account | local scripts | scrubbed from git + Drive | yes |
 | 2026-12-01 | GitHub OAuth (GCM) | Windows Credential Manager | this PC | revoked + re-authorized | yes |
-| pending | OpenRouter/OmniRoute key | OmniRoute dashboard | all | **revoke + reissue** | no |
+| 2026-12-01 | OpenRouter key | OmniRoute gateway connection | all gateway clients | new key `omniroute-2026-12` installed; old `openrouter-key` deleted; gateway request verified | yes |
 | pending | PolyStrata key | PolyStrata server | PolyStrata | **revoke + reissue** | no |
 | pending | NVIDIA NIM key | NVIDIA account | local scripts | **revoke + reissue** | no |
 
