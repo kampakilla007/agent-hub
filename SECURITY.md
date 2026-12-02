@@ -19,17 +19,36 @@ git config core.hooksPath .githooks
 The hook then blocks commits containing API keys, tokens, private keys, or
 `password = ...`-style credentials. It is local to each clone, so every machine must run it.
 
-## GitHub settings to turn on (owner, in the browser)
+## GitHub settings (updated 2026-12-01)
 
-1. **Secret scanning + push protection** — repo → Settings → Code security and analysis.
-   Free for public repos. Push protection stops a key before it is pushed.
-2. **Protect `main`** — Settings → Branches → Add rule:
-   - Disallow force pushes (re-enable only for a planned history scrub).
-   - Disallow deletions.
-   - Optionally require a pull request before merging.
-3. **Review visibility** — Settings → Danger Zone. Keep public only if the infrastructure
+1. **Secret scanning: ON.** Repo → Settings → Advanced Security → Secret Protection enabled.
+2. **Push protection: ON.** Pushes containing supported secrets are now blocked.
+3. **`main` protected.** Classic branch rule `main`: force pushes blocked, deletions blocked,
+   and the rule applies to administrators. Temporarily edit the rule for a planned history scrub.
+4. **GitHub OAuth credential rotated 2026-12-01.** The Git Credential Manager grant was revoked
+   and re-authorized; the stored Windows credential `git:https://github.com` was deleted and
+   recreated. No personal access tokens exist on the account.
+5. **Still open:** account **2FA is OFF** — enable it at Settings → Password and authentication.
+6. **Review visibility** — Settings → Danger Zone. Keep public only if the infrastructure
    details here (IPs, hostnames, paths) are meant to be public; otherwise make it private.
-4. **Account** — enable 2FA, and revoke any personal access tokens you no longer use.
+
+## Rotation log — what to track for every credential
+
+Record one row per credential, but **never the secret value itself**:
+
+| Date | Credential | Where it lives | Machines using it | Action taken | Verified |
+|------|------------|----------------|-------------------|--------------|----------|
+| 2026-11-30 | OpenRouter/OmniRoute key | OmniRoute gateway (not repo) | all gateway clients | scrubbed from git + Drive | yes |
+| 2026-11-30 | PolyStrata key | PolyStrata server | PolyStrata clients | scrubbed from git + Drive | yes |
+| 2026-11-30 | NVIDIA NIM key | NVIDIA account | local scripts | scrubbed from git + Drive | yes |
+| 2026-12-01 | GitHub OAuth (GCM) | Windows Credential Manager | this PC | revoked + re-authorized | yes |
+| pending | OpenRouter/OmniRoute key | OmniRoute dashboard | all | **revoke + reissue** | no |
+| pending | PolyStrata key | PolyStrata server | PolyStrata | **revoke + reissue** | no |
+| pending | NVIDIA NIM key | NVIDIA account | local scripts | **revoke + reissue** | no |
+
+For each new rotation, note: the credential's name, the system that issues it, every machine or
+config that holds it, the date, and how you verified the old one stopped working. Store the new
+secret only in the encrypted vault or the service's own config — never in this table.
 
 ## Still required after the leak
 
