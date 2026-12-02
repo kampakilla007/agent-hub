@@ -43,12 +43,26 @@ Record one row per credential, but **never the secret value itself**:
 | 2026-11-30 | NVIDIA NIM key | NVIDIA account | local scripts | scrubbed from git + Drive | yes |
 | 2026-12-01 | GitHub OAuth (GCM) | Windows Credential Manager | this PC | revoked + re-authorized | yes |
 | 2026-12-01 | OpenRouter key | OmniRoute gateway connection | all gateway clients | new key `omniroute-2026-12` installed; old `openrouter-key` deleted; gateway request verified | yes |
-| pending | PolyStrata key | PolyStrata server | PolyStrata | **revoke + reissue** | no |
+| 2026-12-02 | PolyStrata key | jsfai-server `strata-dsv4-ud-iq2_xxs.json` + OmniRoute connection | all gateway clients | new key set on server, service restarted, gateway connection updated; old key 401, new key 200, gateway chat OK | yes |
 | pending | NVIDIA NIM key | NVIDIA account | local scripts | **revoke + reissue** | no |
+| pending | VPS root password | VPS console | VPS | rotate (console) | no |
+| pending | OmniRoute dashboard password | OmniRoute auth | dashboard users | rotate | no |
+| pending | GoDaddy account password | GoDaddy | registrar | rotate | no |
 
 For each new rotation, note: the credential's name, the system that issues it, every machine or
 config that holds it, the date, and how you verified the old one stopped working. Store the new
 secret only in the encrypted vault or the service's own config — never in this table.
+
+## Local plaintext cleanup (2026-12-02)
+
+- Redacted 21 hard-coded key occurrences from local guides (`Documents\Default Project\*.md`,
+  `Downloads\local-llms-via-omniroute.md`, `Downloads\ryzenservercmd's.txt`,
+  `.config\opencode\models.md`). `AVAILABLE-LLMS.md` was already redacted.
+- Redacted `Downloads\project-status.md`: VPS root password, OmniRoute dashboard password,
+  GoDaddy login. **Treat all three as exposed and rotate them** (pending rows above).
+- The gateway access key in `opencode.jsonc` is service config, not documentation. Keep it out of
+  docs and chat; rotate it only with a coordinated update of every agent's config.
+- Drive was not mounted on this PC during the cleanup, so verify `_hub` copies separately once it is.
 
 ## Still required after the leak
 
