@@ -63,7 +63,7 @@ Conflict rule: **newest `lastWrite` in Drive wins**. If two machines edited the 
 * VPS: `89.117.23.163` / Tailscale `100.104.79.55`, hostname `vmi3533121`
 * OmniRoute gateway: `http://100.104.79.55:20128`
 * OpenCode web UI: `http://100.104.79.55:4096/app`
-* SSH is key-only: `~/.ssh/vps_key`
+* SSH is key-only; per-machine keys: `_hub/SSH-KEYS.md` (break-glass: `vps_key_moba`).
 
 ## 7. Project status snapshot
 

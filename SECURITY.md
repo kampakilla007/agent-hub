@@ -32,6 +32,12 @@ The hook then blocks commits containing API keys, tokens, private keys, or
 6. **Review visibility** — Settings → Danger Zone. Keep public only if the infrastructure
    details here (IPs, hostnames, paths) are meant to be public; otherwise make it private.
 
+## SSH access (2026-12-02)
+
+- Per-machine key enrolled for `LENOVO-G-LAPTOP` on the VPS (`root`) and `jsfai-server` (`jforsyth`).
+- `vps_key_moba` is break-glass; remove it from both `authorized_keys` once every machine is enrolled.
+- Enrollment/revocation guide: `_hub/SSH-KEYS.md`.
+
 ## Rotation log — what to track for every credential
 
 Record one row per credential, but **never the secret value itself**:
