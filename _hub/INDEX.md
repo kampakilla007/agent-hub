@@ -19,6 +19,7 @@ Plain-language map of the consolidated cloud workspace. Read `AGENTS.md` first f
 | `_hub/scripts/` | Windows + Mac sync scripts | Everyone |
 | `_archive/` | Old/duplicate copies, nothing deleted | Anyone investigating history |
 | `agent-hub/` | Git repo: shared config + instructions | Everyone (`git pull`) |
+| `agent-hub/ops-study/` | OPS Study Mode source (ENCOR/ENARSI guides, flashcards, CML labs, daily tasks) — live at <https://ops.jsfvps.com/study/> | Everyone; see `ops-study/README.md` |
 | `CiscoStudy/` | Cisco study notes/labs | Agent working that project |
 | `drone-mapper/` | Autel drone mapping web app (`app.py`, `static/`, `uploads/`, `analysis/`) | Agent working that project |
 | `model-bench/` | Model benchmarking | Agent working that project |

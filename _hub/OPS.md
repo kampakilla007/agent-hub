@@ -85,6 +85,20 @@ Run the local collector by hand after changes:
 /usr/local/bin/ops-host-status && cat /opt/ops/data/host-status.json
 ```
 
+## Study Mode (ENCOR / ENARSI)
+
+`/study/` — chapter study guides with flash cards, key terms, CLI/configs, CML lab cards and
+daily tasks. Progress is written to `/opt/ops/data/study/progress.json`; the chapter map is
+seeded once from `/app/seed/books.json` into `/opt/ops/data/study/books.json`.
+
+- Code: `ops-study/` in this repo (`study.js`, `public/study/*`, integration notes)
+- CML labs link to `https://10.10.40.10/` from the user's network; the VPS cannot reach it,
+  so nothing is proxied or automated
+- Large media stays at source (Drive / YouTube / local) — the VPS stores metadata only
+- Shown in the dashboard under **PROJECTS** as *OPS · Study Mode — in progress upgrading*
+
+Full detail: `ops-study/README.md`.
+
 ## Rebuild / update
 
 ```bash

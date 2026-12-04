@@ -100,6 +100,14 @@
       "remote": "https://github.com/kampakilla007/agent-hub.git"
     },
     {
+      "id": "ops-study",
+      "name": "OPS Study Mode",
+      "path": "Projects/agent-hub/ops-study",
+      "status": "in-progress-upgrading",
+      "kind": "study-guide",
+      "notes": "Live at https://ops.jsfvps.com/study/ — ENCOR/ENARSI chapters, flashcards, key terms, CLI, CML labs, daily tasks. Data: /opt/ops/data/study/"
+    },
+    {
       "id": "pi5-case",
       "name": "Pi5 + 7in screen + EF ECOFLOW 25000 case",
       "path": "legacy-local: ~/Documents/Default Project/JSFI_CASE_Pi5_Screen_PowerBank.3mf",
