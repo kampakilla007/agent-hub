@@ -99,6 +99,31 @@ seeded once from `/app/seed/books.json` into `/opt/ops/data/study/books.json`.
 
 Full detail: `ops-study/README.md`.
 
+## PRACTICE — interview prep, no Google login
+
+`https://ops.jsfvps.com` → **PRACTICE**. Self-contained: question bank, progress and AI grading
+all live on the VPS, so there is no account, no Drive, no login.
+
+| Thing | Detail |
+|---|---|
+| Question bank | `app/bank/interview.json` — **50 questions, 10 each** in Networking, Security, IT Management, Cloud & Systems, Behavioral |
+| Modes | **Flashcards** (reveal, self-rate), **Quiz** (multiple choice, instant scoring), **Mock interview** (type an answer, get graded) |
+| Grading | `POST /api/interview/grade` → OmniRoute free model (`auto`) → score /10, what was strong, what was missing, a tighter phrasing |
+| Progress | `POST /api/interview/progress` → `/opt/ops/data/interview.json`, keyed by question id |
+
+Add questions to `interview.json` and rebuild — **keep the `id` stable**, progress is keyed on it.
+Each question carries `q`, `points` (model answer), `tips` (coach note) and, for quiz items,
+`choices` + `answer`.
+
+## BOARD — whiteboard
+
+`https://ops.jsfvps.com` → **BOARD**. Canvas for drawing topologies and diagrams while you practise.
+
+* Tools: pen, line, arrow, box, circle, text, eraser; 8 colours, adjustable stroke.
+* Undo / redo / clear, export to PNG, and named boards saved server-side.
+* Storage: `/opt/ops/data/boards/<name>.json`, edited via `PUT /api/boards/<name>`.
+* Board names are validated against `^[a-z0-9][a-z0-9._-]{0,63}$` — no path traversal.
+
 ## Rebuild / update
 
 ```bash
