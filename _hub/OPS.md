@@ -35,11 +35,28 @@ Other `.env` settings: `OMNIROUTE_URL=http://127.0.0.1:20128`,
 Cloudflare Access). `CF_API_TOKEN` / `CF_ZONE_ID` are empty — INSIGHT edge stats stay off until a
 Cloudflare token with *Zone → Analytics → Read* is added.
 
-## Host facts collector
+## Host facts collector (multi-host)
 
-`/usr/local/bin/ops-host-status` (from `host-status.sh`) writes `/opt/ops/data/host-status.json`
-(reboot-required flag, pending apt updates, whether hermes is installed/active). Cron:
-`/etc/cron.d/ops-host-status`, every 15 min. Run it by hand after changes:
+`host-status.sh` writes one JSON per host with cpus, load, memory, disk, uptime,
+reboot-required flag, pending apt updates and whether hermes is installed/active.
+`/api/host` returns `{ "hosts": [ ... ] }` and the SERVERS panel renders one card per host.
+
+| Host | Where the script runs | Where the JSON lands |
+|---|---|---|
+| `vps-01` | `/usr/local/bin/ops-host-status` on the VPS | `/opt/ops/data/host-status.json` |
+| `jsfai-server` | `~/.local/bin/ops-host-status` (user crontab) | `/home/jforsyth/.local/state/ops-host/status.json`, **pulled** by the VPS into `/opt/ops/data/hosts/jsfai-server.json` |
+
+Cron on the VPS: `/etc/cron.d/ops-host-status`, every 15 min — one line for the local host,
+one `scp` line per remote host. The VPS's own `id_ed25519` is enrolled on `jsfai-server`
+(`jforsyth@100.125.73.21`); there is no passwordless sudo there, so the collector lives in
+the user's home and runs from the user crontab.
+
+Adding another host: install `host-status.sh` there with `HOST_LABEL=<name>` and a writable
+`OUT`, then add one `scp` line to the VPS cron writing `/opt/ops/data/hosts/<name>.json`.
+A host that has not reported for 30 min shows as **no report** on the panel and trips the
+nav badge.
+
+Run the local collector by hand after changes:
 
 ```bash
 /usr/local/bin/ops-host-status && cat /opt/ops/data/host-status.json

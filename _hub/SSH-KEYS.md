@@ -9,7 +9,12 @@ removed once every machine has its own key.
 | Machine | Key comment | Enrolled | Access |
 |---|---|---|---|
 | LENOVO-G-LAPTOP | `LENOVO-G-LAPTOP` | 2026-12-02 | VPS `root`, jsfai `jforsyth` |
+| vmi3533121 (VPS) | `root@vmi3533121` | 2026-12-04 | jsfai `jforsyth` — pulls `ops-host-status` JSON for the OPS page |
 | break-glass | `vps_key_moba` | legacy | VPS + jsfai — retire after enrollment |
+
+**Pending:** the second home server at `10.10.40.23` is not on Tailscale and has no key
+enrolled yet. Once it is reachable, generate a key there and add it to the OPS monitoring
+per `_hub/OPS.md`.
 
 ## Add a machine
 
