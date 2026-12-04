@@ -1,6 +1,9 @@
 # AGENTS.md — Shared Instructions for All opencode Instances
 
-## Last Updated: August 27, 2026
+## Last Updated: December 4, 2026
+
+**Setting up a new machine or a new agent?** Read `_hub/AGENT-BRIEFING.md` first — it covers the
+fleet, the gateway, and the per-OS setup checklist for Windows and macOS.
 
 ---
 

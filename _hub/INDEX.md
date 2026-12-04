@@ -6,6 +6,7 @@ Plain-language map of the consolidated cloud workspace. Read `AGENTS.md` first f
 
 | Path | What it is | Who should read it |
 |------|------------|--------------------|
+| `_hub/AGENT-BRIEFING.md` | Onboarding for a new agent — fleet, gateway, rules | Paste into any new agent first |
 | `_hub/AGENTS.md` | Rules every agent follows | Everyone, every session |
 | `_hub/INDEX.md` | This file — orientation | Everyone |
 | `_hub/manifest.json` | Machine-readable project registry | Agents / scripts |
