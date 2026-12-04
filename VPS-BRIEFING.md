@@ -16,7 +16,7 @@
 | Device | IP | Hostname |
 |--------|-----|----------|
 | VPS | 100.104.79.55 | vmi3533121 |
-| MacBook Pro | 100.104.160.43 | — |
+| MacBook Pro | 100.104.160.43 | MacBook Pro (OS hostname contains a space) |
 | Alienware Laptop | 100.84.22.73 | lpt-aw1 |
 
 ## Docker Containers

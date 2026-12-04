@@ -22,16 +22,22 @@
       "notes": "Primary Windows laptop; MCP servers: blender, fusion360, visio, playwright, context7, filesystem, sequential-thinking"
     },
     {
-      "hostname": "windows-desktop",
+      "hostname": "aw-pc2025",
       "os": "windows",
-      "stateFile": "_hub/state/windows-desktop.json",
-      "notes": "Second Windows machine — confirm hostname on first sync"
+      "stateFile": "_hub/state/aw-pc2025.json",
+      "notes": "Second Windows machine — AW-PC2025, Windows 11 26H2; Tailscale 100.102.195.22"
     },
     {
       "hostname": "macbook-pro",
       "os": "macos",
       "stateFile": "_hub/state/macbook-pro.json",
-      "notes": "Tailscale 100.104.160.43"
+      "notes": "OS hostname is literally \"MacBook Pro\" (contains a space); Tailscale 100.104.160.43; Ollama on :11434 (12 models, olm/*)"
+    },
+    {
+      "hostname": "lpt-aw1",
+      "os": "windows",
+      "stateFile": "_hub/state/lpt-aw1.json",
+      "notes": "Alienware laptop, OS hostname LPT-AW1, Windows 11 25H2; Tailscale 100.84.22.73; last seen 2026-11-17"
     },
     {
       "hostname": "vmi3533121",

@@ -34,9 +34,15 @@ you use it. Two sources of truth:
 |---|---|---|---|
 | `vmi3533121` | Ubuntu 26.04 (VPS) | `100.104.79.55` (Tailscale), `89.117.23.163` (public, SSH only) | OmniRoute gateway `:20128`, OpenCode server `:4096`, `jsf-ops` status page `:8088`, Hermes, cloudflared tunnel |
 | `jsfai-server` | Ubuntu 26.04 Pro (Ryzen AI MAX+ 395) | `100.125.73.21` | PolyStrata (`:8080`), Ollama, Docker. 32 cores / 122 GB / 1.8 TB |
-| `macbook-pro` | macOS | `100.104.160.43` | Ollama (12 models) |
-| `lenovo-g-laptop` | Windows | `100.112.80.5` | primary Windows laptop, LM Studio |
-| *(your machine)* | Windows / macOS | run `hostname` | add yourself to `_hub/manifest.json` and `_hub/state/<hostname>.json` |
+| `macbook-pro` | macOS | `100.104.160.43` | Ollama (12 models, `olm/*`) |
+| `lenovo-g-laptop` | Windows 11 26H2 | `100.112.80.5` | primary Windows laptop, LM Studio (`lms/*`) |
+| `aw-pc2025` | Windows 11 26H2 | `100.102.195.22` | second Windows machine |
+| `lpt-aw1` | Windows 11 25H2 | `100.84.22.73` | Alienware laptop |
+
+**Names are not the same thing.** Tailscale shows a MagicDNS name (`macbook-pro`), the OS reports
+its own hostname (`MacBook Pro`), and the two can differ — including having spaces. Use the
+MagicDNS-style lowercase name for files (`_hub/state/<name>.json`, SSH key comments) and quote
+anything that came from `hostname` on macOS.
 
 Home network server at `10.10.40.23` — **not on Tailscale yet**, not monitored, not reachable
 from here. Don't assume anything about it.
@@ -54,9 +60,10 @@ auth     Authorization: Bearer <this machine's gateway key>
 scope    tailnet only (UFW allows 20128/tcp from 100.64.0.0/10) → start Tailscale first
 ```
 
-**One key per machine**, named after the machine (`opencode-macbook`, `opencode-windows`,
-`opencode-windows-2`, …). Create it in the OmniRoute dashboard → **API Keys**. Keeping keys
-separate means revoking one machine never disturbs the others.
+**One key per machine**, named `opencode-<tailscale-name>` — `opencode-macbook`,
+`opencode-lpt-aw1`, `opencode-aw-pc2025`, and so on. Create it in the OmniRoute dashboard →
+**API Keys**, ideally from the machine that will use it, so the value never has to travel.
+Keeping keys separate means revoking one machine never disturbs the others.
 
 Through that single key you can reach **1,437 models across 20 provider prefixes**:
 
