@@ -308,43 +308,81 @@ curl -s http://localhost:11434/v1/models | python3 -m json.tool
 
 ## Setup for New Machines
 
-When configuring OpenCode on a new machine, add all providers to `opencode.jsonc`:
+**Rule: agents talk to the OmniRoute gateway only.** Never configure a provider key or a
+provider port on a workstation — every connection (NVIDIA NIM, OpenRouter, OpenCode Go,
+PolyStrata, the Ollama boxes) lives behind the gateway. A machine that can reach the gateway can
+see **all 1,437 models across 20 provider prefixes** with one key.
 
-```json
+### What a new machine needs
+
+| # | Thing | Why |
+|---|---|---|
+| 1 | **Tailscale** signed in to `jforsyth32@` | the gateway is only reachable on the tailnet (UFW allows `20128/tcp` from `100.64.0.0/10`) |
+| 2 | **`agent-hub`** repo cloned | source of truth for instructions: `AGENTS.md`, `AVAILABLE-LLMS.md`, `_hub/*` |
+| 3 | **`~/.config/opencode/opencode.jsonc`** | one `vps-gateway` provider block — see below |
+| 4 | **Its own gateway key** | create a key named after the machine in OmniRoute (dashboard → API Keys) so usage is isolated and one machine can be revoked without touching the rest |
+| 5 | *(optional)* SSH key enrolled | only if the agent must touch the VPS or `jsfai-server` — see `_hub/SSH-KEYS.md` |
+
+### `opencode.jsonc`
+
+```jsonc
 {
-  "providers": {
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
     "vps-gateway": {
-      "name": "VPS Gateway (OmniRoute)",
-      "package": "@opencode/ai/providers/openai-compatible",
-      "settings": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "VPS OmniRoute Gateway",
+      "options": {
         "baseURL": "http://100.104.79.55:20128/v1",
-        "apiKey": "[REDACTED-API-KEY]"
+        "apiKey": "<this machine's gateway key, from OmniRoute dashboard>"
       },
       "models": {
-        "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free": {
-          "name": "Nemotron 3 Ultra 550B :free (1M ctx)"
-        }
-      }
-    },
-    "nvidia-nim": {
-      "name": "NVIDIA NIM (Free)",
-      "package": "@opencode/ai/providers/openai-compatible",
-      "settings": {
-        "baseURL": "https://integrate.api.nvidia.com/v1",
-        "apiKey": "[REDACTED-API-KEY]"
-      }
-    },
-    "polystrata": {
-      "name": "PolyStrata (Ryzen AI PC)",
-      "package": "@opencode/ai/providers/openai-compatible",
-      "settings": {
-        "baseURL": "http://100.125.73.21:8080/v1",
-        "apiKey": "[REDACTED-API-KEY]"
+        "auto/best-free":      { "name": "Best Free (auto)" },
+        "auto/offline":        { "name": "Offline (local-first)" },
+        "auto/coding:free":    { "name": "Coding (free auto)" }
       }
     }
-  }
+  },
+  "model": "vps-gateway/auto/coding:free"
 }
 ```
+
+Add named entries under `models` only for the ids you want in a picker — the gateway already
+serves every id over `/v1/models`, so nothing is lost by listing a few.
+
+**Do not** add `nvidia-nim`, `polystrata`, `openrouter` or any other provider directly. That was
+the old guidance and it put provider keys on workstations; those keys now live only in the
+gateway. See `SECURITY.md`.
+
+### Verify it works
+
+```bash
+# model catalog (should list 1,400+ ids)
+curl -s -H "Authorization: Bearer $KEY" http://100.104.79.55:20128/v1/models | head -c 200
+
+# a real chat round-trip
+curl -s http://100.104.79.55:20128/v1/chat/completions \
+  -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
+  -d '{"model":"auto/coding:free","messages":[{"role":"user","content":"Say OK"}]}'
+```
+
+### Where the connections actually live
+
+The gateway holds them all — the workstation never sees a provider key:
+
+| Prefix | Backed by | Where it runs |
+|---|---|---|
+| `openrouter/*` | OpenRouter | gateway connection |
+| `opencode-go/*` | OpenCode Go plan | gateway connection (`omniroute` service account key) |
+| `opencode-zen/*` | OpenCode Zen | gateway connection |
+| `nvidia/*` | NVIDIA NIM | gateway connection |
+| `ps/*`, `ryz/*` | PolyStrata / Ollama | `jsfai-server` (`100.125.73.21`) |
+| `olm/*` | Ollama | MacBook Pro (`100.104.160.43`) |
+| `lms/*`, `lmse/*` | LM Studio | this laptop |
+| `auto/*` | OmniRoute free-only routers | gateway |
+
+Fleet status (which box is up, load, updates) is at <https://ops.jsfvps.com> or
+<http://100.104.79.55:8088> over the tailnet. See `_hub/OPS.md`.
 
 ---
 
