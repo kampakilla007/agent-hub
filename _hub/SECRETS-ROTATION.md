@@ -10,7 +10,7 @@ It has been replaced in the hub by `redacted/project-status.md`. Assume the orig
 | # | Secret | Where it appeared | Action |
 |---|--------|-------------------|--------|
 | 1 | VPS root console password | `project-status.md` | **Done 2026-12-02** — rotated over SSH with `chpasswd`; new value only in the user's password manager; verified against `/etc/shadow` |
-| 2 | OpenCode web UI login password | `project-status.md` | Pending — rotate, update container env |
+| 2 | OpenCode web UI login password | `project-status.md` | Pending — lives in `/root/opencode-server/.env` (now mode `600`); rotate there and recreate the container |
 | 3 | OmniRoute dashboard password | `project-status.md` | **Done 2026-12-02** — changed in Settings → Security; update `~/opencode-server/omniroute-pw.txt` if scripts still use it |
 | 4 | OpenRouter API key (partial shown) | `project-status.md`, `AVAILABLE-LLMS.md`, `opencode/cloud.json` | **Done 2026-12-01** — new key `omniroute-2026-12` in gateway, old key deleted |
 | 5 | OpenCode Zen API key (partial shown) | `project-status.md` | Pending — revoke (account out of credits) |

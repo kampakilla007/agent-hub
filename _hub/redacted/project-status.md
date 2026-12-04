@@ -12,9 +12,10 @@
 - Public IP: `89.117.23.163`; Hostname: `vmi3533121`
 - OS: Ubuntu 26.04.1 LTS
 - Tailscale IP: `100.104.79.55` (hostname `vmi3533121`)
-- SSH key: `~/.ssh/vps_key` (ed25519); key-only auth, password auth disabled
+- SSH key: per-machine keys (see `_hub/SSH-KEYS.md`); key-only auth, password auth disabled
 - Root console password: **[REDACTED — encrypted vault]**
-- Note: SSH via public IP works; Tailscale IP gave "Permission denied" from the laptop
+- Note: SSH works over both the public IP and Tailscale; the public IP drops connections at random
+  under SSH scanner load (`MaxStartups`), so prefer `root@100.104.79.55` with the machine key.
 
 ### Tailscale network
 - Windows laptop: `100.84.22.73` (`lpt-aw1`)
@@ -125,7 +126,8 @@ chrome-devtools, context7, filesystem, playwright, sequential-thinking, openscad
 - Git: available on the current desktop (`lenovo-g-laptop`); older notes said not installed — verify per machine
 - OpenCode Desktop: `C:\Users\jforsyth\AppData\Local\Programs\@opencode-aidesktop\OpenCode.exe`
 - Config: `C:\Users\jforsyth\.config\opencode\opencode.jsonc`
-- SSH private key: `C:\Users\jforsyth\.ssh\vps_key`
+- SSH private key: per-machine, e.g. `C:\Users\jforsyth\.ssh\id_ed25519_lenovo-g-laptop`
+  (see `_hub/SSH-KEYS.md`; the old shared `vps_key` path is retired)
 
 ## Encrypted credentials
 

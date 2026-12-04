@@ -72,9 +72,11 @@ secret only in the encrypted vault or the service's own config — never in this
   `.config\opencode\models.md`). `AVAILABLE-LLMS.md` was already redacted.
 - Redacted `Downloads\project-status.md`: VPS root password, OmniRoute dashboard password,
   GoDaddy login. All three have since been rotated (2026-12-02).
-- **Follow-up:** `/root/opencode-server/omniroute-pw.txt` on the VPS still exists (`644`, 25 bytes)
-  and holds the now-dead dashboard password. Nothing references it (checked `/root`, `/home`,
-  `/opt`, `/etc`, crontabs). Delete it or replace it with an access token.
+- **VPS file cleanup (2026-12-04):** `/root/opencode-server/omniroute-pw.txt` deleted (held the dead
+  dashboard password; nothing referenced it). `/root/opencode-server/.env` was world-readable
+  (`644`) and holds two **live** passwords (`INITIAL_PASSWORD`, `OPENCODE_SERVER_PASSWORD` — the
+  OpenCode web UI login) → set to `600`. Those two still need rotating independently; rotating
+  means editing that `.env` and recreating the `opencode-server` container.
 - Root password rotation does not affect SSH: `PasswordAuthentication no`,
   `PermitRootLogin prohibit-password`. Per-machine keys keep working; `vps_key_moba` was untouched.
 - The gateway access key in `opencode.jsonc` is service config, not documentation. Keep it out of

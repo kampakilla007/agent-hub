@@ -51,6 +51,8 @@
 - **cpuvets.com** — Built, needs hosting
 
 ## Credential Locations
-- SSH keys: ~/.ssh/vps_key
-- OmniRoute password: See dashboard
-- OpenRouter key: See OmniRoute dashboard
+- SSH: per-machine public keys in `~/.ssh/authorized_keys`; see `_hub/SSH-KEYS.md`
+  (break-glass key `vps_key_moba` opens both the VPS and `jsfai-server` — retire it once all
+  machines are enrolled). Root password: password manager / Hostinger console only.
+- OmniRoute dashboard password: password manager (2FA enabled)
+- OpenRouter key: inside the OmniRoute gateway only — never copied to a machine or a file
