@@ -84,6 +84,12 @@ secret only in the encrypted vault or the service's own config — never in this
 - **Gateway key consumers** (all must be updated together when it rotates):
   `opencode.jsonc` on each machine, and `/root/.hermes/.env`
   (`HERMES_CUSTOM_127_0_0_1_20128_FE9AFA17_API_KEY`) on the VPS. See `_hub/HERMES.md`.
+- **Per-key isolation:** agents use named gateway keys rather than the shared one where possible
+  (`opencode-windows`, `opencode-windows-local`, `opencode-macbook`, and `ops` for the OPS page).
+  Revoking one key does not disturb the others, so a compromise can be contained to a single app.
+- `/opt/ops/.env` on the VPS holds only the `ops` gateway key (mode `600`, root-owned). It is the
+  last gateway consumer added; revoke the `ops` key in the dashboard and drop a new one there if
+  that key is ever exposed. See `_hub/OPS.md`.
 - Drive was not mounted on this PC during the cleanup, so verify `_hub` copies separately once it is.
 
 ## Still required after the leak
