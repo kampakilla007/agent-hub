@@ -1,0 +1,16 @@
+﻿{
+    "driveRoot":  "D:\\My Drive",
+    "projectsFolder":  "Projects",
+    "storageMode":  "source-of-truth",
+    "projects":  [
+                     "CiscoStudy",
+                     "consolidation",
+                     "drone-mapper",
+                     "model-bench",
+                     "netops-hub",
+                     "poly-strata",
+                     "typing-practice",
+                     "agent-hub"
+                 ],
+    "lastConfiguredAt":  "2026-11-30T18:05:43.0908361-07:00"
+}

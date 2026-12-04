@@ -19,12 +19,29 @@ cd "$HUB_DIR"
 echo "Pulling latest changes..."
 git pull origin main 2>/dev/null || git pull origin master 2>/dev/null || echo "No remote changes"
 
-# Install opencode plugin if it exists
-if [ -f "$HUB_DIR/plugins/agent-hub-sync.js" ]; then
-    PLUGIN_DIR="$HOME/.config/opencode/plugins"
-    mkdir -p "$PLUGIN_DIR"
-    cp "$HUB_DIR/plugins/agent-hub-sync.js" "$PLUGIN_DIR/"
-    echo "Plugin installed: agent-hub-sync.js"
+# Install opencode plugins (git sync + Google Drive save process)
+PLUGIN_DIR="$HOME/.config/opencode/plugins"
+mkdir -p "$PLUGIN_DIR"
+for plugin in agent-hub-sync.js google-drive-sync.js; do
+    if [ -f "$HUB_DIR/plugins/$plugin" ]; then
+        cp "$HUB_DIR/plugins/$plugin" "$PLUGIN_DIR/"
+        echo "Plugin installed: $plugin"
+    fi
+done
+
+# Windows: the shared Drive script lives in this repo, so it arrives with git pull.
+# Run: powershell -ExecutionPolicy Bypass -File "$HUB_DIR/scripts/google-drive-sync.ps1" -Action setup
+
+# Point every device's global config at the shared AGENTS.md in agent-hub.
+INSTALLER="$HUB_DIR/scripts/install-global-instructions.js"
+if [ -f "$INSTALLER" ]; then
+    if command -v node >/dev/null 2>&1; then
+        node "$INSTALLER"
+    elif command -v bun >/dev/null 2>&1; then
+        bun "$INSTALLER"
+    else
+        echo "Neither node nor bun found - cannot install shared instructions automatically."
+    fi
 fi
 
 # Install shared opencode config template on first-run only.

@@ -46,6 +46,32 @@ ssh -i ~/.ssh/<machine-key> root@100.104.79.55
 - Never put the actual OmniRoute/OpenRouter API key in this repo — use the
   placeholder and let each gateway hold the real key.
 
+## Google Drive — Source of Truth for All Projects
+- **Drive root:** auto-detected (usually `C:\Users\jorsyth\Google Drive`); override in `google-drive.config.json` or via `-DriveRoot`.
+- **Projects live in:** `<DriveRoot>\Projects\`. This includes the 7 projects under `Default Project` **and** `agent-hub` itself.
+- **Old paths still work:** each original path is a directory junction pointing into Drive. Work normally; every write lands in Google Drive.
+- **One shared process:** `scripts\google-drive-sync.ps1` (Windows) or `scripts/google-drive-sync.sh` (macOS) — every agent uses the same actions, not a bespoke process.
+  - `setup` — move projects into Drive and create the junctions/symlinks (one-time / repair).
+  - `save` — confirm all projects are Drive-backed (runs on session idle).
+  - `verify` — check Drive root, config, plugin, links and docs (runs on session start).
+  - `status` — human-readable overview.
+  - Windows only: `-Action pull` — pull `agent-hub` (kept separate; the git plugin also does this).
+- **Git is still in the loop:** `agent-hub-sync.js` continues to pull on start and push on idle. Drive is added alongside git, not instead of it. Note that `.git` folders now live inside Drive too.
+- **Never create a second copy of a project outside Drive.** If you need a scratch copy, put it inside `<DriveRoot>\Projects\` or delete it when done.
+
+## OpenCode Agent Sync (all devices)
+- **OpenCode Go / Console** provides models, budgets, policies and shared
+  instructions to every `/connect`-ed device — it does **not** sync local files.
+- **Global instructions:** every machine's `~/.config/opencode/opencode.jsonc`
+  includes `"instructions": ["~/agent-hub/AGENTS.md"]` (installed by
+  `scripts/install-global-instructions.js`), so all agents load this file in
+  every project.
+- **Hard rules:** Console workspace Policies enforce the free-models allowlist;
+  the same `policies` block is in `opencode/cloud.json` as a fallback.
+  See `CONSOLE-SETUP.md` for the Console steps and policy JSON.
+- **File layer:** `agent-hub` git repo + Google Drive junctions carry AGENTS.md,
+  agents, plugins and projects; `sync.sh` and the bootstraps install them.
+
 ## Project Status
 - **Bitcloudit.com:** Live, SSL + Cloudflare active
 - **CPUVets.com:** Built, needs hosting
@@ -63,3 +89,6 @@ ssh -i ~/.ssh/<machine-key> root@100.104.79.55
 3. Pull this repo before starting work
 4. Push changes when done
 5. Keep VPS-BRIEFING.md updated with infrastructure changes
+6. All project saves go to Google Drive through `scripts\google-drive-sync.ps1` (Windows) / `scripts/google-drive-sync.sh` (macOS) — no per-agent variations
+7. Work inside the Drive-backed paths (old paths are junctions/symlinks into Drive), never in a local duplicate
+8. Use the same workspace on every device (`/connect`) so Console policies and shared instructions apply; see `CONSOLE-SETUP.md`

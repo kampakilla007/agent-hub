@@ -53,6 +53,32 @@ cd ~/agent-hub && git pull    # Get latest
 cd ~/agent-hub && ./sync.sh   # Push your changes
 ```
 
+### Google Drive (projects are the source of truth)
+All projects — the 7 under `Default Project` plus this `agent-hub` repo — are
+stored in `<Google Drive>\Projects\`. The original paths are directory
+junctions/symlinks into that folder, so existing tools/configs keep working
+while every write goes straight to Drive.
+
+```powershell
+# One-time (or to repair links after a Drive path change):
+.\scripts\google-drive-sync.ps1 -Action setup
+
+# What the agents run automatically:
+.\scripts\google-drive-sync.ps1 -Action verify   # session start
+.\scripts\google-drive-sync.ps1 -Action save     # session idle
+.\scripts\google-drive-sync.ps1 -Action status   # manual overview
+```
+
+```bash
+# macOS
+bash ./scripts/google-drive-sync.sh setup
+bash ./scripts/google-drive-sync.sh verify
+```
+
+`google-drive-sync.js` is installed alongside `agent-hub-sync.js`: git still
+pulls/pushes this repo, and the Drive plugin checks that every project is
+Drive-backed. See `AGENTS.md` rule 6 — all agents use this same script.
+
 ## Sensitive Data
 Passwords and API keys are NOT stored here. See `VPS-BRIEFING.md` for credential locations.
 
