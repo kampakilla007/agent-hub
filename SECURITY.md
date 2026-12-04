@@ -79,6 +79,9 @@ secret only in the encrypted vault or the service's own config — never in this
   `PermitRootLogin prohibit-password`. Per-machine keys keep working; `vps_key_moba` was untouched.
 - The gateway access key in `opencode.jsonc` is service config, not documentation. Keep it out of
   docs and chat; rotate it only with a coordinated update of every agent's config.
+- **Gateway key consumers** (all must be updated together when it rotates):
+  `opencode.jsonc` on each machine, and `/root/.hermes/.env`
+  (`HERMES_CUSTOM_127_0_0_1_20128_FE9AFA17_API_KEY`) on the VPS. See `_hub/HERMES.md`.
 - Drive was not mounted on this PC during the cleanup, so verify `_hub` copies separately once it is.
 
 ## Still required after the leak
