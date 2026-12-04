@@ -126,6 +126,10 @@ Each question carries `q`, `points` (model answer), `tips` (coach note) and, for
 
 ## Rebuild / update
 
+The **full source** of this dashboard lives in `ops-app/` in this repo — including Study Mode and
+the PRACTICE/BOARD work. Deploy from that tree, and read its `README.md` for the merge discipline
+before you copy anything onto the VPS.
+
 ```bash
 cd /opt/ops && docker compose up -d --build && docker compose logs --tail=20
 ```

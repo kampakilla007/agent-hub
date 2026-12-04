@@ -1,0 +1,633 @@
+{
+  "version": 1,
+  "note": "Question bank for the JSF OPS PRACTICE page. No secrets. Add questions freely; progress is keyed by question id, so keep ids stable.",
+  "domains": [
+    { "id": "networking", "name": "Networking", "blurb": "Routing, switching, TCP/IP, DNS, troubleshooting under pressure." },
+    { "id": "security", "name": "Security", "blurb": "Threats, defences, incident response, GRC, hardening." },
+    { "id": "it-management", "name": "IT Management", "blurb": "Leading teams, projects, budgets, vendors, change." },
+    { "id": "cloud", "name": "Cloud & Systems", "blurb": "Virtualisation, Linux, storage, containers, hybrid." },
+    { "id": "behavioral", "name": "Behavioral", "blurb": "STAR stories: conflict, failure, pressure, ownership." }
+  ],
+  "questions": [
+    {
+      "id": "net-01", "domain": "networking", "level": "mid", "type": "open",
+      "q": "A user reports they can reach the internet but not a server on the same subnet by name. Walk me through your troubleshooting.",
+      "points": [
+        "Clarify the symptom: ping the IP vs the name, to separate name resolution from reachability.",
+        "Check local config first: ipconfig /all or ip a — address, mask, gateway, DNS servers.",
+        "Test DNS deliberately: nslookup/dig the name. Does it fail, return the wrong record, or time out?",
+        "If DNS fails: try a public resolver to isolate client DNS vs DNS server. Check /etc/hosts or hosts file for stale overrides.",
+        "If DNS resolves but the host is unreachable: ping the IP, check ARP table, check for an ACL or host firewall.",
+        "Check whether it is one user or many — that decides whether you troubleshoot the endpoint or the network.",
+        "Confirm recent change: firewall rule, VLAN move, DNS record change."
+      ],
+      "tips": "Say the order out loud: scope → name vs IP → DNS → path → policy. Interviewers are listening for a method, not a lucky guess."
+    },
+    {
+      "id": "net-02", "domain": "networking", "level": "mid", "type": "open",
+      "q": "What is the difference between a hub, a switch and a router, and where does each belong today?",
+      "points": [
+        "Hub: Layer 1, repeats every frame to every port, one collision domain. Effectively obsolete.",
+        "Switch: Layer 2, forwards on MAC addresses, each port its own collision domain, one broadcast domain per VLAN.",
+        "Router: Layer 3, forwards on IP addresses, separates broadcast domains, applies routing policy and NAT.",
+        "Today: switches at the access layer with VLANs, routers/L3 switches or firewalls at the distribution/core, and a firewall at the edge.",
+        "Modern reality: most 'routers' are also firewalls, and most access switches do inter-VLAN routing."
+      ],
+      "tips": "Anchor each device to the OSI layer and to the boundary it draws (collision vs broadcast domain)."
+    },
+    {
+      "id": "net-03", "domain": "networking", "level": "junior", "type": "mcq",
+      "q": "Which device breaks up a broadcast domain?",
+      "choices": ["Hub", "Switch", "Router", "Repeater"],
+      "answer": 2,
+      "points": [
+        "A router (or any Layer 3 interface) is the boundary of a broadcast domain.",
+        "A switch without VLANs keeps everyone in one broadcast domain; VLANs then segment it at Layer 2.",
+        "Hubs and repeaters are Layer 1 and widen both collision and broadcast domains."
+      ],
+      "tips": "Broadcast domain = Layer 3 boundary. Collision domain = Layer 2 port boundary."
+    },
+    {
+      "id": "net-04", "domain": "networking", "level": "senior", "type": "open",
+      "q": "Explain TCP's three-way handshake and what happens when it fails halfway through.",
+      "points": [
+        "SYN → SYN/ACK → ACK. Each side exchanges initial sequence numbers and window sizes.",
+        "Half-open: if SYN/ACK never returns, the client retries with exponential backoff, then gives up (connection timed out).",
+        "If the SYN is dropped silently vs answered with RST: RST means something actively refused (port closed or firewall reject), silence means filtered (drop) — that distinction tells you where to look.",
+        "SYN flood protection: SYN cookies, half-open queue limits, connection rate limiting on the firewall.",
+        "Debugging tools: tcpdump/Wireshark, ss -tan, netstat counters, SYN_RECV sockets in ss."
+      ],
+      "tips": "The RST vs timeout distinction is what separates a good answer from a textbook recital."
+    },
+    {
+      "id": "net-05", "domain": "networking", "level": "mid", "type": "open",
+      "q": "How does DNS resolution work end to end, and where can it fail?",
+      "points": [
+        "Stub resolver asks the recursive resolver; recursive checks cache, then root → TLD → authoritative.",
+        "Caching at every level with TTLs; a stale or negative-cached record is a very common cause.",
+        "Failure points: client resolver config, hosts file, split-horizon/DNS views, missing or wrong record, TTL not yet expired after a change, DNSSEC validation failure, firewall blocking UDP/TCP 53.",
+        "TCP 53 matters for large responses and zone transfers — UDP-only rules break things.",
+        "Tools: dig +trace, dig @server, nslookup, checking both the internal and public view."
+      ],
+      "tips": "Mention TTL and negative caching — interviewers love that you know why a fix 'did not take'."
+    },
+    {
+      "id": "net-06", "domain": "networking", "level": "junior", "type": "mcq",
+      "q": "A host has IP 10.1.2.3/24. Which of these is on the same subnet?",
+      "choices": ["10.1.3.3", "10.1.2.254", "10.2.2.3", "172.16.2.3"],
+      "answer": 1,
+      "points": [
+        "/24 means the first three octets are the network: 10.1.2.0 – 10.1.2.255.",
+        "10.1.2.254 is in that range; the others differ in the third or second octet.",
+        "Usable host range is .1 – .254, with .255 broadcast and .0 network."
+      ],
+      "tips": "Be able to do /24, /25 and /23 in your head — it comes up constantly."
+    },
+    {
+      "id": "net-07", "domain": "networking", "level": "senior", "type": "open",
+      "q": "You have intermittent packet loss between two sites over an MPLS link. How do you isolate it?",
+      "points": [
+        "Quantify it first: continuous ping and MTR/traceroute from both ends to find where loss starts.",
+        "MTR is the key tool — it shows per-hop loss so you can point at the provider's hop.",
+        "Check for loss on the last hop vs intermediate hops (intermediate ICMP rate-limiting is often a red herring).",
+        "Collect interface counters: CRC errors, input/output drops, duplex/speed mismatch, optics light levels.",
+        "Correlate with time of day — congestion vs fault. Check QoS markings and whether the SLA class is being hit.",
+        "Escalate to the provider with timestamps, MTR output and circuit ID; ask for their core-side counters."
+      ],
+      "tips": "Say 'MTR from both directions' early. Directionality of loss is how you prove whose problem it is."
+    },
+    {
+      "id": "net-08", "domain": "networking", "level": "mid", "type": "mcq",
+      "q": "Which protocol dynamically assigns IP addresses to clients?",
+      "choices": ["DNS", "DHCP", "ARP", "SNMP"],
+      "answer": 1,
+      "points": [
+        "DHCP (DORA: Discover, Offer, Request, Acknowledge) assigns address, mask, gateway, DNS and lease time.",
+        "ARP maps an IP to a MAC on the local segment; DNS maps names to IPs; SNMP is for monitoring.",
+        "Common DHCP faults: scope exhausted, duplicate static address, relay (ip helper-address) missing across subnets."
+      ],
+      "tips": "Knowing DORA by name is a small detail that reads as genuine experience."
+    },
+    {
+      "id": "net-09", "domain": "networking", "level": "mid", "type": "open",
+      "q": "What is the practical difference between a VLAN and a subnet, and when do you use which?",
+      "points": [
+        "VLAN = Layer 2 broadcast segmentation on a switch. Subnet = Layer 3 addressing scheme.",
+        "They normally map 1:1 — one VLAN per subnet — so the router/L3 interface is the gateway.",
+        "Use VLANs to separate traffic types (voice, data, guest, management, IoT) and to limit broadcast and blast radius.",
+        "Inter-VLAN routing happens on an L3 switch or firewall, where you can also apply policy between them.",
+        "Common mistake: stretching one subnet across two VLANs, or two subnets into one VLAN — both cause mysterious failures."
+      ],
+      "tips": "Frame it as 'VLAN is the wire, subnet is the addressing' and you will not go wrong."
+    },
+    {
+      "id": "net-10", "domain": "networking", "level": "junior", "type": "open",
+      "q": "A whole office says the internet is down but one colleague is fine. What does that tell you?",
+      "points": [
+        "It is not a total upstream outage — so look at what is common to the affected group.",
+        "Split by VLAN/subnet, by switch, by AP, by DHCP scope, or by DNS server they use.",
+        "The unaffected user may have a static IP, a cached lease, a different DNS, or a VPN that routes elsewhere.",
+        "Check the default gateway and DHCP scope exhaustion — a full scope fits this pattern exactly.",
+        "Establish scope first: how many, which switch/SSID, since when. That is what makes you look senior."
+      ],
+      "tips": "The instinct to say 'one person is fine, so let me find what the others have in common' is the answer."
+    },
+
+    {
+      "id": "sec-01", "domain": "security", "level": "mid", "type": "open",
+      "q": "Walk me through how you would respond to a suspected ransomware infection on a workstation.",
+      "points": [
+        "Contain first: isolate from the network (unplug/disable NIC) but do not power off — memory and running processes are evidence.",
+        "Identify and scope: which user, which shares it touched, what time, is it spreading? Check file server audit logs for mass rename/encrypt.",
+        "Escalate on a defined path: incident lead, security team, management; start the clock on a timeline.",
+        "Preserve evidence: image or capture memory, note hashes, keep the machine for forensics.",
+        "Eradicate and recover: wipe and rebuild from known-good backups, restore after verifying backups are clean, reset credentials that were exposed.",
+        "Post-incident: root cause, what control failed, what detection gap existed, write the report.",
+        "Never pay or negotiate as a first step; follow the org's policy and law-enforcement guidance."
+      ],
+      "tips": "Lead with containment and 'do not power off'. That is the single most common candidate mistake."
+    },
+    {
+      "id": "sec-02", "domain": "security", "level": "mid", "type": "open",
+      "q": "Explain the difference between authentication, authorisation and accounting.",
+      "points": [
+        "Authentication: proving who you are (something you know / have / are).",
+        "Authorisation: what that identity is allowed to do — permissions, roles, least privilege.",
+        "Accounting: recording what was done, when, and by whom — logs, audit trails, session records.",
+        "AAA is usually delivered by RADIUS or TACACS+ for network devices; directory services for applications.",
+        "Real-world failure: strong authn but wildly over-broad authz, or authn with no accounting so you cannot investigate."
+      ],
+      "tips": "Give a concrete example for each. 'Authn is the door, authz is the keyring, accounting is the camera.'"
+    },
+    {
+      "id": "sec-03", "domain": "security", "level": "junior", "type": "mcq",
+      "q": "Which principle says a user should have only the minimum access needed to do their job?",
+      "choices": ["Defence in depth", "Least privilege", "Separation of duties", "Fail secure"],
+      "answer": 1,
+      "points": [
+        "Least privilege limits damage when an account is compromised and reduces accidental misuse.",
+        "Defence in depth layers multiple controls; separation of duties splits sensitive tasks across people; fail secure means the default on error is deny.",
+        "In practice: role-based access control, time-limited elevation, and periodic access reviews."
+      ],
+      "tips": "Be ready to contrast least privilege with separation of duties — they are often mixed up."
+    },
+    {
+      "id": "sec-04", "domain": "security", "level": "senior", "type": "open",
+      "q": "How do you design a network so a breach in one area does not become a breach everywhere?",
+      "points": [
+        "Segmentation: separate user, server, management, IoT and guest into their own zones with enforced boundaries.",
+        "Default deny between zones; allow only what is required and document why.",
+        "Zero trust posture: verify explicitly, assume breach, authenticate and authorise every request regardless of network location.",
+        "Management plane isolation: jump hosts, out-of-band management, no direct internet access to infrastructure.",
+        "Reduce standing privilege: just-in-time admin, tiered administration so a workstation admin is not a domain admin.",
+        "Monitor the boundaries: east-west traffic is where lateral movement shows up, and most orgs only watch north-south."
+      ],
+      "tips": "Mention east-west visibility. Almost nobody does, and it is exactly what detects lateral movement."
+    },
+    {
+      "id": "sec-05", "domain": "security", "level": "mid", "type": "open",
+      "q": "A user reports a phishing email. What do you do, in order?",
+      "points": [
+        "Confirm and capture: get the full headers and the message as an attachment so it is not stripped by forwarding.",
+        "Decide on scope: search the mail gateway for the same sender/subject/URL across the organisation — others will have received it.",
+        "If anyone clicked: treat as possible credential theft — force password reset, revoke sessions/tokens, check for mailbox rules and MFA method changes.",
+        "Block: sender/domain/URL at the gateway, and sinkhole or takedown the domain if practical.",
+        "Notify with specifics so users can self-identify; keep the tone blameless so people report early next time.",
+        "Record it and track to closure; add an indicator to detection tooling."
+      ],
+      "tips": "Say 'assume others got it too' and 'if they clicked, reset and revoke sessions' — those are the two moves that matter."
+    },
+    {
+      "id": "sec-06", "domain": "security", "level": "junior", "type": "mcq",
+      "q": "Which of these is the strongest second factor alongside a password?",
+      "choices": ["Security question", "Hardware security key (FIDO2)", "SMS code", "Email code"],
+      "answer": 1,
+      "points": [
+        "FIDO2/WebAuthn hardware keys are phishing-resistant: the credential is bound to the origin, so a fake site cannot use it.",
+        "SMS and email codes are interceptable via SIM swap or mailbox compromise.",
+        "Security questions are effectively static passwords that are often publicly guessable."
+      ],
+      "tips": "Use the phrase 'phishing-resistant MFA' — it is the current term of art."
+    },
+    {
+      "id": "sec-07", "domain": "security", "level": "mid", "type": "open",
+      "q": "What is defence in depth, and can you give an example of it applied to a single server?",
+      "points": [
+        "Multiple independent layers of control so the failure of one does not equal compromise.",
+        "Example for one server: patching, host firewall, least-privilege service accounts, disk encryption, EDR, network segmentation, central logging, backups, and MFA for admin access.",
+        "Layers span physical, technical and administrative controls — policy and training count as controls too.",
+        "The point is not more tools; it is that the layers fail independently and ideally detect, not just prevent."
+      ],
+      "tips": "Ground the abstract idea in one concrete server. Abstract-only answers feel rehearsed."
+    },
+    {
+      "id": "sec-08", "domain": "security", "level": "senior", "type": "open",
+      "q": "How do you decide what to patch first when you cannot patch everything at once?",
+      "points": [
+        "Start from asset value and exposure: internet-facing and critical business systems first.",
+        "Use exploit maturity, not just CVSS: is there a public exploit, is it being exploited in the wild, is it wormable.",
+        "Combine severity with environment — a critical flaw on an isolated dev box beats a medium on a domain controller? No. Invert that.",
+        "Have a defined SLA: critical in days, high in a week, medium in a month, and exceptions formally risk-accepted with an owner and an expiry.",
+        "Compensating controls buy time: virtual patching at the WAF, network restriction, disabling the feature.",
+        "Measure coverage — patching percentage and mean time to remediate — because untracked is unfixed."
+      ],
+      "tips": "Talk about risk acceptance with an expiry date. That is how a mature operation handles exceptions."
+    },
+    {
+      "id": "sec-09", "domain": "security", "level": "mid", "type": "open",
+      "q": "Explain the difference between a vulnerability, a threat and a risk.",
+      "points": [
+        "Vulnerability: a weakness that could be exploited — unpatched service, misconfiguration, weak process.",
+        "Threat: anything that could exploit that weakness — an attacker, malware, a careless insider, a flood.",
+        "Risk: the likelihood of that threat succeeding combined with the impact if it does.",
+        "This is why a vulnerability in an unused, isolated system is low risk, and a minor flaw on the payment server is high risk.",
+        "Risk treatment options: mitigate, transfer, accept, avoid."
+      ],
+      "tips": "If you can say 'risk = likelihood × impact' and give one example where a big vulnerability is small risk, you are in good shape."
+    },
+    {
+      "id": "sec-10", "domain": "security", "level": "junior", "type": "open",
+      "q": "What is the CIA triad?",
+      "points": [
+        "Confidentiality: only authorised people see the data — encryption, access control, classification.",
+        "Integrity: the data is accurate and unaltered — hashing, signing, version control, audit logs.",
+        "Availability: the data and systems are there when needed — redundancy, backups, DR, capacity planning.",
+        "Security work is usually a trade-off between the three: stronger confidentiality can cost availability.",
+        "Extensions people mention: authenticity, non-repudiation, accountability."
+      ],
+      "tips": "Give one technical control per letter. It shows you can move from concept to implementation."
+    },
+
+    {
+      "id": "itm-01", "domain": "it-management", "level": "mid", "type": "open",
+      "q": "How do you prioritise work when everything is labelled urgent?",
+      "points": [
+        "Make the trade-off visible: list the work with impact, effort, deadline and who is asking.",
+        "Separate urgent from important — an outage is urgent, technical debt is important, and both need a slot.",
+        "Use a simple framework and stick to it: impact to the business first, then risk, then effort.",
+        "Say no with options: 'I can do X today if Y slips to Thursday, or I can do both with Z deferred' — hand the decision back to whoever owns priority.",
+        "Protect a slice of capacity for unplanned work; otherwise everything becomes reactive.",
+        "Communicate early when something will slip. Surprises are what damage trust."
+      ],
+      "tips": "The strongest line is 'I give people options with consequences, not a flat no'."
+    },
+    {
+      "id": "itm-02", "domain": "it-management", "level": "mid", "type": "open",
+      "q": "Tell me about a time you had to deliver bad news to stakeholders or leadership.",
+      "points": [
+        "Set the scene briefly, then go straight to the decision you faced (STAR).",
+        "Say what you did: went to them early, brought the facts and the numbers, brought a recommendation rather than just a problem.",
+        "Be explicit that you owned the impact and did not dress it up.",
+        "Outcome: what they decided, what you then delivered, and the relationship afterwards.",
+        "Reflection: what you changed about how you report status so the surprise was smaller next time."
+      ],
+      "tips": "Early + facts + a recommendation = a good answer. Avoid a story where the bad news was someone else's fault."
+    },
+    {
+      "id": "itm-03", "domain": "it-management", "level": "junior", "type": "mcq",
+      "q": "A project is running late and you cannot add people. What is usually the first lever to pull?",
+      "choices": ["Reduce scope", "Work longer hours", "Lower quality", "Skip testing"],
+      "answer": 0,
+      "points": [
+        "Reducing scope protects quality and the team, and keeps the deliverable useful.",
+        "Adding hours is a short-term fix that creates errors and burnout; skipping testing moves the cost downstream.",
+        "The classic triangle is scope, time, quality — if time is fixed and people are fixed, scope is the variable."
+      ],
+      "tips": "Referenceing the iron triangle (scope/time/quality) makes this answer land."
+    },
+    {
+      "id": "itm-04", "domain": "it-management", "level": "senior", "type": "open",
+      "q": "How do you handle a team member who is technically strong but disruptive?",
+      "points": [
+        "Address it early and privately — name the behaviour and its effect, not the person's character.",
+        "Use specific examples with impact on the team and the work.",
+        "Listen for the cause: frustration, unclear expectations, being put in the wrong role, or something outside work.",
+        "Agree on what changes and by when; document it.",
+        "Follow up. If nothing changes, escalate through the normal performance process — tolerating it costs you the rest of the team.",
+        "Balance: strong technical output does not buy a pass on how people are treated."
+      ],
+      "tips": "Show you can be direct and fair at the same time. 'Private, specific, prompt' is the formula."
+    },
+    {
+      "id": "itm-05", "domain": "it-management", "level": "mid", "type": "open",
+      "q": "How do you justify the cost of an IT project to a non-technical budget holder?",
+      "points": [
+        "Translate to business outcomes: revenue protected, downtime avoided, hours saved, risk reduced.",
+        "Quantify where you can — cost of an hour of downtime, number of tickets automated, audit effort avoided.",
+        "Present options with different costs and different outcomes, not a single take-it-or-leave-it number.",
+        "Include total cost of ownership: licensing, support, training, migration and the retirement of the old thing.",
+        "Be honest about what is risk avoidance rather than direct savings, and say so plainly.",
+        "Follow up after delivery with the actual result — that is what earns the next budget."
+      ],
+      "tips": "Business language, options, and TCO. 'It is cheaper than one outage' is more persuasive than any feature list."
+    },
+    {
+      "id": "itm-06", "domain": "it-management", "level": "mid", "type": "open",
+      "q": "How do you manage change without stopping the business from moving?",
+      "points": [
+        "Have a standard change category for routine, low-risk work so it does not need a meeting every time.",
+        "Risk-based CAB: normal changes get reviewed, standard changes are pre-approved, emergency changes get a fast path with review afterwards.",
+        "Always plan the backout and test it in principle; schedule changes in defined windows.",
+        "Communicate to affected people in advance with expected impact and duration.",
+        "Review failures honestly — the point of change management is learning, not paperwork."
+      ],
+      "tips": "Standard/normal/emergency categories show you have actually run a change process."
+    },
+    {
+      "id": "itm-07", "domain": "it-management", "level": "junior", "type": "open",
+      "q": "How do you keep your team's knowledge from walking out of the door?",
+      "points": [
+        "Documentation as part of the work, not an afterthought — done when the change is done.",
+        "Runbooks for anything that happens more than once; store them somewhere people actually look.",
+        "Cross-training and pairing so nobody is the only person who understands a system.",
+        "Simple handover checklists and recorded walkthroughs for complex systems.",
+        "Make it easy: a shared, searchable place beats a perfect document nobody can find."
+      ],
+      "tips": "The phrase 'documented when the change is made, not later' is a very good signal."
+    },
+    {
+      "id": "itm-08", "domain": "it-management", "level": "senior", "type": "open",
+      "q": "How do you decide between building something in-house and buying it?",
+      "points": [
+        "Start from whether it is differentiating: if it is not core to how the business competes, buy.",
+        "Compare total cost over 3–5 years: build effort, maintenance, on-call, upgrades, staff turnover risk.",
+        "Consider time to value — buying is usually faster; speed may matter more than fit.",
+        "Check lock-in and exit cost: can you get your data out, is there a viable alternative.",
+        "Assess your team's capacity and appetite to maintain it long term, not just to build it.",
+        "Decide with a written comparison so the trade-offs are visible to others."
+      ],
+      "tips": "The differentiating test is the cleanest opening line you can give here."
+    },
+    {
+      "id": "itm-09", "domain": "it-management", "level": "mid", "type": "open",
+      "q": "What does a good IT service look like to the people using it, and how do you measure it?",
+      "points": [
+        "From the user's view: reliable, predictable, and easy to get help when it breaks.",
+        "Measure availability and response/resolution times against a published SLA.",
+        "Track customer satisfaction after tickets close — CSAT or a single simple question.",
+        "Watch first-contact resolution and ticket reopen rate; those tell you about quality, not just speed.",
+        "Publish the numbers. Transparency about misses is what builds credibility."
+      ],
+      "tips": "Name at least one metric that reflects quality rather than speed."
+    },
+    {
+      "id": "itm-10", "domain": "it-management", "level": "junior", "type": "mcq",
+      "q": "In ITIL terms, what is the purpose of a problem record?",
+      "choices": ["To track a single user's request", "To identify and remove the root cause of one or more incidents", "To record a planned change", "To log a new piece of hardware"],
+      "answer": 1,
+      "points": [
+        "Incidents restore service; problem records find and eliminate the underlying cause.",
+        "A single problem record can explain many incidents, which is how you reduce volume rather than just close tickets.",
+        "Workarounds belong to the problem record until a permanent fix is implemented."
+      ],
+      "tips": "Incident = restore now. Problem = stop it recurring. That contrast is what they want."
+    },
+
+    {
+      "id": "cld-01", "domain": "cloud", "level": "mid", "type": "open",
+      "q": "What is the practical difference between IaaS, PaaS and SaaS, and what do you give up with each?",
+      "points": [
+        "IaaS: you get compute, storage, network. You own OS, patching, middleware, data and access.",
+        "PaaS: you get a runtime; the provider owns OS and platform. You own code and data, and you give up some control and portability.",
+        "SaaS: you get the application. You own configuration, accounts and data handling, and you give up almost all control of the platform.",
+        "Security responsibility moves but never disappears — the shared responsibility model.",
+        "Cost and lock-in both grow as you go up the stack in different ways; portability generally decreases."
+      ],
+      "tips": "Say 'shared responsibility' out loud and give who patches what for each layer."
+    },
+    {
+      "id": "cld-02", "domain": "cloud", "level": "junior", "type": "mcq",
+      "q": "A virtual machine will not boot after a patch. Where do you look first?",
+      "choices": ["Increase its CPU", "The console output and boot logs", "Reinstall the hypervisor", "Buy more storage"],
+      "answer": 1,
+      "points": [
+        "The VM console shows whether it is failing at firmware, bootloader, kernel or service start.",
+        "Boot logs (GRUB/rescue, dmesg, journalctl) tell you which package or driver broke.",
+        "Fastest fix is often booting the previous kernel or rolling back the patch from rescue mode.",
+        "Only add resources if the logs actually point at a resource problem."
+      ],
+      "tips": "Mention booting the previous kernel. That is the real-world move."
+    },
+    {
+      "id": "cld-03", "domain": "cloud", "level": "mid", "type": "open",
+      "q": "How do you approach backups, and how do you know they will actually work?",
+      "points": [
+        "Define RPO and RTO first — how much data can you lose, and how fast must you be back. Everything follows from those.",
+        "Use the 3-2-1 rule: three copies, two media types, one offsite or immutable.",
+        "Keep at least one copy immutable or air-gapped; ransomware specifically targets backups.",
+        "Test restores, not backups. A backup you have never restored is a hypothesis.",
+        "Monitor backup jobs and alert on failure; document the restore procedure.",
+        "Protect backup credentials — if the backup account is compromised, so is the recovery plan."
+      ],
+      "tips": "'We test restores, not backups' is the line everyone remembers."
+    },
+    {
+      "id": "cld-04", "domain": "cloud", "level": "mid", "type": "open",
+      "q": "Explain virtualisation and what a hypervisor does.",
+      "points": [
+        "Hypervisor abstracts physical hardware so multiple isolated guests share it.",
+        "Type 1 (bare metal) runs directly on hardware — ESXi, Hyper-V, KVM; Type 2 runs on an OS — VirtualBox, VMware Workstation.",
+        "Benefits: consolidation, isolation, fast provisioning, snapshots, live migration and better utilisation.",
+        "Costs and risks: resource contention and noisy neighbours, sprawl, a larger attack surface, and a single physical failure domain unless you cluster.",
+        "Containers are a different abstraction — shared kernel, lighter, faster, but weaker isolation than a VM."
+      ],
+      "tips": "Being able to compare VMs and containers cleanly is increasingly expected."
+    },
+    {
+      "id": "cld-05", "domain": "cloud", "level": "junior", "type": "open",
+      "q": "How would you find out why a Linux server is slow?",
+      "points": [
+        "Start with the four resources: CPU, memory, disk I/O, network.",
+        "Use uptime/top to see load and whether it is CPU or IO wait; free -h for memory and swap.",
+        "iostat/vmstat for disk pressure, df -h for a full filesystem — a 100% full disk is a very common cause.",
+        "Check what changed: recent deploy, runaway process, log filling the disk, backup running at the same time.",
+        "Look at the biggest consumers, not averages — ps aux --sort=-%cpu, iotop, netstat/ss for connections."
+      ],
+      "tips": "Name the four resource classes up front and you will sound organised."
+    },
+    {
+      "id": "cld-06", "domain": "cloud", "level": "mid", "type": "mcq",
+      "q": "What is the main security advantage of containers over VMs being smaller?",
+      "choices": ["They cannot be attacked", "Faster startup means less exposure time", "They share the host kernel so patching one layer protects many workloads", "They need no access control"],
+      "answer": 2,
+      "points": [
+        "A single kernel to patch is operationally simpler, and image immutability helps consistency.",
+        "But shared kernel is also a weakness: a kernel escape compromises the host and every container on it.",
+        "Containers are absolutely not immune — they need their own hardening, scanning, least privilege and network policy."
+      ],
+      "tips": "Give the benefit and immediately give the cost. Balanced answers read as experience."
+    },
+    {
+      "id": "cld-07", "domain": "cloud", "level": "senior", "type": "open",
+      "q": "How do you design for high availability?",
+      "points": [
+        "Remove single points of failure: power, network, disk, DNS, load balancer, the database.",
+        "Run across at least two availability zones; plan for region loss if the business needs it.",
+        "Health checks and automatic failover, and rehearse the failover — untested failover is not HA.",
+        "Stateless services behind a load balancer, with state handled by replication or a managed service.",
+        "Decide on active-active vs active-passive from RTO/RPO and cost.",
+        "Watch the dependencies: a highly available app that depends on one LDAP server is not highly available."
+      ],
+      "tips": "The dependency point at the end is the one most candidates miss."
+    },
+    {
+      "id": "cld-08", "domain": "cloud", "level": "junior", "type": "open",
+      "q": "What is the difference between a snapshot and a backup?",
+      "points": [
+        "A snapshot is a point-in-time state of a disk, usually kept alongside the original storage.",
+        "A backup is a separate copy, ideally on different infrastructure and retained independently.",
+        "Snapshots are fast for short-term rollback but are not protection against the loss of the storage system.",
+        "Snapshots also grow in cost and can affect performance; they are not a retention strategy.",
+        "Use snapshots for quick rollback and tests; use backups for recovery."
+      ],
+      "tips": "If the snapshot lives on the same array, it does not protect you from losing that array."
+    },
+    {
+      "id": "cld-09", "domain": "cloud", "level": "mid", "type": "open",
+      "q": "What does infrastructure as code give you, and what does it not?",
+      "points": [
+        "Repeatable, reviewable, version-controlled infrastructure; no click-ops drift between environments.",
+        "Speed and consistency: the same module builds dev and prod, and changes go through peer review.",
+        "Easier recovery: rebuild the environment from code rather than from memory.",
+        "It does not fix bad design, and it does not secure itself — secrets still need a vault, and the code needs review.",
+        "It also creates a new risk: a mistake in code can be deployed everywhere at once."
+      ],
+      "tips": "Mention that IaC can propagate a mistake at scale. That is a mature observation."
+    },
+    {
+      "id": "cld-10", "domain": "cloud", "level": "junior", "type": "mcq",
+      "q": "Which of these is a reason to use a container rather than a VM?",
+      "choices": ["Stronger isolation between workloads", "Running a different kernel per workload", "Fast, consistent startup of a packaged application", "Guaranteed physical separation"],
+      "answer": 2,
+      "points": [
+        "Containers package the app with its dependencies and start in seconds, identically everywhere.",
+        "They share the host kernel, so they cannot run a different kernel and give weaker isolation than VMs.",
+        "Choose VMs when you need strong isolation or a different OS/kernel; choose containers for portability and density."
+      ],
+      "tips": "Be ready to say when you would choose the other one."
+    },
+
+    {
+      "id": "beh-01", "domain": "behavioral", "level": "mid", "type": "open",
+      "q": "Tell me about a time you made a mistake at work. What did you do?",
+      "points": [
+        "Pick a real mistake with real consequence — a generic 'I work too hard' answer fails this question.",
+        "Own it in the first sentence. No passive voice, no blaming circumstances.",
+        "Say how you found it, who you told, and how quickly.",
+        "Describe the fix and the containment of any damage.",
+        "End with the change you made — the checklist, the review step, the automation that prevents recurrence.",
+        "The interview is testing honesty under pressure and whether you learn."
+      ],
+      "tips": "Structure: what happened → who I told → how I fixed it → what I changed. Spend most of your time on the last part."
+    },
+    {
+      "id": "beh-02", "domain": "behavioral", "level": "mid", "type": "open",
+      "q": "Tell me about a disagreement you had with a colleague. How was it resolved?",
+      "points": [
+        "Choose a genuine technical or process disagreement, not a personality clash.",
+        "Show that you sought to understand their position first — ask what problem they are solving.",
+        "Move the discussion to data: test it, benchmark it, or agree on the criteria for deciding up front.",
+        "Explain how you stayed professional and what you did if you still disagreed — committed to the decision once made.",
+        "Outcome should be about the work and the relationship, not about you winning."
+      ],
+      "tips": "'We agreed the decision criteria before looking at options' is an unusually strong detail."
+    },
+    {
+      "id": "beh-03", "domain": "behavioral", "level": "junior", "type": "open",
+      "q": "How do you handle a situation where you do not know the answer?",
+      "points": [
+        "Say so plainly and quickly — do not bluff; it is detectable and it costs trust.",
+        "Explain what you would do to find out: check documentation, reproduce in a test setup, ask a colleague with the right experience.",
+        "Give a time when you will come back with an answer, and actually come back.",
+        "Then follow through and share what you learned with the team.",
+        "This is about judgement and reliability, not about knowing everything."
+      ],
+      "tips": "Committing to a time and then delivering is the part that earns the point."
+    },
+    {
+      "id": "beh-04", "domain": "behavioral", "level": "senior", "type": "open",
+      "q": "Describe a time you had to lead through a major incident or outage.",
+      "points": [
+        "Establish command: who is running it, who is working the problem, who is communicating.",
+        "Set up a timeline and a single place for facts; keep the technical channel separate from the stakeholder updates.",
+        "Communicate on a cadence even when there is nothing new — silence is what escalates an outage.",
+        "Make decisions with incomplete information and say what you assumed.",
+        "After: blameless review, action items with owners and dates, and what you changed in monitoring or process.",
+        "Be explicit that you were accountable even if the fault was not yours."
+      ],
+      "tips": "Command, cadence, and a blameless review. Those three words will carry the whole answer."
+    },
+    {
+      "id": "beh-05", "domain": "behavioral", "level": "mid", "type": "open",
+      "q": "Tell me about a time you improved a process that nobody asked you to fix.",
+      "points": [
+        "Describe the pain concretely: hours lost, errors made, risk carried.",
+        "Explain how you got buy-in rather than just doing it — you identified who was affected and what they needed.",
+        "What you built or changed, and how you measured the improvement.",
+        "How you handed it over so it survived without you.",
+        "Initiative plus adoption is the combination they are looking for."
+      ],
+      "tips": "Quantify the improvement. 'Cut the process from 40 minutes to 5' is far better than 'made it better'."
+    },
+    {
+      "id": "beh-06", "domain": "behavioral", "level": "mid", "type": "open",
+      "q": "How do you deal with a demanding or frustrated user?",
+      "points": [
+        "Let them finish and acknowledge the impact before jumping into fixes.",
+        "Separate the emotion from the problem: restate the technical issue in your own words so they know you understood.",
+        "Give a clear next step and a realistic time, rather than an optimistic promise.",
+        "Follow up even when the answer is 'still working on it'.",
+        "If it is genuinely unreasonable, stay factual and escalate through the right channel rather than matching the tone."
+      ],
+      "tips": "Acknowledge impact first. Most candidates jump straight to troubleshooting and sound cold."
+    },
+    {
+      "id": "beh-07", "domain": "behavioral", "level": "junior", "type": "open",
+      "q": "Why are you interested in this role, and what are you looking for next?",
+      "points": [
+        "Connect what the role needs to what you have actually done and want to do more of.",
+        "Show you know what the work involves — reference the specific problems in the job description.",
+        "Be honest about what you want to grow into; vague ambition sounds rehearsed.",
+        "Avoid talking about what you are running away from.",
+        "Finish with what you will bring in the first few months."
+      ],
+      "tips": "Specific beats enthusiastic. 'I want to go deeper on segmentation and incident response' is better than 'I love technology'."
+    },
+    {
+      "id": "beh-08", "domain": "behavioral", "level": "senior", "type": "open",
+      "q": "Tell me about a time you had to deliver something with significant constraints — budget, time or people.",
+      "points": [
+        "Name the constraint clearly and what was fixed versus what was negotiable.",
+        "Show the trade-off you chose and why: what you cut, what you kept, what you deferred.",
+        "How you brought stakeholders into the decision rather than surprising them.",
+        "What you actually delivered and how you measured whether it was good enough.",
+        "What you would do differently with the same constraints."
+      ],
+      "tips": "Saying what you deliberately did not do is as impressive as what you did."
+    },
+    {
+      "id": "beh-09", "domain": "behavioral", "level": "mid", "type": "open",
+      "q": "How do you keep your skills current when the technology changes quickly?",
+      "points": [
+        "Have a repeatable habit rather than a burst of enthusiasm: a home lab, a scheduled block of time, a project with a real outcome.",
+        "Learn by building something — a lab, a small automation, a migration of your own environment.",
+        "Use primary sources: release notes, documentation, standards, and technical communities rather than only summaries.",
+        "Practise and rehearse, not just read — hence lab work and, for interviews, practice like this.",
+        "Share what you learn; teaching is the fastest way to find the gaps."
+      ],
+      "tips": "Have a concrete example ready: a home lab, a certification you studied for, a tool you stood up."
+    },
+    {
+      "id": "beh-10", "domain": "behavioral", "level": "mid", "type": "open",
+      "q": "Describe a time you had to explain a complex technical issue to a non-technical audience.",
+      "points": [
+        "Start from what they care about: the impact, the risk, the decision they need to make.",
+        "Use an analogy that maps to their world, and drop the jargon entirely.",
+        "Give options with consequences rather than a single technical recommendation.",
+        "Check understanding by asking them to repeat the decision back, or by asking what questions they have on impact.",
+        "Outcome: they could make the decision without needing to understand the technology."
+      ],
+      "tips": "The measure of success is 'they made a good decision', not 'they understood the protocol'."
+    }
+  ]
+}

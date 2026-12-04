@@ -6,6 +6,10 @@ set -u
 KEY_PATTERN='sk-[A-Za-z0-9_-]{10,}|nvapi-[A-Za-z0-9_-]{10,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY'
 ASSIGN_PATTERN='(password|passwd|passphrase|secret|api[_-]?key|token)[[:space:]]*[:=][[:space:]]*["'"'"']?[A-Za-z0-9!@#$%^&*_./+=-]{12,}'
 ALLOW='REDACTED|placeholder|omniroute|\.\.\.|your[-_]|example|dummy'
+# `const X = process.env.Y` is a reference, never a literal, so it may satisfy ASSIGN_PATTERN.
+# Deliberately NOT added to ALLOW above: a line like `process.env.X || 'sk-live...'` must still
+# trip KEY_PATTERN.
+ALLOW_ASSIGN="$ALLOW|process\.env"
 
 found=0
 while IFS= read -r f; do
@@ -21,7 +25,7 @@ while IFS= read -r f; do
     echo "  secret-like key in: $f"
     found=1
   elif printf '%s\n' "$content" | grep -Eiq "$ASSIGN_PATTERN" && \
-     ! printf '%s\n' "$content" | grep -Ei "$ASSIGN_PATTERN" | grep -Eiq "$ALLOW"; then
+     ! printf '%s\n' "$content" | grep -Ei "$ASSIGN_PATTERN" | grep -Eiq "$ALLOW_ASSIGN"; then
     echo "  possible hardcoded credential in: $f"
     found=1
   fi

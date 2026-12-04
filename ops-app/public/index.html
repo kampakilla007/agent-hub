@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JSF OPS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell">
+  <nav aria-label="Main" id="nav">
+    <div class="brand"><div class="logo">//</div><div><div class="bname">JSF OPS</div><div class="mono mute small">ops.jsfvps.com</div></div></div>
+    <div id="navItems"></div>
+  </nav>
+  <main>
+    <header class="top">
+      <div><div class="mono mute small" id="clock"></div><h1 id="title">OPS // HQ</h1></div>
+      <div class="pills"><span class="pill" id="status"><span class="dot"></span><span>Checking…</span></span><span class="pill mono mute small">Access · Cloudflare + Tailscale</span></div>
+    </header>
+    <form class="hermes" id="hermesForm">
+      <label for="hermesIn" class="mono accent small">COMMS ›</label>
+      <input id="hermesIn" type="text" autocomplete="off" placeholder="Ask the OPS assistant (via OmniRoute)…">
+      <button type="submit" class="btn">Send</button>
+    </form>
+    <div id="view"></div>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

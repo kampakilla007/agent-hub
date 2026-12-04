@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSF OPS · Study Mode</title>
+  <link rel="stylesheet" href="/study/app.css">
+</head>
+<body>
+  <header>
+    <div>
+      <div class="eyebrow"><a href="/">JSF OPS</a> / PROJECTS / IN PROGRESS UPGRADING</div>
+      <h1>Study Mode <span class="muted">ENCOR / ENARSI</span></h1>
+      <p class="muted">Chapter-by-chapter study guide: flash cards, key terms, CLI/configs, CML labs and daily tasks.</p>
+    </div>
+    <div class="header-actions">
+      <a class="btn" href="https://10.10.40.10/" target="_blank" rel="noreferrer">Open CML 10.10.40.10</a>
+      <button class="btn" id="continueDay">Keep going for the day</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel sidebar">
+      <div class="panel-head">
+        <h2>Books</h2>
+        <select id="bookSelect"></select>
+      </div>
+      <div id="chapterList" class="chapter-list"></div>
+    </aside>
+
+    <section class="content">
+      <div class="cards">
+        <div class="card"><div class="label">Today</div><div id="todayDate" class="value"></div></div>
+        <div class="card"><div class="label">Current chapter</div><div id="currentChapter" class="value small"></div></div>
+        <div class="card"><div class="label">Studied today</div><div id="studiedToday" class="value"></div></div>
+        <div class="card"><div class="label">Flashcards reviewed</div><div id="cardsReviewed" class="value"></div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow" id="chapterMeta"></div>
+            <h2 id="chapterTitle">Select a chapter</h2>
+            <div id="skillTags" class="tags"></div>
+          </div>
+          <div class="muted" id="chapterProgress"></div>
+        </div>
+
+        <nav class="tabs">
+          <button data-tab="overview" class="active">Overview</button>
+          <button data-tab="flashcards">Flash cards</button>
+          <button data-tab="terms">Key terms</button>
+          <button data-tab="cli">CLI / Configs</button>
+          <button data-tab="labs">Labs (CML)</button>
+          <button data-tab="resources">Resources</button>
+          <button data-tab="daily">Daily task</button>
+        </nav>
+
+        <div id="tab-overview" class="tab active"></div>
+        <div id="tab-flashcards" class="tab"></div>
+        <div id="tab-terms" class="tab"></div>
+        <div id="tab-cli" class="tab"></div>
+        <div id="tab-labs" class="tab"></div>
+        <div id="tab-resources" class="tab"></div>
+        <div id="tab-daily" class="tab"></div>
+      </div>
+
+      <div class="panel notice">
+        <strong>Project status: in progress upgrading.</strong> Source books stay on your machine / Drive; this page stores only study metadata and progress. Large videos stay as links (Google Drive / YouTube / source) — nothing large is copied to the VPS. Labs point at CML 10.10.40.10 from your local network.
+      </div>
+    </section>
+  </main>
+
+  <script src="/study/app.js"></script>
+</body>
+</html>
