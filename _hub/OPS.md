@@ -10,13 +10,36 @@ Deployed **2026-12-04** on `vmi3533121` (`root@100.104.79.55`).
 | Compose project | `/opt/ops` |
 | Container | `jsf-ops` (`network_mode: host`, `read_only: true`, `cap_drop: ALL`) |
 | Listens on | `127.0.0.1:8088` **and** `100.104.79.55:8088` — never `0.0.0.0` |
-| Open it at | <http://100.104.79.55:8088> (Tailscale) |
+| Open it at | **<https://ops.jsfvps.com>** (Cloudflare Tunnel) or <http://100.104.79.55:8088> (Tailscale) |
 | Health | `GET /healthz` → `ok` |
 | Data | `/opt/ops/data` (bind mount, uid 1000) |
 | Secrets | `/opt/ops/.env`, mode `600`, root-owned |
 
 Public IP `89.117.23.163:8088` is **not** reachable — UFW default-deny plus the loopback/Tailscale
-bind. Do not add a public port or change `BIND`.
+bind. Do not add a public port or change `BIND`. Port 80/443 stay closed too: the site is only
+reachable through Cloudflare or the tailnet.
+
+## Cloudflare Tunnel (`jsfvps`)
+
+The page is published at `ops.jsfvps.com` through a Cloudflare Tunnel — no inbound port is open.
+
+| Thing | Value |
+|---|---|
+| Tunnel name / ID | `jsfvps` / `71114e2d-28df-4e0e-9a98-3d0480bc66a3` |
+| Zero Trust team | `jsfvps.cloudflareaccess.com` (Free plan, activated 2026-12-04) |
+| Route | `ops.jsfvps.com` → `http://127.0.0.1:8088` |
+| DNS | CNAME `ops.jsfvps.com` → `71114e2d-….cfargotunnel.com`, proxied |
+| Connector | systemd unit `/etc/systemd/system/cloudflared.service` |
+| Token | `/etc/cloudflared/token`, mode `600`, root-owned — never in `ps`, the unit uses `--token-file` |
+
+```bash
+systemctl status cloudflared
+journalctl -u cloudflared -n 20
+```
+
+The token is a remotely-managed tunnel credential: ingress rules live in the Cloudflare
+dashboard (Tunnels → `jsfvps` → Routes), not on the box. Rotating it means "Rotate token" in the
+dashboard, then rewriting `/etc/cloudflared/token` and `systemctl restart cloudflared`.
 
 ## The `ops` gateway key
 

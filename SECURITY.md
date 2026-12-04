@@ -90,6 +90,10 @@ secret only in the encrypted vault or the service's own config — never in this
 - `/opt/ops/.env` on the VPS holds only the `ops` gateway key (mode `600`, root-owned). It is the
   last gateway consumer added; revoke the `ops` key in the dashboard and drop a new one there if
   that key is ever exposed. See `_hub/OPS.md`.
+- `/etc/cloudflared/token` on the VPS holds the `jsfvps` tunnel credential (mode `600`,
+  root-owned), used by the `cloudflared` unit via `--token-file` so it never appears in `ps`.
+  It grants the ability to run that tunnel — rotate it in the Cloudflare dashboard
+  (Tunnels → `jsfvps` → Rotate token) if it ever leaks. See `_hub/OPS.md`.
 - Drive was not mounted on this PC during the cleanup, so verify `_hub` copies separately once it is.
 
 ## Still required after the leak
