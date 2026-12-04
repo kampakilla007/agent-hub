@@ -9,10 +9,10 @@
 
 | Provider | Base URL | API Key | Models | Status |
 |----------|----------|---------|--------|--------|
-| **VPS OmniRoute** | `http://100.104.79.55:20128/v1` | `[REDACTED-API-KEY]` | 1,379 (36 free) | ✅ Active |
-| **OpenRouter** | `https://openrouter.ai/api/v1` | `sk-or-v1-...36d5` | 428+ | ✅ Active |
-| **NVIDIA NIM** | `https://integrate.api.nvidia.com/v1` | `[REDACTED-API-KEY]` | 30 | ✅ Active |
-| **PolyStrata (Ryzen)** | `http://100.125.73.21:8080/v1` | `[REDACTED-API-KEY]` | 1 | ✅ Active |
+| **VPS OmniRoute** | `http://100.104.79.55:20128/v1` | `[gateway key — service config only]` | 1,359 incl. 68 `nvidia/*` | ✅ Active |
+| **OpenRouter** | via gateway only (`openrouter/…`) | `[held by the gateway]` | 830 | ✅ Active |
+| **NVIDIA NIM** | via gateway only (`nvidia/…`) | `[held by the gateway]` | 68 | ✅ Active (free, $0) |
+| **PolyStrata (Ryzen)** | via gateway only (`polystrata/…`) | `[held by the gateway]` | 1 | ✅ Active |
 
 ---
 
@@ -173,25 +173,20 @@ curl -s https://openrouter.ai/api/v1/models \
 
 **Location:** NVIDIA DGX Cloud (hosted)
 
-```json
-{
-  "provider": {
-    "nvidia-nim": {
-      "name": "NVIDIA NIM (Free)",
-      "package": "@opencode/ai/providers/openai-compatible",
-      "settings": {
-        "baseURL": "https://integrate.api.nvidia.com/v1",
-        "apiKey": "[REDACTED-API-KEY]"
-      }
-    }
-  }
-}
-```
+**Access:** reachable **only through the OmniRoute gateway** as `nvidia/<model>`. There is no
+per-machine NVIDIA key — the gateway holds it in provider connection `nvidia-nim-omniroute-2026-12`.
+Never put an `nvapi-…` key in any config, repo, or Drive file.
 
-**API Key:** `[REDACTED-API-KEY]`  
-**Auth Header:** `Authorization: Bearer [REDACTED-API-KEY]`  
-**Limits:** 40 req/min, 10,000 req/day  
-**Note:** Prototyping/testing only (no production use per NVIDIA terms)
+| Direct endpoint (gateway holds this) | `https://integrate.api.nvidia.com/v1` |
+|---|---|
+| Gateway model prefix | `nvidia/…` (e.g. `nvidia/nvidia/nemotron-3.5-lightning-30b-a3b`) |
+| Cost | **$0** — every NVIDIA model is priced 0 in the gateway |
+| Limits | 40 req/min, 10,000 req/day |
+| Note | Prototyping/testing only (no production use per NVIDIA terms) |
+
+> 2026-12-04: the leaked `nvapi-…Y5E` key was deleted in the NVIDIA dashboard and replaced. The
+> gateway model list was re-imported from NVIDIA's live `/models` (68 ids), which retired several
+> stale entries (`meta/muse-glimmer-30b`, `openai/gpt-oss-20b`, `google/gemma-4-31b-it`).
 
 ### Text/Reasoning Models
 | Model ID | Name | Context |
@@ -224,8 +219,11 @@ curl -s https://openrouter.ai/api/v1/models \
 
 ### Test Command
 ```bash
-curl -s https://integrate.api.nvidia.com/v1/models \
-  -H "Authorization: Bearer [REDACTED-API-KEY]" | python3 -m json.tool
+# Through the gateway (the only supported path — no NVIDIA key on this machine)
+curl -s http://100.104.79.55:20128/v1/chat/completions \
+  -H "Authorization: Bearer $OMNIROUTE_KEY" -H 'Content-Type: application/json' \
+  -d '{"model":"nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+       "messages":[{"role":"user","content":"Reply with exactly OK"}],"max_tokens":512}'
 ```
 
 ---

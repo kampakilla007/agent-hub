@@ -17,7 +17,7 @@ It has been replaced in the hub by `redacted/project-status.md`. Assume the orig
 | 6 | GoDaddy account login + password | `project-status.md` | **Done 2026-12-02** — password rotated; 2FA handled (user confirmed) |
 | 7 | Encrypted vault passphrase | `project-status.md` | Pending — change passphrase, re-encrypt vault |
 | 8 | PolyStrata backend key | `AVAILABLE-LLMS.md`, local guides | **Done 2026-12-02** — rotated on jsfai-server + gateway; old key returns 401 |
-| 9 | NVIDIA NIM key | `AVAILABLE-LLMS.md` | Pending — revoke + reissue |
+| 9 | NVIDIA NIM key | `AVAILABLE-LLMS.md` | **Done 2026-12-04** — old key `JSFSTUDIO` deleted in NVIDIA dashboard, new `omniroute-2026-12` added to OmniRoute only; old key revoked |
 
 **2026-12-02:** local plaintext copies in `Documents\Default Project`, `Downloads`, and
 `.config\opencode\models.md` were redacted (21 key occurrences), plus the credentials in
