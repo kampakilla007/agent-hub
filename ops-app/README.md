@@ -26,6 +26,7 @@ curl -s http://127.0.0.1:8088/healthz      # -> ok
 | `public/` | the dashboard SPA (`app.js`, `app.css`, `index.html`) |
 | `public/study/` | Study Mode UI (separate page at `/study/`) |
 | `host-status.sh` | per-host facts collector, run by cron |
+| `ai-agent/` | AI model controller: the VPS agent that owns the AI host's SSH key, the stdlib-only helper it runs there, and the installer — see `ai-agent/README.md` |
 
 ## Sections of the dashboard
 
@@ -34,14 +35,15 @@ curl -s http://127.0.0.1:8088/healthz      # -> ok
 | PRACTICE | **PRACTICE** | interview prep: flashcards, quiz, mock interview with AI grading via the gateway |
 | PRACTICE | **STUDY** | ENCOR/ENARSI chapter study — links out to `/study/` |
 | PRACTICE | **BOARD** | whiteboard for drawing topologies |
-| STATUS | OPS, SERVERS, SQUADS, ARSENAL, INSIGHT | fleet and gateway health |
+| STATUS | OPS, SERVERS, AI, SQUADS, ARSENAL, INSIGHT | fleet and gateway health; **AI** starts/stops/benchmarks the local models on the AI host |
 | TOOLS | COMMS, PROJECTS, DRIVE, INTEL, WATCH | chat, project cards, Drive sync, feeds |
 | MY WORK | DUTY, TRAINING, DRILLS, MISSIONS | tasks and drills |
 
 ## Writable data (`/opt/ops/data`)
 
 `host-status.json`, `hosts/<name>.json`, `interview.json`, `boards/<name>.json`,
-`study/books.json`, `study/progress.json`, `tasks.json`, `drills-log.json`.
+`study/books.json`, `study/progress.json`, `tasks.json`, `drills-log.json`,
+`ai/state.json`, `ai/requests/`, `ai/results/`, `ai/audit.log`.
 
 ## ⚠ Merge discipline — read this before deploying
 

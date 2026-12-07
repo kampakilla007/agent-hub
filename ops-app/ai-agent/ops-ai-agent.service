@@ -1,0 +1,24 @@
+[Unit]
+Description=JSF OPS AI model controller (SSH bridge to the AI host)
+Documentation=file:/opt/ops/app/ai-agent/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/ops-ai.env
+ExecStart=/usr/bin/python3 /usr/local/bin/ops-ai-agent.py
+Restart=always
+RestartSec=5
+# The agent owns the AI host's key; keep it out of other users' sight.
+User=root
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/opt/ops/data/ai /root/.ssh
+ProtectKernelTunables=yes
+RestrictSUIDSGID=yes
+
+[Install]
+WantedBy=multi-user.target

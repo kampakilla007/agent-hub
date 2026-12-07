@@ -124,6 +124,48 @@ Each question carries `q`, `points` (model answer), `tips` (coach note) and, for
 * Storage: `/opt/ops/data/boards/<name>.json`, edited via `PUT /api/boards/<name>`.
 * Board names are validated against `^[a-z0-9][a-z0-9._-]{0,63}$` — no path traversal.
 
+## AI — local models on the AI host
+
+`https://ops.jsfvps.com` → **STATUS → AI**. Starts, stops, restarts and benchmarks the
+PolyStrata / llama.cpp units on `jsfai-server` (`100.125.73.21`), and shows VRAM, GTT, RAM, load
+and disk for that host.
+
+The container **never holds an SSH key**. `jsf-ops` reads `/opt/ops/data/ai/state.json` and drops
+request files; `ops-ai-agent.service` (root on the VPS) is the only thing that SSHes to the AI
+host, running a whitelist of `start|stop|restart|bench|logs` on `polystrata-*.service` and
+`llama-*.service`. Full detail: `ops-app/ai-agent/README.md`.
+
+| Thing | Value |
+|---|---|
+| Agent (VPS) | `ops-ai-agent.service` → `/usr/local/bin/ops-ai-agent.py`, env `/etc/ops-ai.env` |
+| Remote helper | `jsfai-server:~/.local/bin/ops-ai-remote.py` (stdlib only) |
+| State | `/opt/ops/data/ai/state.json`, rewritten every 15 s |
+| Requests / results | `/opt/ops/data/ai/{requests,results}/<uuid>.json` |
+| Audit | `/opt/ops/data/ai/audit.log` (one JSON line per action) |
+| Install | `sudo /opt/ops/app/ai-agent/install.sh` |
+
+```bash
+systemctl status ops-ai-agent
+journalctl -u ops-ai-agent -n 30
+cat /opt/ops/data/ai/state.json | python3 -m json.tool | head -40
+```
+
+It degrades honestly: if `systemd --user` on the AI host is wedged (the private socket at
+`/run/user/1000/systemd/private` can go stale), the panel says so, and `bench`/`logs`/probing
+still work — only start/stop need that host rebooted. The helper tries the user manager's D-Bus
+API before giving up.
+
+### Unit roster (2026-12-07)
+
+| Unit | Model | Port | Decode | Prefill | Autostart |
+|---|---|---|---|---|---|
+| `polystrata-qwen4.service` | Qwen4-35B-A3B **UD-Q6_K_XL** (52.2 GB, 128k ctx) | 8080 | **86–90 tok/s** | 200–335 tok/s | **yes** |
+| `polystrata-dsv4.service` | DeepSeek V4 Flash UD-IQ2_XXS | 8080 | 22–31 tok/s | 306–352 tok/s | no (unit kept, restore by swapping the `default.target.wants` link) |
+| `llama-task.service` | Qwen3-4B Q4_K_M on the 8060S iGPU (Vulkan) | 8081 | — | — | yes |
+
+Measured on the R9700 (gfx1201) with 22 CPU expert threads, single request, embedded MTP drafter
+(66% draft acceptance on Qwen4); both models loaded ~9.8–10.5k experts into 24 GB of VRAM.
+
 ## Rebuild / update
 
 The **full source** of this dashboard lives in `ops-app/` in this repo — including Study Mode and

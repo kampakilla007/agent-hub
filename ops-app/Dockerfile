@@ -3,6 +3,10 @@ RUN apk add --no-cache rclone bash
 WORKDIR /app
 COPY server.js ./
 COPY study.js ./
+COPY learn.js ./
+COPY cml.js ./
+COPY scrub.js ./
+COPY content ./content
 COPY bank ./bank
 COPY seed ./seed
 COPY public ./public

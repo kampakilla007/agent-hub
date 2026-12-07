@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0c0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%232fd08b%27/%3E%3Cpath d=%27M13 9l-4 14M21 9l-4 14%27 stroke=%27%2304130c%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <title>JSF OPS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="learn.css">
 </head>
 <body>
 <div class="shell">
@@ -16,17 +21,29 @@
   </nav>
   <main>
     <header class="top">
-      <div><div class="mono mute small" id="clock"></div><h1 id="title">OPS // HQ</h1></div>
-      <div class="pills"><span class="pill" id="status"><span class="dot"></span><span>Checking…</span></span><span class="pill mono mute small">Access · Cloudflare + Tailscale</span></div>
+      <div><div class="mono" id="clock"></div><h1 id="title">Overview</h1><div class="sub" id="sub"></div></div>
+      <div class="pills"><span class="pill" id="status"><span class="dot"></span><span>Checking…</span></span><span class="pill mono small">Cloudflare Access · Tailscale</span></div>
     </header>
     <form class="hermes" id="hermesForm">
-      <label for="hermesIn" class="mono accent small">COMMS ›</label>
+      <label for="hermesIn" class="mono accent">COMMS</label>
       <input id="hermesIn" type="text" autocomplete="off" placeholder="Ask the OPS assistant (via OmniRoute)…">
+      <button type="button" class="iconbtn" id="scrubBtn" title="Scrub sensitive data before it's sent to the AI" aria-pressed="false" aria-label="Scrub sensitive data">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 7.3-7 8.5C8 21.3 5 18.4 5 14V6z"/><path d="M9.2 11.8l1.9 1.9 3.7-3.9"/></svg>
+      </button>
+      <button type="button" class="iconbtn hidden" id="micBtn" title="Tap to talk" aria-label="Voice input">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </button>
+      <button type="button" class="iconbtn hidden" id="voiceBtn" title="Conversation mode: read replies aloud and keep the mic open" aria-pressed="false" aria-label="Conversation mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a3 3 0 0 1 0 6M19 7a6 6 0 0 1 0 10"/></svg>
+      </button>
       <button type="submit" class="btn">Send</button>
     </form>
     <div id="view"></div>
   </main>
 </div>
+<script src="voice.js"></script>
+<script src="board.js"></script>
+<script src="learn-ui.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
