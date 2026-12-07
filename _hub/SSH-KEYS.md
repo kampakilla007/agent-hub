@@ -9,12 +9,25 @@ removed once every machine has its own key.
 | Machine | Key comment | Enrolled | Access |
 |---|---|---|---|
 | LENOVO-G-LAPTOP | `LENOVO-G-LAPTOP` | 2026-12-02 | VPS `root`, jsfai `jforsyth` |
+| AW-PC2025 | `AW-PC2025` | 2026-12-07 | VPS `root`, jsfai `jforsyth`; cbitlab + kali **pending** |
 | vmi3533121 (VPS) | `root@vmi3533121` | 2026-12-04 | jsfai `jforsyth` — pulls `ops-host-status` JSON for the OPS page |
 | break-glass | `vps_key_moba` | legacy | VPS + jsfai — retire after enrollment |
 
 **Pending:** the second home server at `10.10.40.23` is not on Tailscale and has no key
 enrolled yet. Once it is reachable, generate a key there and add it to the OPS monitoring
 per `_hub/OPS.md`.
+
+**Pending (AW-PC2025):** `ubuntu-cbitlab` (`100.104.15.122`) and `kali-pentest`
+(`100.96.32.49`) run sshd but rejected the existing keys — enroll the `AW-PC2025` public key
+from a session that can log in (password for cbitlab, console for kali):
+
+```bash
+# from AW-PC2025, prompts for the remote password
+type %USERPROFILE%\.ssh\id_ed25519_aw-pc2025.pub | ssh jforsyth@100.104.15.122 "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+```
+
+For kali (key-only), paste the same one-liner in its console/Proxmox shell, or run it there
+with `ssh-copy-id` from whatever host already has access.
 
 ## Add a machine
 

@@ -1,0 +1,21 @@
+{
+  "hostname": "aw-pc2025",
+  "os": "windows",
+  "user": "jorsyth",
+  "lastSync": "2026-12-07T13:23:09Z",
+  "driveRoot": "C:\\Users\\jorsyth\\Google Drive\\Projects",
+  "driveMounted": false,
+  "agentHubRepo": "C:\\Users\\jorsyth\\agent-hub",
+  "agentHubCommit": "fad6229",
+  "mcpServers": [
+    "filesystem", "sequential-thinking", "context7", "python", "visio", "blender", "fusion"
+  ],
+  "ssh": {
+    "key": "~/.ssh/id_ed25519_aw-pc2025",
+    "comment": "AW-PC2025",
+    "aliases": ["vps", "jsfai", "cbitlab", "kali"],
+    "enrolled": ["vps (root)", "jsfai-server (jforsyth)"],
+    "pending": ["ubuntu-cbitlab", "kali-pentest"]
+  },
+  "notes": "SSH key generated and enrolled 2026-12-07. Aliases live in %USERPROFILE%\\.ssh\\config. Old copied keys (ryzen_key, vps_key) remain as break-glass until cbitlab/kali are enrolled, then retire them."
+}
