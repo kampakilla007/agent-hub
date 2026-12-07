@@ -77,7 +77,7 @@ Through that single key you can reach **1,437 models across 20 provider prefixes
 | `olm/*` (12) | Ollama on the MacBook |
 | `opencode-zen/*` (9), `ddgw/*`, `ryz/*` | Zen tier / Ryzen Ollama |
 | `lms/*`, `lmse/*` (3) | LM Studio on `lenovo-g-laptop` |
-| `ps/*` (1) | PolyStrata DeepSeek V4 Flash on `jsfai-server` |
+| `ps/*`, `psab/*` (2) | Standard + abliterated Qwen4-35B-A3B on `jsfai-server` |
 
 Defaults worth using: `auto/coding:free`, `auto/best-free`, `auto/offline`.
 

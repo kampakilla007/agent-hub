@@ -31,6 +31,8 @@
 - **Dashboard:** http://100.104.79.55:20128
 - **Container:** omniroute
 - **Restart:** docker restart omniroute
+- **Local models:** `ps/qwen4-35b-a3b-ud-q6_k_xl` (jsfai R9700 `:8080`) and
+  `psab/qwen4-35b-a3b-abliterated-q6_k` (jsfai 8060S `:8082`), both gateway-chat verified 2026-12-07
 
 ## MCP Servers
 

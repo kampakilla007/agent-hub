@@ -186,6 +186,17 @@ to both Qwen4 instances returned **125.4 tok/s standard + 70.4 tok/s abliterated
 The AI panel has an **ON AIR / IDLE** summary and explicit **ON / OFF / STARTING** unit states.
 When two units share a port, the stopped one says which model currently owns that port.
 
+### OmniRoute local registrations (2026-12-07)
+
+- `ps/qwen4-35b-a3b-ud-q6_k_xl` → standard Qwen4 on `:8080`
+- `psab/qwen4-35b-a3b-abliterated-q6_k` → abliterated Qwen4 on `:8082`
+
+Both catalogs show 131,072 context and both returned `OK` through `/v1/chat/completions` on the
+gateway. The stale `ps/deepseek-v4-flash-ud-iq2_xxs` entry was removed. Provider secrets stayed in
+the jsfai configs and OmniRoute's encrypted store. The `ops` gateway key was temporarily granted
+`manage` for the official provider APIs, then restored to `["self:usage"]`; management was verified
+to return 403 afterward. Pre-change DB backup: OmniRoute data `db_backups/pre-qwen4-omniroute-20261207-165848.sqlite`.
+
 ## Rebuild / update
 
 The **full source** of this dashboard lives in `ops-app/` in this repo — including Study Mode and

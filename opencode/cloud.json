@@ -25,6 +25,12 @@
         },
         "openrouter/nvidia/nemotron-3-super-120b-a12b:free": {
           "name": "Nemotron 3 Super 120B :free"
+        },
+        "ps/qwen4-35b-a3b-ud-q6_k_xl": {
+          "name": "Local Qwen4 35B A3B UD-Q6_K_XL"
+        },
+        "psab/qwen4-35b-a3b-abliterated-q6_k": {
+          "name": "Local Qwen4 35B A3B Abliterated Q6_K"
         }
       }
     }

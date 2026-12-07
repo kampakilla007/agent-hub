@@ -12,7 +12,7 @@
 | **VPS OmniRoute** | `http://100.104.79.55:20128/v1` | `[gateway key — service config only]` | 1,359 incl. 68 `nvidia/*` | ✅ Active |
 | **OpenRouter** | via gateway only (`openrouter/…`) | `[held by the gateway]` | 830 | ✅ Active |
 | **NVIDIA NIM** | via gateway only (`nvidia/…`) | `[held by the gateway]` | 68 | ✅ Active (free, $0) |
-| **PolyStrata (Ryzen)** | via gateway only (`polystrata/…`) | `[held by the gateway]` | 1 | ✅ Active |
+| **PolyStrata (jsfai)** | via gateway only (`ps/*`, `psab/*`) | `[held by the gateway]` | 2 | ✅ Active |
 
 ---
 
@@ -228,43 +228,36 @@ curl -s http://100.104.79.55:20128/v1/chat/completions \
 
 ---
 
-## 4. PolyStrata (Ryzen AI PC)
+## 4. PolyStrata (jsfai-server)
 
-**Location:** Ryzen AI PC on Tailscale at `100.125.73.21` (port 8080)
+**Location:** `100.125.73.21` on Tailscale. **Access:** through the VPS OmniRoute gateway only;
+upstream keys stay in the jsfai run configs and OmniRoute's encrypted provider connections.
 
-```json
-{
-  "provider": {
-    "polystrata": {
-      "name": "PolyStrata (Ryzen AI PC)",
-      "package": "@opencode/ai/providers/openai-compatible",
-      "settings": {
-        "baseURL": "http://100.125.73.21:8080/v1",
-        "apiKey": "[REDACTED-API-KEY]"
-      },
-      "compatibility": {
-        "reasoningField": "reasoning_content",
-        "maxTokensField": "max_tokens"
-      }
-    }
-  }
-}
-```
+### Models registered in OmniRoute (2026-12-07)
 
-**API Key:** `[REDACTED-API-KEY]`  
-**Auth Header:** `Authorization: Bearer [REDACTED-API-KEY]`  
-**Note:** Uses `reasoning_content` field for reasoning output
+| Gateway model ID | Name | GPU / upstream | Context |
+|---|---|---|---|
+| `ps/qwen4-35b-a3b-ud-q6_k_xl` | Qwen4-35B-A3B standard UD-Q6_K_XL | R9700 · `http://100.125.73.21:8080/v1` | 128K |
+| `psab/qwen4-35b-a3b-abliterated-q6_k` | Qwen4-35B-A3B Abliterated Q6_K (SatelliteDown) | 8060S · `http://100.125.73.21:8082/v1` | 128K |
 
-### Models
-| Model ID | Name | Context |
-|----------|------|---------|
-| `deepseek-v4-flash-ud-iq2_xxs` | DeepSeek V4 Flash (PolyStrata) | 32K |
+The old `ps/deepseek-v4-flash-ud-iq2_xxs` catalog entry was removed when the `ps` connection was
+updated to standard Qwen4. DeepSeek's unit remains stopped on the host and is not currently routed.
 
-### Test Command
+PolyStrata uses `reasoning_content` for reasoning output and supports `max_tokens` and
+`reasoning_effort` (`off`, `low`, `high`, `xhigh`). Both registrations returned `OK` in an
+end-to-end gateway chat test after their live `/models` catalogs were imported.
+
+### Test through OmniRoute
+
 ```bash
-curl -s http://100.125.73.21:8080/v1/models \
-  -H "Authorization: Bearer [REDACTED-API-KEY]" | python3 -m json.tool
+curl -s http://100.104.79.55:20128/v1/chat/completions \
+  -H "Authorization: Bearer [GATEWAY-API-KEY]" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"ps/qwen4-35b-a3b-ud-q6_k_xl","messages":[{"role":"user","content":"Reply with exactly OK"}],"max_tokens":64,"reasoning_effort":"off"}'
 ```
+
+Use `psab/qwen4-35b-a3b-abliterated-q6_k` for the abliterated instance. Do not put the upstream
+PolyStrata key on a workstation; each machine uses its own gateway key.
 
 ---
 
