@@ -23,6 +23,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import uuid
 from pathlib import Path
 
 HOME = Path.home()
@@ -435,7 +436,7 @@ def bench(name, max_tokens=BENCH_MAX_TOKENS):
     model = cfg.get("model_name") or arg_value(args, "--alias") or "any"
     payload = {
         "model": model,
-        "messages": [{"role": "user", "content": BENCH_PROMPT}],
+        "messages": [{"role": "user", "content": BENCH_PROMPT + "\n\n(" + uuid.uuid4().hex[:8] + ")"}],
         "max_tokens": max_tokens,
         "temperature": 0,
         "stream": False,
@@ -450,8 +451,12 @@ def bench(name, max_tokens=BENCH_MAX_TOKENS):
         body = json.loads(r.read())
     seconds = time.time() - t0
     usage = body.get("usage") or {}
+    timings = body.get("timings") or {}
     completion = usage.get("completion_tokens") or 0
     prompt_tokens = usage.get("prompt_tokens") or 0
+    # Prefer the engine's own numbers: wall-clock tps mixes prefill into the decode rate.
+    decode = timings.get("predicted_per_second")
+    prefill = timings.get("prompt_per_second")
     text = ""
     try:
         msg = body["choices"][0]["message"]
@@ -466,7 +471,11 @@ def bench(name, max_tokens=BENCH_MAX_TOKENS):
         "seconds": round(seconds, 2),
         "tokens": completion,
         "prompt_tokens": prompt_tokens,
-        "tps": round(completion / seconds, 2) if completion and seconds > 0 else None,
+        "tps": round(decode, 2) if decode else (round(completion / seconds, 2) if completion and seconds > 0 else None),
+        "decode_tps": round(decode, 2) if decode else None,
+        "prefill_tps": round(prefill, 1) if prefill else None,
+        "drafts": timings.get("draft_n"),
+        "drafts_ok": timings.get("draft_n_accepted"),
         "chars": len(text),
         "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }

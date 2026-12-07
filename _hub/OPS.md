@@ -159,12 +159,20 @@ API before giving up.
 
 | Unit | Model | Port | Decode | Prefill | Autostart |
 |---|---|---|---|---|---|
-| `polystrata-qwen4.service` | Qwen4-35B-A3B **UD-Q6_K_XL** (52.2 GB, 128k ctx) | 8080 | **86–90 tok/s** | 200–335 tok/s | **yes** |
+| `polystrata-qwen4.service` | Qwen4-35B-A3B **UD-Q6_K_XL** (52.2 GB, 128k max ctx, dynamic KV) | 8080 | **114–138 tok/s** | 160–540 tok/s | **yes** |
 | `polystrata-dsv4.service` | DeepSeek V4 Flash UD-IQ2_XXS | 8080 | 22–31 tok/s | 306–352 tok/s | no (unit kept, restore by swapping the `default.target.wants` link) |
 | `llama-task.service` | Qwen3-4B Q4_K_M on the 8060S iGPU (Vulkan) | 8081 | — | — | yes |
 
-Measured on the R9700 (gfx1201) with 22 CPU expert threads, single request, embedded MTP drafter
-(66% draft acceptance on Qwen4); both models loaded ~9.8–10.5k experts into 24 GB of VRAM.
+Measured on the R9700 (gfx1201), single request, embedded MTP drafter. On 2026-12-07 the
+Qwen4 config dropped `--kv-whole` while keeping `--max-context 131072`: KV now grows on demand,
+so short sessions hold **10,496 / 10,496 routed experts in VRAM (25.4 GiB)** instead of 9,920.
+Three fixed 256-token prose/code/math prompts improved from **105.5 to 129.1 tok/s mean decode
+(+22%)**; long contexts can still borrow expert-cache VRAM as KV grows. `--draft-head-q4` was
+A/B tested, gave no speedup here, and was reverted. Dashboard benchmarks use the engine's own
+`timings.predicted_per_second` (not wall time) and a per-run prompt nonce for cold prefill.
+
+The AI panel has an **ON AIR / IDLE** summary and explicit **ON / OFF / STARTING** unit states.
+When two units share a port, the stopped one says which model currently owns that port.
 
 ## Rebuild / update
 

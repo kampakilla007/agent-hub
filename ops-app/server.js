@@ -334,9 +334,16 @@ const AI_UNIT = /^[a-z0-9][a-z0-9@._-]{0,63}$/i;
 async function aiStatus() {
   let snap = null;
   try { snap = JSON.parse(await fsp.readFile(path.join(AI_DIR, 'state.json'), 'utf8')); } catch {}
-  if (!snap) return { configured: false, units: [], error: 'controller agent has not reported yet' };
+  if (!snap) return { configured: false, units: [], running: [], error: 'controller agent has not reported yet' };
   const age = snap.at ? Date.now() - Date.parse(snap.at) : null;
-  return { configured: true, ...snap, ageMs: age, stale: age == null || age > 60e3 };
+  // state is what the panel and any other client should read: on / starting / off.
+  const units = (snap.units || []).map(u => {
+    const s = u.serving || {};
+    const on = !!s.up && !s.foreign;
+    return { ...u, state: on ? 'on' : (u.active === true && !s.up ? 'starting' : 'off') };
+  });
+  return { ...snap, units, configured: true, ageMs: age, stale: age == null || age > 90e3,
+    running: units.filter(u => u.state === 'on').map(u => ({ unit: u.name, model: u.model, port: u.port })) };
 }
 async function aiRequest(action, unit, extra = {}) {
   const id = require('crypto').randomUUID();

@@ -161,19 +161,30 @@ const P = {
     const seen = a.at ? ago(Date.parse(a.at)) : '?';
     const stale = a.stale ? ` <span class="mono small warn">agent silent</span>` : '';
     const mgrErr = a.units && a.units.length && a.units[0].error ? a.units[0].error : '';
-    const mgr = a.manager && a.manager !== 'ok'
-      ? `<p class="small warn" style="margin:10px 0 0">systemd --user is not answering on ${esc(a.host)}${mgrErr ? ' (' + esc(mgrErr) + ')' : ''} — start/stop will fail until that host is rebooted. It can still be probed and benchmarked.</p>` : '';
+    const managed = a.manager === 'ok';
+    const mgr = managed ? ''
+      : `<p class="small warn" style="margin:10px 0 0">systemd --user is not answering on ${esc(a.host)}${mgrErr ? ' (' + esc(mgrErr) + ')' : ''} — start/stop will fail until that host is rebooted. Probing, logs and benchmarks still work.</p>`;
+    const onAir = (a.units || []).filter(u => u.state === 'on');
+    const air = onAir.length ? onAir.map(u => `${u.label} · :${u.port}`).join(' + ') : 'nothing answering on the model ports';
+    const airBar = `<div class="ai-air ${onAir.length ? 'on' : 'off'}"><span class="dot ${onAir.length ? 'up' : ''}"></span>
+      <strong>${onAir.length ? 'ON AIR' : 'IDLE'}</strong><span class="mono">${esc(air)}</span>
+      ${managed ? '' : '<span class="mono small warn">· not under systemd</span>'}</div>`;
+    const byPort = {};
+    (a.units || []).forEach(u => { (byPort[u.port] = byPort[u.port] || []).push(u); });
+    const shared = Object.entries(byPort).filter(([, list]) => list.length > 1);
+    const sharedNote = shared.length
+      ? `<p class="small mute" style="margin:8px 0 0">${shared.map(([p, list]) => `:${p} is used by ${list.map(u => esc(u.name)).join(' and ')} — starting one needs the other stopped`).join('; ')}.</p>` : '';
     const unitCard = u => {
       const foreign = !!(u.serving && u.serving.foreign);
-      const managed = u.manager === 'ok';
-      const up = !!(u.serving && u.serving.up) && !foreign;
+      const up = u.state === 'on';
       const active = u.active === true;
-      const label = foreign ? 'port taken by ' + ((u.serving.models || [])[0] || 'another model')
-        : !managed && up ? 'serving · unmanaged'
-        : active && up ? 'serving' : active ? 'running · port silent' : up ? 'port live · no unit' : 'stopped';
-      const cls = foreign ? 'warn' : active && up ? 'accent' : (active || up) ? 'warn' : 'mute';
-      const dotc = foreign ? 'unknown' : active && up ? 'up' : (active || up) ? 'unknown' : 'down';
-      const btn = (act, text, style) => `<button class="btn sm ${style || 'ghost'}" data-ai-act="${act}" data-ai-unit="${esc(u.name)}" ${S.aiBusy ? 'disabled' : ''}>${S.aiBusy === u.name + ':' + act ? '…' : text}</button>`;
+      const other = (u.serving && u.serving.models && u.serving.models[0]) || 'another model';
+      const label = up ? (managed ? 'ON' : 'ON · unmanaged')
+        : foreign ? `OFF · :${u.port} serves ${other}`
+        : active ? 'STARTING · no port yet' : 'OFF';
+      const cls = up ? 'accent' : (foreign ? 'mute' : active ? 'warn' : 'mute');
+      const dotc = up ? 'up' : active && !up ? 'unknown' : 'down';
+      const btn = (act, text, style) => `<button class="btn sm ${style || 'ghost'}" data-ai-act="${act}" data-ai-unit="${esc(u.name)}" ${S.aiBusy ? 'disabled' : ''}${managed ? '' : ' title="systemd --user is not answering on this host — this action will fail until it is rebooted"'}>${S.aiBusy === u.name + ':' + act ? '…' : text}</button>`;
       const facts = [
         esc(u.name), esc(u.model), ':' + u.port,
         u.context ? Math.round(u.context / 1024) + 'k ctx' : '',
@@ -183,7 +194,8 @@ const P = {
       ].filter(Boolean).join(' · ');
       const models = up && u.serving.models && u.serving.models.length
         ? `<div class="mono small mute">serving: ${u.serving.models.map(esc).join(', ')}${u.serving.ms ? ' · ' + u.serving.ms + 'ms' : ''}</div>`
-        : (up ? `<div class="mono small mute">port answers (auth ${esc(u.serving.auth || '?')})</div>` : '');
+        : foreign ? `<div class="mono small mute">not serving · :${u.port} answers as ${esc(other)}</div>`
+        : (u.serving && u.serving.up ? `<div class="mono small mute">port answers (auth ${esc(u.serving.auth || '?')})</div>` : '');
       return `<div class="host"><div class="host-h"><strong>${esc(u.label)}</strong><span class="mono small ${cls}"><span class="dot ${dotc}"></span> ${esc(label)}</span></div>
         <div class="mono mute small">${facts}</div>
         <div class="ai-actions">${btn('start', 'Start')}${btn('stop', 'Stop', 'danger')}${btn('restart', 'Restart')}${btn('bench', 'Bench')}<button class="btn sm ghost" data-ai-logs="${esc(u.name)}" ${S.aiBusy ? 'disabled' : ''}>Logs</button></div>
@@ -194,9 +206,11 @@ const P = {
       ? (a.units || []).map(unitCard).join('')
       : '<p class="empty">No polystrata-* or llama-* units on the host.</p>';
     const bench = S.aiBench
-      ? `<div class="meters"><div class="meter"><span>Decode</span><div class="bar"><i style="width:${Math.min(100, (S.aiBench.tps || 0) * 2)}%"></i></div><span class="mono">${S.aiBench.tps != null ? S.aiBench.tps + ' tok/s' : '—'}</span>
+      ? `<div class="meters"><div class="meter"><span>Decode</span><div class="bar"><i style="width:${Math.min(100, (S.aiBench.decode_tps || S.aiBench.tps || 0) / 2)}%"></i></div><span class="mono">${S.aiBench.decode_tps != null ? S.aiBench.decode_tps + ' tok/s' : S.aiBench.tps != null ? S.aiBench.tps + ' tok/s' : '—'}</span>
+         <span>Prefill</span><div class="bar"><i style="width:${Math.min(100, (S.aiBench.prefill_tps || 0) / 8)}%"></i></div><span class="mono">${S.aiBench.prefill_tps != null ? S.aiBench.prefill_tps + ' tok/s' : '—'}</span>
          <span>Tokens</span><div class="bar"><i style="width:100%"></i></div><span class="mono">${S.aiBench.tokens || 0} out / ${S.aiBench.prompt_tokens || 0} in</span>
-         <span>Elapsed</span><div class="bar"><i style="width:100%"></i></div><span class="mono">${S.aiBench.seconds || 0}s</span></div>
+         <span>MTP</span><div class="bar"><i style="width:${S.aiBench.drafts ? Math.round(S.aiBench.drafts_ok / S.aiBench.drafts * 100) : 0}%"></i></div><span class="mono">${S.aiBench.drafts ? S.aiBench.drafts_ok + ' / ' + S.aiBench.drafts + ' drafts' : '—'}</span>
+         <span>Wall</span><div class="bar"><i style="width:100%"></i></div><span class="mono">${S.aiBench.seconds || 0}s</span></div>
          <p class="mono small mute" style="margin:8px 0 0">${esc(S.aiBench.unit || '')} · ${esc(S.aiBench.model || '')} · ${esc(S.aiBench.at || '')}</p>`
       : '<p class="empty">Run Bench on a serving model to measure tokens/s at its own port.</p>';
     const gpus = (a.gpu || []).map(g => {
@@ -209,7 +223,7 @@ const P = {
     const meters = `<div class="meter"><span>RAM</span><div class="bar"><i style="width:${sys.mem_total ? Math.round(memUsed / sys.mem_total * 100) : 0}%"></i></div><span class="mono">${gb(memUsed)} / ${gb(sys.mem_total)}</span>
       <span>Load</span><div class="bar"><i style="width:${sys.cpus ? Math.min(100, Math.round(sys.load[0] / sys.cpus * 100)) : 0}%"></i></div><span class="mono">${(sys.load && sys.load[0] || 0).toFixed(2)} / ${sys.cpus || '?'} cores</span>
       <span>Disk</span><div class="bar"><i style="width:${sys.disk_total ? Math.round((sys.disk_total - sys.disk_free) / sys.disk_total * 100) : 0}%"></i></div><span class="mono">${gb(sys.disk_total - sys.disk_free)} / ${gb(sys.disk_total)}</span></div>`;
-    return panel(`AI server · ${esc(a.host || 'AI HOST')}`, `<div class="mono small mute">${esc(a.user || '')} @ ${esc(a.host || '')} · seen ${esc(seen)} ago${stale}</div>${mgr}${notice}${units}`, 'wide')
+    return panel(`AI server · ${esc(a.host || 'AI HOST')}`, `<div class="mono small mute">${esc(a.user || '')} @ ${esc(a.host || '')} · seen ${esc(seen)} ago${stale}</div>${airBar}${mgr}${notice}${units}${sharedNote}`, 'wide')
       + panel('Benchmark · TOKENS/S', bench)
       + panel('Accelerators · VRAM / GTT', gpus || '<p class="empty">No AMD VRAM counters exposed on this host.</p>')
       + panel('Host · MEMORY / LOAD / DISK', meters)

@@ -224,4 +224,8 @@ pre.mono{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:
 .btn.sm{padding:3px 10px;font-size:12px;flex:none}
 .topo-row .btn{margin-left:4px}
 .ai-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ai-air{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface-2)}
+.ai-air.on{border-color:var(--accent-line);background:var(--accent-soft)}
+.ai-air strong{font:600 11px var(--mono);letter-spacing:.08em}
+.ai-air .mono{color:var(--soft)}
 .ai-log{max-height:340px;overflow:auto;margin:10px 0 0;padding:12px;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-sm);font:11.5px/1.55 var(--mono);color:var(--soft);white-space:pre-wrap;word-break:break-word}
