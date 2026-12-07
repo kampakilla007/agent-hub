@@ -160,6 +160,7 @@ API before giving up.
 | Unit | Model | Port | Decode | Prefill | Autostart |
 |---|---|---|---|---|---|
 | `polystrata-qwen4.service` | Qwen4-35B-A3B **UD-Q6_K_XL** (52.2 GB, 128k max ctx, dynamic KV) | 8080 | **114–138 tok/s** | 160–540 tok/s | **yes** |
+| `polystrata-qwen4-abliterated.service` | SatelliteDown Qwen4-35B-A3B **Abliterated Q6_K** (47.8 GiB, 128k max ctx, dynamic KV + Q4 MTP head) on the **8060S / HIP 1** | 8082 | **62–74 tok/s** | 200–372 tok/s | **yes** |
 | `polystrata-dsv4.service` | DeepSeek V4 Flash UD-IQ2_XXS | 8080 | 22–31 tok/s | 306–352 tok/s | no (unit kept, restore by swapping the `default.target.wants` link) |
 | `llama-task.service` | Qwen3-4B Q4_K_M on the 8060S iGPU (Vulkan) | 8081 | — | — | yes |
 
@@ -167,9 +168,20 @@ Measured on the R9700 (gfx1201), single request, embedded MTP drafter. On 2026-1
 Qwen4 config dropped `--kv-whole` while keeping `--max-context 131072`: KV now grows on demand,
 so short sessions hold **10,496 / 10,496 routed experts in VRAM (25.4 GiB)** instead of 9,920.
 Three fixed 256-token prose/code/math prompts improved from **105.5 to 129.1 tok/s mean decode
-(+22%)**; long contexts can still borrow expert-cache VRAM as KV grows. `--draft-head-q4` was
-A/B tested, gave no speedup here, and was reverted. Dashboard benchmarks use the engine's own
-`timings.predicted_per_second` (not wall time) and a per-run prompt nonce for cold prefill.
+(+22%)**; long contexts can still borrow expert-cache VRAM as KV grows. On the standard R9700
+instance `--draft-head-q4` was A/B tested, gave no speedup, and was reverted. Dashboard benchmarks
+use the engine's own `timings.predicted_per_second` (not wall time) and a per-run prompt nonce for
+cold prefill.
+
+The **abliterated instance runs simultaneously**, not by sharing the R9700: it uses a separate
+`engine-poly-gfx1151/strata-poly` on the 8060S (HIP 1) and ROCm `7.14.0a20260608` in
+`/data/ai-tools/rocm/gfx1151-venv`. Its source is
+`satellitedown/Qwen4-35B-A3B-Abliterated-GGUF`, revision `be19ebfc…`, Q6_K file SHA-256
+`d2f4ccc9…4b97456b` (51,322,977,088 bytes, verified after download). It holds all 10,496 routed
+experts in unified GPU memory. The same three-prompt suite measured **67.2 tok/s stock** and
+**68.9 tok/s with `--draft-head-q4`**, so that flag is kept there. A concurrent 128-token request
+to both Qwen4 instances returned **125.4 tok/s standard + 70.4 tok/s abliterated**. Rebuild the
+8060S engine with `/data/ai-tools/rocm/build-poly-gfx1151.sh`; do not overwrite the gfx1201 binary.
 
 The AI panel has an **ON AIR / IDLE** summary and explicit **ON / OFF / STARTING** unit states.
 When two units share a port, the stopped one says which model currently owns that port.

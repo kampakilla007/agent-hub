@@ -365,6 +365,8 @@ def unit_info(path, state=None):
         "port": port,
         "context": ctx,
         "engine": Path(cfg.get("exe") or "").name or None,
+        "gpu": cfg.get("gpu"),
+        "backend": cfg.get("backend"),
         "config": cfg_path,
         "auth": bool(key),
         "unit_file": str(path),

@@ -189,6 +189,7 @@ const P = {
         esc(u.name), esc(u.model), ':' + u.port,
         u.context ? Math.round(u.context / 1024) + 'k ctx' : '',
         u.engine ? esc(u.engine) : '',
+        u.gpu != null && typeof u.gpu !== 'object' ? esc((u.backend || 'GPU') + ' ' + u.gpu) : '',
         u.pid ? 'pid ' + u.pid : '',
         u.enabled ? 'autostart' : '',
       ].filter(Boolean).join(' · ');
