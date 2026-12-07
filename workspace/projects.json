@@ -1,0 +1,15 @@
+{
+  "schema": "jsf-workspace/v1",
+  "root": "~/Projects",
+  "notes": "Every machine clones each project with a remote into <root>/<name>. remote=null means the project is not in git yet: create the repo (Forgejo http://100.104.79.55:3000 or GitHub), push it, then fill in the remote here.",
+  "projects": [
+    { "name": "agent-hub",       "remote": "git@github.com:kampakilla007/agent-hub.git", "kind": "config" },
+    { "name": "drone-mapper",    "remote": null, "kind": "web-app",      "notes": "on MacBook at ~/drone-mapper, not a git repo yet; .venv and uploads/ must be gitignored" },
+    { "name": "drone-stitching", "remote": null, "kind": "tool",         "notes": "on MacBook at ~/drone-stitching, has .gitignore, no repo yet" },
+    { "name": "CiscoStudy",      "remote": null, "kind": "study-notes" },
+    { "name": "model-bench",     "remote": null, "kind": "benchmark" },
+    { "name": "netops-hub",      "remote": null, "kind": "notes" },
+    { "name": "poly-strata",     "remote": null, "kind": "application" },
+    { "name": "typing-practice", "remote": null, "kind": "application" }
+  ]
+}

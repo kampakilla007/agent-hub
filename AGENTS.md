@@ -5,6 +5,10 @@
 **Setting up a new machine or a new agent?** Read `_hub/AGENT-BRIEFING.md` first — it covers the
 fleet, the gateway, and the per-OS setup checklist for Windows and macOS.
 
+**One workspace on every machine:** `~/Projects` (identical everywhere, OpenCode + Claude share it).
+Set up or refresh it with `workspace/setup-mac.sh --apply` / `workspace/setup-windows.ps1 -Apply`.
+See `workspace/README.md`.
+
 ---
 
 ## Infrastructure Overview
