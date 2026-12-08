@@ -108,6 +108,14 @@
       "notes": "Live at https://ops.jsfvps.com/study/ — ENCOR/ENARSI chapters, flashcards, key terms, CLI, CML labs, daily tasks. Data: /opt/ops/data/study/"
     },
     {
+      "id": "command-center",
+      "name": "Command Center (Obsidian vault)",
+      "path": "vps:/opt/obsidian/vaults/Command Center",
+      "status": "active",
+      "kind": "notes-vault",
+      "notes": "Slate web UI at http://100.104.79.55:5147 (tailnet only). Backed up every 30 min to Forgejo (jamie/command-center) and gdrive:JSF-OPS/obsidian-vaults. See VPS-BRIEFING.md."
+    },
+    {
       "id": "pi5-case",
       "name": "Pi5 + 7in screen + EF ECOFLOW 25000 case",
       "path": "legacy-local: ~/Documents/Default Project/JSFI_CASE_Pi5_Screen_PowerBank.3mf",

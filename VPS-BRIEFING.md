@@ -1,6 +1,6 @@
 # VPS Setup Briefing
 
-## Last Updated: August 27, 2026
+## Last Updated: December 8, 2026
 
 ---
 
@@ -33,6 +33,16 @@
 - **Restart:** docker restart omniroute
 - **Local models:** `ps/qwen4-35b-a3b-ud-q6_k_xl` (jsfai R9700 `:8080`) and
   `psab/qwen4-35b-a3b-abliterated-q6_k` (jsfai 8060S `:8082`), both gateway-chat verified 2026-12-07
+
+### Slate — Obsidian Vault Web UI (added 2026-12-08)
+- **Web UI:** http://100.104.79.55:5147 (tailnet only — no public exposure, no auth layer; do not port-forward)
+- **Container:** slate (`foofly/slate:latest`), compose file `/opt/obsidian/docker-compose.yml`
+- **Vault:** `/opt/obsidian/vaults/Command Center` — plain Markdown, opens in any Obsidian client too
+- **Structure:** 00 Inbox / 10 Projects / 20 Study / 30 Infrastructure / 90 Archive
+- **Backups:** cron `/etc/cron.d/obsidian-backup` every 30 min — git commit+push to Forgejo
+  (`http://100.104.79.55:3000/jamie/command-center`, token in `/opt/obsidian/.forgejo-token`, mode 600)
+  and rclone copy to `gdrive:JSF-OPS/obsidian-vaults/`. Script: `/usr/local/bin/obsidian-backup.sh`,
+  log: `/var/log/obsidian-backup.log`
 
 ## MCP Servers
 
