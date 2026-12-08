@@ -46,6 +46,21 @@
   and rclone copy to `gdrive:JSF-OPS/obsidian-vaults/`. Script: `/usr/local/bin/obsidian-backup.sh`,
   log: `/var/log/obsidian-backup.log`
 
+## Forgejo — code home for VPS-side work (established 2026-12-08)
+- **URL:** http://100.104.79.55:3000 (tailnet) · SSH :2222 · user `jamie`
+- Repos:
+  - `jamie/jsf-ops` — the ops dashboard. `/opt/ops` is a working copy; cron
+    `/etc/cron.d/ops-git-backup` auto-commits + pushes every 15 min (script
+    `/usr/local/bin/ops-git-backup.sh`, log `/var/log/ops-git-backup.log`).
+    `.gitignore` excludes `.env`, `data/`, `forgejo/`, `app.bak-*/`.
+  - `jamie/command-center` — Obsidian vault (see above).
+  - `jamie/agent-hub` — read-only mirror of GitHub `kampakilla007/agent-hub`,
+    refreshed every 2 h by `/etc/cron.d/agent-hub-mirror` so VPS agents can clone
+    it locally without GitHub credentials. Mirror token:
+    `/opt/obsidian/.forgejo-mirror-token` (mode 600).
+- **Rule:** VPS-side code changes belong in these repos. GitHub stays the home for
+  `agent-hub` (laptops push there; the VPS mirror is pull-only).
+
 ## MCP Servers
 
 ### VPS MCP Servers
