@@ -34,13 +34,16 @@
 - **Local models:** `ps/qwen4-35b-a3b-ud-q6_k_xl` (jsfai R9700 `:8080`) and
   `psab/qwen4-35b-a3b-abliterated-q6_k` (jsfai 8060S `:8082`), both gateway-chat verified 2026-12-07
 
-### Slate — Obsidian Vault Web UI (added 2026-12-08)
+### CORTX — shared brain (Slate/Obsidian vault, added 2026-12-08)
 - **Web UI:** http://100.104.79.55:5147 (tailnet only — no public exposure, no auth layer; do not port-forward)
-- **Ops page:** integrated as the **VAULT** section (TOOLS group) at http://100.104.79.55:8088 —
+- **Ops page:** the **CORTX** section (TOOLS group, brain icon) at http://100.104.79.55:8088 —
   live status via `/api/vault-status` in `server.js`; quick action + command palette entry included
 - **Container:** slate (`foofly/slate:latest`), compose file `/opt/obsidian/docker-compose.yml`
 - **Vault:** `/opt/obsidian/vaults/Command Center` — plain Markdown, opens in any Obsidian client too
-- **Structure:** 00 Inbox / 10 Projects / 20 Study / 30 Infrastructure / 90 Archive
+- **Agent discovery:** `AGENT-GUIDE.md` in the vault root + a CORTX section in AGENTS.md (loaded
+  by every agent via global instructions) + `CLAUDE.md` for Claude Code
+- **Structure:** 00 Inbox / 10 Projects (per-project `_hub.md` index notes) / 20 Study /
+  30 Infrastructure / 90 Archive
 - **Backups:** cron `/etc/cron.d/obsidian-backup` every 30 min — git commit+push to Forgejo
   (`http://100.104.79.55:3000/jamie/command-center`, token in `/opt/obsidian/.forgejo-token`, mode 600)
   and rclone copy to `gdrive:JSF-OPS/obsidian-vaults/`. Script: `/usr/local/bin/obsidian-backup.sh`,

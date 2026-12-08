@@ -83,6 +83,18 @@ ssh -i ~/.ssh/<machine-key> root@100.104.79.55
 - O-ring: 70mm OD x 2mm cross-section
 - Logo: JSF/3D3SIGNS embossed on cylinder body
 
+## CORTX — the shared brain (use it, don't scatter)
+Every project, note, runbook and decision lives in **CORTX**, an Obsidian-format
+markdown vault on the VPS. Before creating notes or docs anywhere else, check
+CORTX first; after significant work, record outcomes there.
+
+- Vault (VPS): `/opt/obsidian/vaults/Command Center` · web UI `http://100.104.79.55:5147`
+- Ops page: **CORTX** section at `http://100.104.79.55:8088`
+- **Read `AGENT-GUIDE.md` in the vault root before your first write** —
+  it covers folders, wikilink/tag conventions, project `_hub.md` index notes, and the
+  never-delete / no-secrets rules.
+- Backups are automatic (Forgejo + Google Drive every 30 min) — just write notes.
+
 ## Rules
 1. Always use FREE models via VPS gateway
 2. Don't commit passwords or API keys
@@ -92,3 +104,4 @@ ssh -i ~/.ssh/<machine-key> root@100.104.79.55
 6. All project saves go to Google Drive through `scripts\google-drive-sync.ps1` (Windows) / `scripts/google-drive-sync.sh` (macOS) — no per-agent variations
 7. Work inside the Drive-backed paths (old paths are junctions/symlinks into Drive), never in a local duplicate
 8. Use the same workspace on every device (`/connect`) so Console policies and shared instructions apply; see `CONSOLE-SETUP.md`
+9. Notes, research and project status go in CORTX (see above) — not in loose files

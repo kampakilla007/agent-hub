@@ -109,11 +109,11 @@
     },
     {
       "id": "command-center",
-      "name": "Command Center (Obsidian vault)",
+      "name": "CORTX (shared brain — Obsidian vault)",
       "path": "vps:/opt/obsidian/vaults/Command Center",
       "status": "active",
       "kind": "notes-vault",
-      "notes": "Slate web UI at http://100.104.79.55:5147 (tailnet only). Backed up every 30 min to Forgejo (jamie/command-center) and gdrive:JSF-OPS/obsidian-vaults. See VPS-BRIEFING.md."
+      "notes": "Fleet-wide knowledge base; all projects consolidate here. Slate web UI at http://100.104.79.55:5147 (tailnet only), CORTX section on ops page. Agent guide: AGENT-GUIDE.md in vault root. Backed up every 30 min to Forgejo (jamie/command-center) and gdrive:JSF-OPS/obsidian-vaults. See VPS-BRIEFING.md."
     },
     {
       "id": "pi5-case",
