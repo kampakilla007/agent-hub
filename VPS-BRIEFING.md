@@ -36,6 +36,8 @@
 
 ### Slate — Obsidian Vault Web UI (added 2026-12-08)
 - **Web UI:** http://100.104.79.55:5147 (tailnet only — no public exposure, no auth layer; do not port-forward)
+- **Ops page:** integrated as the **VAULT** section (TOOLS group) at http://100.104.79.55:8088 —
+  live status via `/api/vault-status` in `server.js`; quick action + command palette entry included
 - **Container:** slate (`foofly/slate:latest`), compose file `/opt/obsidian/docker-compose.yml`
 - **Vault:** `/opt/obsidian/vaults/Command Center` — plain Markdown, opens in any Obsidian client too
 - **Structure:** 00 Inbox / 10 Projects / 20 Study / 30 Infrastructure / 90 Archive
