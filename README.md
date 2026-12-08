@@ -9,6 +9,8 @@ This repo keeps all your agents (opencode instances) in sync across machines.
 - `MCP-SETUP.md` — MCP server installation guide
 - `CONTAINER-PROJECT.md` — Blender container design status
 - `plugins/agent-hub-sync.js` — Auto-sync plugin for opencode
+- `scripts/cortx-scan.ps1` / `.sh` + `CORTX-SCANNER.md` — report this machine's
+  local projects into CORTX (the shared Obsidian vault)
 
 ## Quick Setup
 
