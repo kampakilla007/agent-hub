@@ -17,6 +17,9 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 HUB="$(cd "$HERE/.." && pwd)"
 LIST="$HERE/projects.json"
 STAMP="$(date +%Y%m%d-%H%M%S)"
+# Old project locations (one per line), checked in order before cloning.
+LEGACY_DIRS="$HOME
+$HOME/Documents/Default Project"
 
 say()  { printf '%s\n' "$*"; }
 act()  { if [ $APPLY = 1 ]; then say "  + $*"; else say "  would: $*"; fi; }
@@ -60,20 +63,40 @@ while :; do
   if [ "$name" = agent-hub ]; then
     say "- agent-hub: this repo (placed above)"; i=$((i+1)); continue
   fi
+  # An existing copy at an old path is moved in (never cloned a second time).
+  legacy=""
+  OLDIFS="$IFS"; IFS='
+'
+  for cand in $LEGACY_DIRS; do
+    if [ -d "$cand/$name" ] && [ ! -L "$cand/$name" ]; then legacy="$cand/$name"; break; fi
+  done
+  IFS="$OLDIFS"
   if [ -d "$dest/.git" ]; then
     say "- $name: git repo present"
     act "git -C $dest pull --ff-only"
     run git -C "$dest" pull --ff-only --quiet || say "    ! pull failed (uncommitted work or diverged) - resolve by hand"
+    [ -n "$legacy" ] && say "    ! another copy still exists at $legacy - compare, then archive one (nothing is deleted automatically)"
   elif [ -d "$dest" ]; then
     say "- $name: present but NOT a git repo - create a repo, push it, add its remote to projects.json"
+  elif [ -n "$legacy" ] && [ -n "$remote" ] && [ ! -d "$legacy/.git" ]; then
+    say "- $name: found at $legacy but it is NOT a git repo, while projects.json has a remote - skipped"
+    say "    compare it with $remote by hand; the script will not clone a second copy beside it"
+  elif [ -n "$legacy" ]; then
+    say "- $name: found at $legacy"
+    if [ -n "$remote" ] && [ -d "$legacy/.git" ]; then
+      have="$(git -C "$legacy" remote -v 2>/dev/null | awk '{print $2}' | sort -u | tr '\n' ' ')"
+      case " $have" in *" $remote "*) ;; *) say "    note: its remotes ($have) do not include $remote";; esac
+    fi
+    act "move $legacy -> $dest and leave a symlink at $legacy"
+    run mv "$legacy" "$dest" && run ln -s "$dest" "$legacy"
+    if [ -n "$remote" ] && [ -d "$legacy/.git" ]; then   # after the move, $legacy is the link
+      act "git -C $dest pull --ff-only"
+      run git -C "$dest" pull --ff-only --quiet || say "    ! pull failed (uncommitted work or diverged) - resolve by hand"
+    fi
   elif [ -n "$remote" ]; then
     say "- $name: missing"
     act "git clone $remote $dest"
     run git clone --quiet "$remote" "$dest" || say "    ! clone failed (SSH key / Tailscale?)"
-  elif [ -d "$HOME/$name" ] && [ ! -L "$HOME/$name" ]; then
-    say "- $name: found at ~/$name (no remote yet)"
-    act "move ~/$name -> $dest and leave a symlink at ~/$name"
-    run mv "$HOME/$name" "$dest" && run ln -s "$dest" "$HOME/$name"
   else
     say "- $name: not on this machine and no remote yet - skipped"
   fi
