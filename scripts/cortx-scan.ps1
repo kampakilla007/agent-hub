@@ -9,7 +9,11 @@
 #
 # Options:
 #   -Root C:\Users\you\code   -MaxDepth 5   -DryRun
-#   -OpsUrl http://100.104.79.55:8088   -Token <ingest token if set on the server>
+#   -OpsUrl http://100.104.79.55:8088   -Token <ingest token>
+#
+# The ingest token is looked up in -Token, then $env:CORTX_TOKEN, then
+# %LOCALAPPDATA%\cortx\token (chmod-style restricted). The server rejects scans
+# without it.
 
 [CmdletBinding()]
 param(
@@ -22,6 +26,13 @@ param(
 
 $ErrorActionPreference = 'SilentlyContinue'
 $HostName = if ($env:COMPUTERNAME) { $env:COMPUTERNAME.ToLower() } else { 'windows' }
+
+# Ingest token: -Token, then $env:CORTX_TOKEN, then %LOCALAPPDATA%\cortx\token.
+if (-not $Token) {
+  $tf = Join-Path $env:LOCALAPPDATA 'cortx\token'
+  if (Test-Path -LiteralPath $tf) { $Token = (Get-Content -LiteralPath $tf -Raw).Trim() }
+}
+
 $SkipNames = @(
   'node_modules', 'bower_components', 'AppData', 'Windows', 'Program Files', 'Program Files (x86)',
   'ProgramData', '$Recycle.Bin', 'System Volume Information', '.cache', '.npm', '.nuget', '.gradle',

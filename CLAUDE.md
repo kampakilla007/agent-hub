@@ -20,6 +20,17 @@ A fresh machine is invisible to CORTX until its projects are reported. After
 cloning this repo, run the scanner once, then schedule it — details in
 `CORTX-SCANNER.md`.
 
+First, install the ingest token once (the scan is rejected without it):
+
+```bash
+mkdir -p "$HOME/.cortx" && chmod 700 "$HOME/.cortx"
+# paste the token when prompted:
+read -r T && printf '%s\n' "$T" > "$HOME/.cortx/token" && chmod 600 "$HOME/.cortx/token"
+```
+
+It lives on the VPS at `/opt/ops/.cortx-token` (`ssh vps sudo cat /opt/ops/.cortx-token`).
+On Windows the file is `%LOCALAPPDATA%\cortx\token` — see `CORTX-SCANNER.md`.
+
 macOS / Linux (POSIX `sh`, no dependencies beyond `curl` and `git`):
 
 ```bash

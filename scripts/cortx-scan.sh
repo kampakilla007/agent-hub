@@ -13,8 +13,8 @@
 #   DRY_RUN=1              SCAN_HOST=<override host name>
 #   PRINT_JSON=1           (debug: print the payload instead of sending it)
 #
-# Portable on purpose: no `find -maxdepth` (GNU-only; BSD find rejects it) and
-# no python dependency, so it runs on a stock macOS box.
+# The ingest token is read from $CORTX_TOKEN, else ~/.cortx/token. The server
+# rejects scans without it.
 
 set -u
 OPS_URL="${OPS_URL:-http://100.104.79.55:8088}"
@@ -22,6 +22,12 @@ ROOT="${ROOT:-$HOME}"
 MAX_DEPTH="${MAX_DEPTH:-4}"
 HOST_NAME="${SCAN_HOST:-$(hostname -s 2>/dev/null || hostname)}"
 PLATFORM="$(uname -s 2>/dev/null || echo unix) $(uname -r 2>/dev/null)"
+
+# Ingest token — from $CORTX_TOKEN, else ~/.cortx/token. The server rejects
+# scans without it.
+if [ -z "${CORTX_TOKEN:-}" ] && [ -r "$HOME/.cortx/token" ]; then
+  CORTX_TOKEN="$(cat "$HOME/.cortx/token")"
+fi
 
 MARKERS="README.md README.txt package.json pyproject.toml Cargo.toml go.mod composer.json Gemfile requirements.txt docker-compose.yml docker-compose.yaml"
 SKIP=" node_modules bower_components AppData Library .cache .npm .nuget .gradle .m2 .cargo .rustup .vscode .cursor .ollama .docker .ssh .local dist build target obj out .next .nuxt .venv venv env Movies Music Pictures Videos Downloads .Trash "
@@ -109,6 +115,7 @@ if curl "$@" "$(printf '%s' "$OPS_URL" | sed -e 's:/*$::')/api/cortx/ingest"; th
   echo
   echo "Done - projects filed into CORTX."
 else
-  echo "Could not reach CORTX at $OPS_URL" >&2
+  echo "Could not reach CORTX at $OPS_URL — check the URL and the ingest token" >&2
+  echo "(${CORTX_TOKEN:+token set}${CORTX_TOKEN:-no token found})." >&2
   exit 1
 fi

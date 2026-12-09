@@ -11,6 +11,33 @@ what it finds into `10 Projects/<slug>/_hub.md` and keeps a per-machine record a
 
 Run this on every machine you work from — Mac, Windows, Linux, work laptop.
 
+## Token (one-time, per machine)
+
+`POST /api/cortx/ingest` requires a shared token. Save it once and the scanner
+picks it up automatically — the value is **not** in this repo or the vault:
+
+```bash
+mkdir -p "$HOME/.cortx" && chmod 700 "$HOME/.cortx"
+# paste the token when prompted, then it is never echoed again:
+read -r T && printf '%s\n' "$T" > "$HOME/.cortx/token" && chmod 600 "$HOME/.cortx/token"
+```
+
+```powershell
+New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\cortx" | Out-Null
+# paste the token when prompted:
+$t = Read-Host -AsSecureString | ForEach-Object { [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($_)) }
+Set-Content -Path "$env:LOCALAPPDATA\cortx\token" -Value $t -NoNewline
+icacls "$env:LOCALAPPDATA\cortx\token" /inheritance:r /grant:r "$($env:USERNAME):(F)" | Out-Null
+```
+
+Where the token lives when you need it again: on the VPS at
+`/opt/ops/.cortx-token` (root-only, mode 600) — `ssh vps sudo cat /opt/ops/.cortx-token`.
+Rotate by changing `CORTX_INGEST_TOKEN` in `/opt/ops/.env`, `docker compose up -d ops`,
+then updating the token file on each machine.
+
+The scanner resolves it in this order: `CORTX_TOKEN` env / `-Token` parameter, then
+the token file above. A scan without it fails with `401 bad token`.
+
 ## Run it once
 
 macOS / Linux — POSIX `sh`, needs only `curl` and (optionally) `git`:
@@ -98,6 +125,6 @@ Or open the CORTX page: the machine should be listed under **Agent discovery**.
 - Idempotent: each host keeps one `<!-- scan:host -->` block per hub note, so
   re-running only refreshes last-seen/path/branch. Human-written hub content is
   never overwritten.
-- If the server sets `CORTX_INGEST_TOKEN`, pass it via `-Token` /
-  `CORTX_TOKEN=<token>`.
+- The ingest token is required (see **Token** above); the scanner reads it from
+  the token file, so scheduled runs need nothing extra once it is installed.
 - Nothing leaves the tailnet.
