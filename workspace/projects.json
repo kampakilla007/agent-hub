@@ -4,6 +4,7 @@
   "notes": "Every machine clones each project with a remote into <root>/<name>. remote=null means the project is not in git yet: create the repo (Forgejo http://100.104.79.55:3000 or GitHub), push it, then fill in the remote here.",
   "projects": [
     { "name": "agent-hub",       "remote": "git@github.com:kampakilla007/agent-hub.git", "kind": "config" },
+    { "name": "jsf-ops",         "remote": "http://100.104.79.55:3000/jamie/jsf-ops.git", "kind": "web-app", "notes": "JSF OPS Dashboard (CORTX) — VPS /opt/ops, Docker, Forgejo. Has CLAUDE.md + AGENTS.md" },
     { "name": "drone-mapper",    "remote": null, "kind": "web-app",      "notes": "on MacBook at ~/drone-mapper, not a git repo yet; .venv and uploads/ must be gitignored" },
     { "name": "drone-stitching", "remote": null, "kind": "tool",         "notes": "on MacBook at ~/drone-stitching, has .gitignore, no repo yet" },
     { "name": "CiscoStudy",      "remote": null, "kind": "study-notes" },
