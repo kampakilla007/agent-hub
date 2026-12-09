@@ -26,6 +26,8 @@ Every project lives in **Forgejo** (VPS) and has a **STATUS.md** file. When you 
 | **pdf-audiobook** | [jamie/pdf-audiobook](http://100.104.79.55:3000/jamie/pdf-audiobook) | 291M | PDF to audiobook tool | ✅ Built |
 | **pdf-ocr** | [jamie/pdf-ocr](http://100.104.79.55:3000/jamie/pdf-ocr) | 221M | PDF OCR tool | ✅ Built |
 | **aima_audiobook** | [jamie/aima_audiobook](http://100.104.79.55:3000/jamie/aima_audiobook) | 17M | AIMA book audiobook | 📚 Data |
+| **drone-mapper** | [jamie/drone-mapper](http://100.104.79.55:3000/jamie/drone-mapper) | 88K | Autel drone mapping web app | 🟡 In Progress |
+| **drone-stitching** | [jamie/drone-stitching](http://100.104.79.55:3000/jamie/drone-stitching) | 24K | Drone image stitching tool | 🟡 In Progress |
 
 ## Quick Start (New Machine / New Agent)
 
