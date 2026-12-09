@@ -1,16 +1,26 @@
 {
   "schema": "jsf-workspace/v1",
   "root": "~/Projects",
-  "notes": "Every machine clones each project with a remote into <root>/<name>. remote=null means the project is not in git yet: create the repo (Forgejo http://100.104.79.55:3000 or GitHub), push it, then fill in the remote here.",
+  "notes": "Every machine clones each project with a remote into <root>/<name>. remote=null means the project is not in git yet: create the repo (Forgejo http://100.104.79.55:3000 or GitHub), push it, then fill in the remote here. Forgejo repos are private: put the token in the OS credential store (macOS Keychain / Windows Credential Manager), never in the remote URL.",
   "projects": [
-    { "name": "agent-hub",       "remote": "git@github.com:kampakilla007/agent-hub.git", "kind": "config" },
-    { "name": "jsf-ops",         "remote": "http://100.104.79.55:3000/jamie/jsf-ops.git", "kind": "web-app", "notes": "JSF OPS Dashboard (CORTX) — VPS /opt/ops, Docker, Forgejo. Has CLAUDE.md + AGENTS.md" },
-    { "name": "drone-mapper",    "remote": null, "kind": "web-app",      "notes": "on MacBook at ~/drone-mapper, not a git repo yet; .venv and uploads/ must be gitignored" },
-    { "name": "drone-stitching", "remote": null, "kind": "tool",         "notes": "on MacBook at ~/drone-stitching, has .gitignore, no repo yet" },
-    { "name": "CiscoStudy",      "remote": null, "kind": "study-notes" },
-    { "name": "model-bench",     "remote": null, "kind": "benchmark" },
-    { "name": "netops-hub",      "remote": null, "kind": "notes" },
-    { "name": "poly-strata",     "remote": null, "kind": "application" },
-    { "name": "typing-practice", "remote": null, "kind": "application" }
+    { "name": "agent-hub",          "remote": "git@github.com:kampakilla007/agent-hub.git", "kind": "config" },
+    { "name": "jsf-ops",            "remote": "http://100.104.79.55:3000/jamie/jsf-ops.git", "kind": "web-app", "notes": "JSF OPS Dashboard (CORTX) — VPS /opt/ops, Docker, Forgejo. Has CLAUDE.md + AGENTS.md" },
+    { "name": "ip-block-portal",    "remote": "http://100.104.79.55:3000/jamie/ip-block-portal.git", "kind": "web-app", "notes": "IP block request system (SharePoint + FMC)" },
+    { "name": "vulnscanner",        "remote": "http://100.104.79.55:3000/jamie/vulnscanner.git", "kind": "tool", "notes": "Vulnerability scanner" },
+    { "name": "pdf2podcast",        "remote": "http://100.104.79.55:3000/jamie/pdf2podcast.git", "kind": "tool", "notes": "PDF to podcast converter" },
+    { "name": "bench",              "remote": "http://100.104.79.55:3000/jamie/bench.git", "kind": "benchmark", "notes": "Model benchmarking" },
+    { "name": "encore-study-guide", "remote": "http://100.104.79.55:3000/jamie/encore-study-guide.git", "kind": "study-notes", "notes": "CCNP ENCOR study notes" },
+    { "name": "agent-hub-setup",    "remote": "http://100.104.79.55:3000/jamie/agent-hub-setup.git", "kind": "config", "notes": "Machine setup scripts" },
+    { "name": "hardcase_work",      "remote": "http://100.104.79.55:3000/jamie/hardcase_work.git", "kind": "3d-design", "notes": "3D printing (HardCase)" },
+    { "name": "pdf-audiobook",      "remote": "http://100.104.79.55:3000/jamie/pdf-audiobook.git", "kind": "tool", "notes": "PDF to audiobook tool" },
+    { "name": "pdf-ocr",            "remote": "http://100.104.79.55:3000/jamie/pdf-ocr.git", "kind": "tool", "notes": "PDF OCR tool" },
+    { "name": "aima_audiobook",     "remote": "http://100.104.79.55:3000/jamie/aima_audiobook.git", "kind": "data", "notes": "AIMA book audiobook" },
+    { "name": "drone-mapper",       "remote": null, "kind": "web-app", "notes": "on MacBook at ~/drone-mapper, not a git repo yet; .venv and uploads/ must be gitignored" },
+    { "name": "drone-stitching",    "remote": null, "kind": "tool", "notes": "on MacBook at ~/drone-stitching, has .gitignore, no repo yet" },
+    { "name": "CiscoStudy",         "remote": null, "kind": "study-notes" },
+    { "name": "model-bench",        "remote": null, "kind": "benchmark" },
+    { "name": "netops-hub",         "remote": null, "kind": "notes" },
+    { "name": "poly-strata",        "remote": null, "kind": "application" },
+    { "name": "typing-practice",    "remote": null, "kind": "application" }
   ]
 }
