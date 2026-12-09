@@ -99,6 +99,13 @@ macOS note: a cron job cannot read `~/Desktop`, `~/Documents` etc. until the
 `cron` binary has Full Disk Access (System Settings → Privacy & Security → Full
 Disk Access). Grant it once, or point `ROOT` at a folder outside those.
 
+cron also does not wake a sleeping Mac, so a laptop shut at midnight just scans
+at 12:30. To get the midnight run too:
+
+```bash
+sudo pmset repeat wakeorpoweron MTWRFSU 00:25:00   # cancel: sudo pmset repeat cancel
+```
+
 Windows — one task, two triggers (00:30 and 12:30). Run this in an **elevated**
 PowerShell (the `S4U` logon type is what lets it run while you are signed out):
 
