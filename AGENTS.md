@@ -94,6 +94,9 @@ CORTX first; after significant work, record outcomes there.
   it covers folders, wikilink/tag conventions, project `_hub.md` index notes, and the
   never-delete / no-secrets rules.
 - Backups are automatic (Forgejo + Google Drive every 30 min) — just write notes.
+- **On a new machine, run the project scanner once** so the vault knows that
+  machine's projects: `CORTX-SCANNER.md` has the one-liners (macOS/Linux/Windows)
+  and the schedule. It is idempotent and safe to re-run any time.
 
 ## Rules
 1. Always use FREE models via VPS gateway

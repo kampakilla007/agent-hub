@@ -1,27 +1,29 @@
 # CORTX project scanner
 
 Reports the projects on this machine to **CORTX**, the fleet's shared Obsidian
-vault. Each machine runs the scanner once (manually or scheduled); the dashboard
-files what it finds into `10 Projects/<slug>/_hub.md` and keeps a per-machine
-record at `30 Infrastructure/Project Scan <host>.md`.
+vault. Each machine runs the scanner (manually or scheduled); the dashboard files
+what it finds into `10 Projects/<slug>/_hub.md` and keeps a per-machine record at
+`30 Infrastructure/Project Scan <host>.md`.
 
 - Dashboard page: `http://100.104.79.55:8088` → **CORTX** (tailnet only)
 - Web vault: `http://100.104.79.55:5147`
 - Endpoint: `POST /api/cortx/ingest`
 
-## Run it
+Run this on every machine you work from — Mac, Windows, Linux, work laptop.
 
-Windows (PowerShell):
+## Run it once
+
+macOS / Linux — POSIX `sh`, needs only `curl` and (optionally) `git`:
+
+```bash
+curl -fsSL http://100.104.79.55:8088/api/cortx/scan-script?os=unix | sh
+```
+
+Windows:
 
 ```powershell
 irm http://100.104.79.55:8088/api/cortx/scan-script?os=windows -OutFile "$env:TEMP\cortx-scan.ps1"
 powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\cortx-scan.ps1"
-```
-
-Linux / macOS:
-
-```bash
-curl -fsSL http://100.104.79.55:8088/api/cortx/scan-script?os=unix | bash
 ```
 
 From this repo instead of the server:
@@ -36,6 +38,10 @@ DRY_RUN=1 ./scripts/cortx-scan.sh
 ROOT=$HOME/code MAX_DEPTH=5 ./scripts/cortx-scan.sh
 ```
 
+The unix script deliberately avoids GNU-only flags (`find -maxdepth`, `-printf`)
+and any Python dependency, so it works on a stock macOS box (BSD `find`, no
+Xcode command line tools required) as well as Linux.
+
 ## What it sends
 
 | Field | Meaning |
@@ -46,22 +52,44 @@ ROOT=$HOME/code MAX_DEPTH=5 ./scripts/cortx-scan.sh
 
 Remotes have credentials stripped (`https://token@host/...` → `https://host/...`).
 It skips `node_modules`, `AppData`, `Library`, `.cache`, `dist`, `build`, `target`,
-hidden folders and symlinks, and never descends into a git repo it already found.
+hidden folders and symlinks, does not descend into a git repo it already found,
+and caps at 400 projects.
 
-## Scheduling (optional)
+## Schedule it (midnight + morning + evening)
 
-Windows — daily at 09:00:
-
-```powershell
-schtasks /create /tn "CORTX Project Scan" /sc daily /st 09:00 `
-  /tr "powershell -NoProfile -ExecutionPolicy Bypass -Command \"irm http://100.104.79.55:8088/api/cortx/scan-script?os=windows -OutFile $env:TEMP\cortx-scan.ps1; & $env:TEMP\cortx-scan.ps1\"" /f
-```
-
-Linux / macOS — `crontab -e`:
+macOS / Linux — `crontab -e`:
 
 ```cron
-17 9 * * * OPS_URL=http://100.104.79.55:8088 /home/you/agent-hub/scripts/cortx-scan.sh >> ~/.cortx-scan.log 2>&1
+30 0,9,18 * * * OPS_URL=http://100.104.79.55:8088 sh "$HOME/agent-hub/scripts/cortx-scan.sh" >> "$HOME/.cortx-scan.log" 2>&1
 ```
+
+macOS note: a cron job cannot read `~/Desktop`, `~/Documents` etc. until the
+`cron` binary has Full Disk Access (System Settings → Privacy & Security → Full
+Disk Access). Grant it once, or point `ROOT` at a folder outside those.
+
+Windows — one task, three triggers:
+
+```powershell
+$exe = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+$arg = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$env:LOCALAPPDATA\cortx\scan-daily.ps1`""
+$act = New-ScheduledTaskAction -Execute $exe -Argument $arg
+$trg = @((New-ScheduledTaskTrigger -Daily -At 00:30),
+         (New-ScheduledTaskTrigger -Daily -At 09:00),
+         (New-ScheduledTaskTrigger -Daily -At 18:00))
+Register-ScheduledTask -TaskName 'CORTX Project Scan' -Action $act -Trigger $trg -Force
+```
+
+`scan-daily.ps1` just re-downloads the current scanner from the dashboard, runs
+it, and appends to `%LOCALAPPDATA%\cortx\scan.log` (rotates at 1 MB) — so a
+server-side scanner update reaches every machine without touching the task.
+
+## Verify
+
+```bash
+curl -s http://100.104.79.55:8088/api/cortx | python3 -c 'import json,sys; d=json.load(sys.stdin); print([s["host"] for s in d["scans"]])'
+```
+
+Or open the CORTX page: the machine should be listed under **Agent discovery**.
 
 ## Notes
 
