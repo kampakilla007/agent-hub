@@ -50,7 +50,10 @@ remotes, and posts them to `POST /api/cortx/ingest`. Each machine keeps one
 last-seen/path/branch and never touches human-written content.
 
 Then schedule it — two runs a day, 00:30 and 12:30, so the brain is current by
-morning and by evening:
+morning and by evening. On Windows register the task **elevated** with an `S4U`
+principal so it runs whether or not you are signed in, and with
+`-AllowStartIfOnBatteries` so a sleeping laptop still scans (full block in
+`CORTX-SCANNER.md`):
 
 ```bash
 # macOS / Linux: crontab -e

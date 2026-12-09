@@ -99,19 +99,32 @@ macOS note: a cron job cannot read `~/Desktop`, `~/Documents` etc. until the
 `cron` binary has Full Disk Access (System Settings → Privacy & Security → Full
 Disk Access). Grant it once, or point `ROOT` at a folder outside those.
 
-Windows — one task, two triggers (00:30 and 12:30):
+Windows — one task, two triggers (00:30 and 12:30). Run this in an **elevated**
+PowerShell (the `S4U` logon type is what lets it run while you are signed out):
 
 ```powershell
+$dir = "$env:LOCALAPPDATA\cortx"
 $exe = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
-$arg = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$env:LOCALAPPDATA\cortx\scan-daily.ps1`""
-$act = New-ScheduledTaskAction -Execute $exe -Argument $arg
+$arg = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$dir\scan-daily.ps1`""
+$act = New-ScheduledTaskAction -Execute $exe -Argument $arg -WorkingDirectory $dir
 $trg = @((New-ScheduledTaskTrigger -Daily -At 00:30),
          (New-ScheduledTaskTrigger -Daily -At 12:30))
-Register-ScheduledTask -TaskName 'CORTX Project Scan' -Action $act -Trigger $trg -Force
+$set = New-ScheduledTaskSettingsSet -StartWhenAvailable `
+         -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
+         -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 30)
+$prn = New-ScheduledTaskPrincipal -UserId "$env:COMPUTERNAME\$env:USERNAME" `
+         -LogonType S4U -RunLevel Limited
+Register-ScheduledTask -TaskName 'CORTX Project Scan' -Action $act -Trigger $trg `
+  -Settings $set -Principal $prn -Force
 ```
 
-`scan-daily.ps1` just re-downloads the current scanner from the dashboard, runs
-it, and appends to `%LOCALAPPDATA%\cortx\scan.log` (rotates at 1 MB) — so a
+Why the fiddly bits: `-AllowStartIfOnBatteries` is off by default, so a laptop
+would skip the midnight run on battery; `S4U` avoids storing a password while
+still running signed-out; and because an `S4U` task has no interactive profile,
+the wrapper uses absolute paths instead of `%LOCALAPPDATA%`/`%TEMP%`.
+
+`scan-daily.ps1` re-downloads the current scanner from the dashboard, runs it,
+and appends to `%LOCALAPPDATA%\cortx\scan.log` (rotates at 1 MB) — so a
 server-side scanner update reaches every machine without touching the task.
 
 ## Verify
