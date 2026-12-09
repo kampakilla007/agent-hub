@@ -31,9 +31,11 @@ icacls "$env:LOCALAPPDATA\cortx\token" /inheritance:r /grant:r "$($env:USERNAME)
 ```
 
 Where the token lives when you need it again: on the VPS at
-`/opt/ops/.cortx-token` (root-only, mode 600) — `ssh vps sudo cat /opt/ops/.cortx-token`.
-Rotate by changing `CORTX_INGEST_TOKEN` in `/opt/ops/.env`, `docker compose up -d ops`,
-then updating the token file on each machine.
+`/etc/cortx/ingest-token` (root-only, mode 600) — `ssh vps sudo cat /etc/cortx/ingest-token`.
+Deliberately outside `/opt/ops`, because that tree is git-backed and auto-pushed
+every 15 minutes. Rotate by changing `CORTX_INGEST_TOKEN` in `/opt/ops/.env`,
+`docker compose up -d ops`, then updating `/etc/cortx/ingest-token` and the token
+file on each machine.
 
 The scanner resolves it in this order: `CORTX_TOKEN` env / `-Token` parameter, then
 the token file above. A scan without it fails with `401 bad token`.

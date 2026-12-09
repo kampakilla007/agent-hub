@@ -28,7 +28,7 @@ mkdir -p "$HOME/.cortx" && chmod 700 "$HOME/.cortx"
 read -r T && printf '%s\n' "$T" > "$HOME/.cortx/token" && chmod 600 "$HOME/.cortx/token"
 ```
 
-It lives on the VPS at `/opt/ops/.cortx-token` (`ssh vps sudo cat /opt/ops/.cortx-token`).
+It lives on the VPS at `/etc/cortx/ingest-token` (`ssh vps sudo cat /etc/cortx/ingest-token`).
 On Windows the file is `%LOCALAPPDATA%\cortx\token` — see `CORTX-SCANNER.md`.
 
 macOS / Linux (POSIX `sh`, no dependencies beyond `curl` and `git`):
