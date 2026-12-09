@@ -55,27 +55,29 @@ It skips `node_modules`, `AppData`, `Library`, `.cache`, `dist`, `build`, `targe
 hidden folders and symlinks, does not descend into a git repo it already found,
 and caps at 400 projects.
 
-## Schedule it (midnight + morning + evening)
+## Schedule it (00:30 and 12:30)
+
+Two runs a day is the target: midnight-ish so the brain is current by morning,
+midday so it is current by evening.
 
 macOS / Linux — `crontab -e`:
 
 ```cron
-30 0,9,18 * * * OPS_URL=http://100.104.79.55:8088 sh "$HOME/agent-hub/scripts/cortx-scan.sh" >> "$HOME/.cortx-scan.log" 2>&1
+30 0,12 * * * OPS_URL=http://100.104.79.55:8088 sh "$HOME/agent-hub/scripts/cortx-scan.sh" >> "$HOME/.cortx-scan.log" 2>&1
 ```
 
 macOS note: a cron job cannot read `~/Desktop`, `~/Documents` etc. until the
 `cron` binary has Full Disk Access (System Settings → Privacy & Security → Full
 Disk Access). Grant it once, or point `ROOT` at a folder outside those.
 
-Windows — one task, three triggers:
+Windows — one task, two triggers (00:30 and 12:30):
 
 ```powershell
 $exe = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
 $arg = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$env:LOCALAPPDATA\cortx\scan-daily.ps1`""
 $act = New-ScheduledTaskAction -Execute $exe -Argument $arg
 $trg = @((New-ScheduledTaskTrigger -Daily -At 00:30),
-         (New-ScheduledTaskTrigger -Daily -At 09:00),
-         (New-ScheduledTaskTrigger -Daily -At 18:00))
+         (New-ScheduledTaskTrigger -Daily -At 12:30))
 Register-ScheduledTask -TaskName 'CORTX Project Scan' -Action $act -Trigger $trg -Force
 ```
 

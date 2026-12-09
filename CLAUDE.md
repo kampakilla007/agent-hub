@@ -38,17 +38,18 @@ remotes, and posts them to `POST /api/cortx/ingest`. Each machine keeps one
 `<!-- scan:<host> -->` block per hub note, so re-running only refreshes
 last-seen/path/branch and never touches human-written content.
 
-Then schedule it (midnight + morning + evening keeps the brain current):
+Then schedule it — two runs a day, 00:30 and 12:30, so the brain is current by
+morning and by evening:
 
 ```bash
 # macOS / Linux: crontab -e
-30 0,9,18 * * * OPS_URL=http://100.104.79.55:8088 sh "$HOME/agent-hub/scripts/cortx-scan.sh" >> "$HOME/.cortx-scan.log" 2>&1
+30 0,12 * * * OPS_URL=http://100.104.79.55:8088 sh "$HOME/agent-hub/scripts/cortx-scan.sh" >> "$HOME/.cortx-scan.log" 2>&1
 ```
 
 ```powershell
-# Windows: one task, three daily triggers
+# Windows: one task, two daily triggers
 $act = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$env:LOCALAPPDATA\cortx\scan-daily.ps1`""
-$trg = @((New-ScheduledTaskTrigger -Daily -At 00:30),(New-ScheduledTaskTrigger -Daily -At 09:00),(New-ScheduledTaskTrigger -Daily -At 18:00))
+$trg = @((New-ScheduledTaskTrigger -Daily -At 00:30),(New-ScheduledTaskTrigger -Daily -At 12:30))
 Register-ScheduledTask -TaskName 'CORTX Project Scan' -Action $act -Trigger $trg -Force
 ```
 
