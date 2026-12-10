@@ -17,6 +17,7 @@
     { "name": "aima_audiobook",     "remote": "http://100.104.79.55:3000/jamie/aima_audiobook.git", "kind": "data", "notes": "AIMA book audiobook" },
     { "name": "drone-mapper",       "remote": "http://100.104.79.55:3000/jamie/drone-mapper.git", "kind": "web-app", "notes": "Autel drone mapping web app; .venv and uploads/ are gitignored" },
     { "name": "drone-stitching",    "remote": "http://100.104.79.55:3000/jamie/drone-stitching.git", "kind": "tool", "notes": "Drone image stitching tool" },
+    { "name": "trapper",            "remote": null, "kind": "application", "notes": "Voice assistant 'Hey Trapper': STT/voice-ID/TTS on ubuntu-cbitlab, Hermes brain on VPS; local only until a remote is created" },
     { "name": "CiscoStudy",         "remote": null, "kind": "study-notes" },
     { "name": "model-bench",        "remote": null, "kind": "benchmark" },
     { "name": "netops-hub",         "remote": null, "kind": "notes" },

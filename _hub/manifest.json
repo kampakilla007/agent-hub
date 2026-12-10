@@ -55,6 +55,14 @@
       "kind": "study-notes"
     },
     {
+      "id": "trapper",
+      "name": "trapper",
+      "path": "Projects/trapper",
+      "status": "active",
+      "kind": "application",
+      "notes": "Voice assistant; Phase 0 live on ubuntu-cbitlab (100.104.15.122:8090). Brain on VPS planned."
+    },
+    {
       "id": "drone-mapper",
       "name": "drone-mapper",
       "path": "Projects/drone-mapper",

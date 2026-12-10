@@ -1,6 +1,6 @@
 # PROJECT STATUS — All Projects
 
-**Last Updated:** 2026-12-08  
+**Last Updated:** 2026-12-09  
 **Sync:** Forgejo `100.104.79.55:3000` | GitHub `kampakilla007/agent-hub`
 
 ## How This Works
@@ -28,6 +28,7 @@ Every project lives in **Forgejo** (VPS) and has a **STATUS.md** file. When you 
 | **aima_audiobook** | [jamie/aima_audiobook](http://100.104.79.55:3000/jamie/aima_audiobook) | 17M | AIMA book audiobook | 📚 Data |
 | **drone-mapper** | [jamie/drone-mapper](http://100.104.79.55:3000/jamie/drone-mapper) | 88K | Autel drone mapping web app | 🟡 In Progress |
 | **drone-stitching** | [jamie/drone-stitching](http://100.104.79.55:3000/jamie/drone-stitching) | 24K | Drone image stitching tool | 🟡 In Progress |
+| **trapper** | — (no remote yet) | 8K | Voice assistant "Hey Trapper": STT + voice-ID + TTS on cbitlab, Hermes brain on VPS | 🟡 Phase 0 done |
 
 ## Quick Start (New Machine / New Agent)
 

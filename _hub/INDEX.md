@@ -30,6 +30,7 @@ Plain-language map of the consolidated cloud workspace. Read `AGENTS.md` first f
 ## Related but outside `Projects/`
 
 * Local Windows MCP project: `C:\Users\jforsyth\Documents\Default Project\autel-drone-mapping` (has `.git` and `.venv`; wired into `opencode.jsonc` as MCP `autel-drone-mapping`).
+* `~/Projects/trapper` — voice assistant ("Hey Trapper"). Phase 0 deployed as a user systemd service on `ubuntu-cbitlab` (`100.104.15.122:8090`, tailnet only). Local git only; no remote yet. See `trapper/STATUS.md` and `_hub/inbox/macbook-pro-20261209.md`.
 * Legacy Drive folder `Computers > My Laptop > Documents > Default Project` still contains an older `drone-mapper` copy plus config files/resumes. Treat `Projects/` as canonical.
 
 ## Secrets
