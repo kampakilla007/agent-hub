@@ -116,6 +116,11 @@ if curl "$@" "$(printf '%s' "$OPS_URL" | sed -e 's:/*$::')/api/cortx/ingest"; th
   echo "Done - projects filed into CORTX."
 else
   echo "Could not reach CORTX at $OPS_URL — check the URL and the ingest token" >&2
-  echo "(${CORTX_TOKEN:+token set}${CORTX_TOKEN:-no token found})." >&2
+  # Never echo the token itself: this lands in cron logs.
+  if [ -n "${CORTX_TOKEN:-}" ]; then
+    echo "(a token was set but the server rejected it — it may be stale/rotated)." >&2
+  else
+    echo "(no token found)." >&2
+  fi
   exit 1
 fi
