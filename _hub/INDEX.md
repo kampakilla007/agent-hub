@@ -11,6 +11,7 @@ Plain-language map of the consolidated cloud workspace. Read `AGENTS.md` first f
 | `_hub/INDEX.md` | This file — orientation | Everyone |
 | `_hub/manifest.json` | Machine-readable project registry | Agents / scripts |
 | `_hub/SYNC.md` | Sync procedure and conflict rules | Everyone |
+| `_hub/BACKUPS.md` | What is backed up (Forgejo → cbitlab live; whole-VPS plan) and how to restore | Everyone |
 | `_hub/models.md` | Free-model inventory (no keys) | Everyone |
 | `_hub/redacted/project-status.md` | Full context, secrets removed | Everyone |
 | `_hub/SECRETS-ROTATION.md` | What to rotate after the leak | Owner + agents doing rotation |
