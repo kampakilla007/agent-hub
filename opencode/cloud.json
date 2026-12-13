@@ -31,6 +31,9 @@
         },
         "psab/qwen4-35b-a3b-abliterated-q6_k": {
           "name": "Local Qwen4 35B A3B Abliterated Q6_K"
+        },
+        "polystrata-laptop-tiel/tiel-coder-35b-a3b-ud-q4_k_xl": {
+          "name": "Local Tiel Coder 35B (aw-pc2025)"
         }
       }
     }
