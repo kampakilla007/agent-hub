@@ -34,6 +34,7 @@ $PROJECTS_FOLDER = 'Projects'
 
 # Order matters: agent-hub is moved last so $CONFIG stays valid during setup.
 $PROJECT_NAMES = @(
+    'blender-print-assistant',
     'CiscoStudy',
     'consolidation',
     'drone-mapper',
@@ -45,6 +46,7 @@ $PROJECT_NAMES = @(
 )
 
 $PROJECT_SOURCES = @{
+    'blender-print-assistant' = Join-Path $LOCAL_PROJECTS_ROOT 'blender-print-assistant'
     'CiscoStudy'      = Join-Path $LOCAL_PROJECTS_ROOT 'CiscoStudy'
     'consolidation'   = Join-Path $LOCAL_PROJECTS_ROOT 'consolidation'
     'drone-mapper'    = Join-Path $LOCAL_PROJECTS_ROOT 'drone-mapper'

@@ -3,6 +3,7 @@
     "projectsFolder":  "Projects",
     "storageMode":  "source-of-truth",
     "projects":  [
+                     "blender-print-assistant",
                      "CiscoStudy",
                      "consolidation",
                      "drone-mapper",
