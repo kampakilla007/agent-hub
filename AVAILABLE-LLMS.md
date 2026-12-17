@@ -261,40 +261,24 @@ PolyStrata key on a workstation; each machine uses its own gateway key.
 
 ---
 
-## 5. Ollama Local (MacBook Only)
+## 5. LM Studio on the MacBook (`mac/*`)
 
-**Location:** `http://localhost:11434/v1` (no API key needed)
-
-```json
-{
-  "provider": {
-    "ollama": {
-      "name": "Ollama (local)",
-      "package": "@opencode/ai/providers/openai-compatible",
-      "settings": {
-        "baseURL": "http://localhost:11434/v1"
-      }
-    }
-  }
-}
-```
+Ollama was removed from the MacBook on 2026-12-17. LM Studio's server replaces it on
+`http://100.104.160.43:1234/v1` (OpenAI-compatible, no key). Use it through the gateway as `mac/*`.
 
 ### Models
-| Model ID | Name | Context | Modality |
+| Model ID (gateway) | Name | Context | Modality |
 |----------|------|---------|----------|
-| `gemma4:12b` | Gemma 4 12B (vision) | 262K | text+image |
-| `gemma4:26b` | Gemma 4 26B (vision) | 262K | text+image |
-| `gpt-oss:20b` | GPT-OSS 20B (MoE) | 131K | text |
-| `gpt-oss:120b` | GPT-OSS 120B (MoE) | 131K | text |
-| `muse-glimmer:30b` | Muse Glimmer 30B (vision) | 131K | text+image |
-| `orcarouter/Qwen3.8-27B-Uncensored:mlx-8bit` | Qwen 3.8 27B Uncensored | 262K | text+image |
-| `qwen3-coder:30b-a3b-q4_K_M` | Qwen3 Coder 30B-A3B (MoE) | 262K | text |
-| `qwen3.8:27b` | Qwen 3.8 27B (vision) | 262K | text+image |
-| `GLM-OCR:latest` | GLM-OCR 0.9B (vision→markdown) | 131K | text+image |
+| `mac/qwen/qwen3.8-27b` | Qwen 3.8 27B (MLX) | 262K | text+image |
+| `mac/poolside/laguna-s-2.1` | Laguna S 2.1 (MoE, 66 GB) | 262K | text |
+| `mac/nvidia/nemotron-3-nano-omni` | Nemotron 3 Nano Omni 30B-A3B | 262K | text+image |
+| `mac/meta/muse-glimmer` | Muse Glimmer 28B | 131K | text+image |
+| `mac/prism-ml/bonsai-27b` | Bonsai 27B (MLX) | 262K | text |
+| `mac/google/gemma-4-12b-qat` | Gemma 4 12B QAT | 262K | text+image |
 
 ### Test Command
 ```bash
-curl -s http://localhost:11434/v1/models | python3 -m json.tool
+curl -s http://100.104.160.43:1234/v1/models | python3 -m json.tool
 ```
 
 ---
@@ -303,7 +287,7 @@ curl -s http://localhost:11434/v1/models | python3 -m json.tool
 
 **Rule: agents talk to the OmniRoute gateway only.** Never configure a provider key or a
 provider port on a workstation — every connection (NVIDIA NIM, OpenRouter, OpenCode Go,
-PolyStrata, the Ollama boxes) lives behind the gateway. A machine that can reach the gateway can
+PolyStrata, the Ollama and LM Studio boxes) lives behind the gateway. A machine that can reach the gateway can
 see **all 1,437 models across 20 provider prefixes** with one key.
 
 ### What a new machine needs
@@ -370,7 +354,7 @@ The gateway holds them all — the workstation never sees a provider key:
 | `opencode-zen/*` | OpenCode Zen | gateway connection |
 | `nvidia/*` | NVIDIA NIM | gateway connection |
 | `ps/*`, `ryz/*` | PolyStrata / Ollama | `jsfai-server` (`100.125.73.21`) |
-| `olm/*` | Ollama | MacBook Pro (`100.104.160.43`) |
+| `mac/*` | LM Studio | MacBook Pro (`100.104.160.43:1234`) |
 | `lms/*`, `lmse/*` | LM Studio | this laptop |
 | `auto/*` | OmniRoute free-only routers | gateway |
 
@@ -384,7 +368,7 @@ Fleet status (which box is up, load, updates) is at <https://ops.jsfvps.com> or
 - All free models are available with no additional cost
 - The `auto/coding:free` model provides 2M context and auto-selects best coding model
 - Effort tier variants (e.g., `:free-high`) control reasoning depth
-- Ollama models run locally on the MacBook (no gateway needed)
+- `mac/*` models run in LM Studio on the MacBook (M4 Max, 128 GB)
 - PolyStrata models run on the Ryzen AI PC (different machine)
 - VPS OmniRoute routes through OpenRouter (free models only)
 - NVIDIA NIM is prototyping only (no production per NVIDIA terms)

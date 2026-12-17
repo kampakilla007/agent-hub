@@ -31,7 +31,7 @@
       "hostname": "macbook-pro",
       "os": "macos",
       "stateFile": "_hub/state/macbook-pro.json",
-      "notes": "OS hostname is literally \"MacBook Pro\" (contains a space); Tailscale 100.104.160.43; Ollama on :11434 (12 models, olm/*)"
+      "notes": "OS hostname is literally \"MacBook Pro\" (contains a space); Tailscale 100.104.160.43; LM Studio server on :1234 (6 LLMs, mac/*); Ollama removed 2026-12-17"
     },
     {
       "hostname": "lpt-aw1",

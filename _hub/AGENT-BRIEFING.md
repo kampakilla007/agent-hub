@@ -34,7 +34,7 @@ you use it. Two sources of truth:
 |---|---|---|---|
 | `vmi3533121` | Ubuntu 26.04 (VPS) | `100.104.79.55` (Tailscale), `89.117.23.163` (public, SSH only) | OmniRoute gateway `:20128`, OpenCode server `:4096`, `jsf-ops` status page `:8088`, Hermes, cloudflared tunnel |
 | `jsfai-server` | Ubuntu 26.04 Pro (Ryzen AI MAX+ 395) | `100.125.73.21` | PolyStrata (`:8080`), Ollama, Docker. 32 cores / 122 GB / 1.8 TB |
-| `macbook-pro` | macOS | `100.104.160.43` | Ollama (12 models, `olm/*`) |
+| `macbook-pro` | macOS | `100.104.160.43` | LM Studio server `:1234` (6 models, `mac/*`) |
 | `lenovo-g-laptop` | Windows 11 26H2 | `100.112.80.5` | primary Windows laptop, LM Studio (`lms/*`) |
 | `aw-pc2025` | Windows 11 26H2 | `100.102.195.22` | second Windows machine |
 | `lpt-aw1` | Windows 11 25H2 | `100.84.22.73` | Alienware laptop |
@@ -74,7 +74,7 @@ Through that single key you can reach **1,437 models across 20 provider prefixes
 | `opencode-go/*` (72) | OpenCode **Go** plan via a service-account key |
 | `nvidia/*` (68) | NVIDIA NIM connection on the VPS |
 | `auto/*` (45) | OmniRoute free-only auto-routers |
-| `olm/*` (12) | Ollama on the MacBook |
+| `mac/*` (6) | LM Studio on the MacBook |
 | `opencode-zen/*` (9), `ddgw/*`, `ryz/*` | Zen tier / Ryzen Ollama |
 | `lms/*`, `lmse/*` (3) | LM Studio on `lenovo-g-laptop` |
 | `ps/*`, `psab/*` (2) | Standard + abliterated Qwen4-35B-A3B on `jsfai-server` |
@@ -143,8 +143,8 @@ Add named entries under `models` only for pickers — `/v1/models` already serve
 **macOS / Linux**
 
 * Paths: config at `~/.config/opencode/opencode.jsonc`, key at `~/.ssh/id_ed25519_<hostname>`.
-* On the MacBook, local Ollama is `http://localhost:11434/v1` (or just use `olm/*` through the
-  gateway, which is preferred).
+* On the MacBook, local LM Studio is `http://localhost:1234/v1` (or just use `mac/*` through the
+  gateway, which is preferred). Ollama was removed from the MacBook on 2026-12-17.
 * `ssh-keygen -t ed25519 -a 100 -C "$(hostname)"` — no passphrase, so agents can run unattended.
 
 ---

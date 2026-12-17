@@ -44,8 +44,9 @@ fi
 DISK="$(df -Pk "$HOME" | awk 'NR==2{print $2*1024, $4*1024}')"
 DISK_TOTAL="${DISK% *}"; DISK_FREE="${DISK#* }"
 
-# Local models (Ollama on :11434), names only
+# Local models, names only: Ollama on :11434 and LM Studio on :1234
 OLLAMA="$(curl -s -m 3 http://127.0.0.1:11434/api/tags 2>/dev/null | tr ',' '\n' | sed -n 's/.*"name":"\([^"]*\)".*/\1/p' | sort -u)"
+LMSTUDIO="$(curl -s -m 3 http://127.0.0.1:1234/v1/models 2>/dev/null | tr ',' '\n' | sed -n 's/.*"id": *"\([^"]*\)".*/\1/p' | sort -u)"
 
 # Agents running right now
 AGENTS=""
@@ -60,7 +61,7 @@ for a in opencode claude ollama lms; do pgrep -x "$a" >/dev/null 2>&1 || pgrep -
   printf '  "disk": {"path": %s, "totalBytes": %s, "freeBytes": %s},\n' "$(q "$HOME")" "$(num "$DISK_TOTAL")" "$(num "$DISK_FREE")"
   printf '  "uptimeSeconds": %s,\n' "$(num "$UPTIME")"
   printf '  "agentsRunning": ['; s=""; for a in $AGENTS; do printf '%s%s' "$s" "$(q "$a")"; s=", "; done; printf '],\n'
-  printf '  "localModels": ['; s=""; printf '%s\n' "$OLLAMA" | while IFS= read -r m; do [ -n "$m" ] && printf '%s%s' "$s" "$(q "ollama/$m")" && s=", "; done; printf '],\n'
+  printf '  "localModels": ['; s=""; { printf '%s\n' "$OLLAMA" | sed '/^$/d; s#^#ollama/#'; printf '%s\n' "$LMSTUDIO" | sed '/^$/d; s#^#lmstudio/#'; } | while IFS= read -r m; do printf '%s%s' "$s" "$(q "$m")"; s=", "; done; printf '],\n'
   printf '  "workspaceRoot": %s,\n  "projects": [' "$(q "$ROOT")"
   sep=""
   for d in "$ROOT"/*/; do
