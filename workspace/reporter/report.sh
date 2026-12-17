@@ -46,7 +46,9 @@ DISK_TOTAL="${DISK% *}"; DISK_FREE="${DISK#* }"
 
 # Local models, names only: Ollama on :11434 and LM Studio on :1234
 OLLAMA="$(curl -s -m 3 http://127.0.0.1:11434/api/tags 2>/dev/null | tr ',' '\n' | sed -n 's/.*"name":"\([^"]*\)".*/\1/p' | sort -u)"
-LMSTUDIO="$(curl -s -m 3 http://127.0.0.1:1234/v1/models 2>/dev/null | tr ',' '\n' | sed -n 's/.*"id": *"\([^"]*\)".*/\1/p' | sort -u)"
+# LM Studio may listen only on this machine's Tailscale address (the MacBook does), so try that too.
+TS_IP="$({ ifconfig 2>/dev/null || ip -4 addr 2>/dev/null; } | sed -nE 's/.*inet (100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.[0-9]+\.[0-9]+).*/\1/p' | head -1)"
+LMSTUDIO="$({ curl -sf -m 3 http://127.0.0.1:1234/v1/models || { [ -n "$TS_IP" ] && curl -sf -m 3 "http://$TS_IP:1234/v1/models"; }; } 2>/dev/null | tr ',' '\n' | sed -n 's/.*"id": *"\([^"]*\)".*/\1/p' | sort -u)"
 
 # Agents running right now
 AGENTS=""

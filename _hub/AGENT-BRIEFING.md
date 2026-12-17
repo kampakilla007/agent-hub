@@ -143,8 +143,8 @@ Add named entries under `models` only for pickers — `/v1/models` already serve
 **macOS / Linux**
 
 * Paths: config at `~/.config/opencode/opencode.jsonc`, key at `~/.ssh/id_ed25519_<hostname>`.
-* On the MacBook, local LM Studio is `http://localhost:1234/v1` (or just use `mac/*` through the
-  gateway, which is preferred). Ollama was removed from the MacBook on 2026-12-17.
+* On the MacBook, LM Studio (installed as Bionic.app) is `http://100.104.160.43:1234/v1`, Tailscale only;
+  `localhost:1234` does not work. Prefer `mac/*` through the gateway. Ollama was removed from the MacBook on 2026-12-17.
 * `ssh-keygen -t ed25519 -a 100 -C "$(hostname)"` — no passphrase, so agents can run unattended.
 
 ---

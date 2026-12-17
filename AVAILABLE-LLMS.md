@@ -265,6 +265,9 @@ PolyStrata key on a workstation; each machine uses its own gateway key.
 
 Ollama was removed from the MacBook on 2026-12-17. LM Studio's server replaces it on
 `http://100.104.160.43:1234/v1` (OpenAI-compatible, no key). Use it through the gateway as `mac/*`.
+It listens on the Tailscale address only, not on localhost or the LAN. The app is installed as
+`Bionic.app`, which has no API token option. To restart the server with the same binding:
+`~/.lmstudio/bin/lms server start --port 1234 --bind 100.104.160.43` (Tailscale must be up first).
 
 ### Models
 | Model ID (gateway) | Name | Context | Modality |
