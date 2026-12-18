@@ -199,7 +199,7 @@ Never put an `nvapi-…` key in any config, repo, or Drive file.
 | `z-ai/glm-5.3-flash` | GLM 5.3 Flash | 1M |
 | `stepfun-ai/step-5-preview` | Step 5 Preview | 1M |
 | `minimaxai/minimax-m3.1-flash` | MiniMax M3.1 Flash | - |
-| `moonshotai/kimi-k3.1-pro` | Kimi K3.1 Pro | - |
+| `moonshotai/kimi-k3.1-pro` | Kimi K3.1 Pro (use `nvidia/moonshotai/kimi-k3.1-pro-high` or `-low`; bare `nvidia/kimi-k3.1-pro` 404s). Default model in Mac and VPS OpenCode since 2026-12-17 | 1M |
 | `mistralai/mistral-large-4-1t-a52b` | Mistral Large 4 (1T MoE) | - |
 | `poolside/laguna-xs-2.1` | Poolside Laguna XS | - |
 
