@@ -269,6 +269,11 @@ It listens on the Tailscale address only, not on localhost or the LAN. The app i
 `Bionic.app`, which has no API token option. To restart the server with the same binding:
 `~/.lmstudio/bin/lms server start --port 1234 --bind 100.104.160.43` (Tailscale must be up first).
 
+### DeepSeek V4 Flash on the MacBook (`ds4/*`)
+`ds4/deepseek-v4-flash`: antirez ds4-server on `http://100.104.160.43:8000/v1` (Tailscale only), DeepSeek V4
+Flash 0731 Q2 (~81 GiB, `~/ds4/gguf`). It and Bionic share the Mac's memory, so only one runs at a
+time: switch them on the ops AI page (ENGINES panel). When ds4 is off, `ds4/*` requests fail.
+
 ### Models
 | Model ID (gateway) | Name | Context | Modality |
 |----------|------|---------|----------|
